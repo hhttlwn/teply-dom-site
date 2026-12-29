@@ -82,14 +82,18 @@ Object.assign(enTranslations,{"Корпус":"Carcass","Внутри":"Interior"
 Object.assign(kyTranslations,{
  "ИИ-визуализации — идеи для заказа, а не фото готовых работ или товаров в наличии.":"ЖИ сүрөттөрү даяр иштерди көрсөтпөйт жана эмеректин бар экенин ырастабайт.",
  "Идеи для заказа":"Буйрутма үчүн идеялар",
- "Сегмент зависит от отделки и фурнитуры.":"Сегмент жасалгага жана фурнитурага жараша болот.",
+ "Сегмент указан ориентировочно и зависит от отделки и фурнитуры.":"Сегмент болжолдуу көрсөтүлгөн. Ал жасалгага жана фурнитурага жараша болот.",
+ "Коллекция":"Коллекция","Однотонная":"Бир түстүү",
+ "Корпус и фасады показаны в одном цвете. Оттенки разных партий могут отличаться.":"Корпус менен фасаддар бир түстө көрсөтүлгөн. Ар башка партияларда түстүн өңү айырмаланышы мүмкүн.",
  "Прочее":"Башка","Тип мебели":"Эмеректин түрү","Сегмент":"Сегмент","Бюджет":"Үнөмдүү","Средний":"Орто","Премиум":"Премиум",
  "Сбросить фильтры":"Чыпкаларды тазалоо","Найдено":"Табылды",
 })
 Object.assign(enTranslations,{
  "ИИ-визуализации — идеи для заказа, а не фото готовых работ или товаров в наличии.":"AI visualisations do not show completed orders or indicate stock availability.",
  "Идеи для заказа":"Design ideas",
- "Сегмент зависит от отделки и фурнитуры.":"Ranges reflect finishes and hardware.",
+ "Сегмент указан ориентировочно и зависит от отделки и фурнитуры.":"Ranges are approximate and depend on finishes and hardware.",
+ "Коллекция":"Collection","Однотонная":"Single colour",
+ "Корпус и фасады показаны в одном цвете. Оттенки разных партий могут отличаться.":"Cabinet bodies and fronts are shown in the same colour. Shades may vary between batches.",
  "Прочее":"Other","Тип мебели":"Furniture type","Сегмент":"Range","Бюджет":"Budget","Средний":"Mid-range","Премиум":"Premium",
  "Сбросить фильтры":"Clear filters","Найдено":"Results",
 })
@@ -908,6 +912,14 @@ function belongs(model,type){
 }
 // Keep studio and campaign parameters intact when sharing a filtered gallery.
 const galleryQuery=new URLSearchParams(location.search)
+const monoButton=$('[data-collection=mono]')
+monoButton.dataset.count=window.jampoModels.filter(m=>m.collection==='mono').length
+monoButton.setAttribute('aria-pressed',galleryQuery.get('collection')==='mono')
+const monoActive=()=>monoButton.getAttribute('aria-pressed')==='true'
+monoButton.onclick=()=>{
+ monoButton.setAttribute('aria-pressed',!monoActive())
+ changeCatalog()
+}
 for(const button of typeButtons.children){
  const type=button.dataset.filter
  button.dataset.count=window.jampoModels.filter(m=>belongs(m,type)).length
@@ -921,7 +933,8 @@ function changeCatalog(){
  visibleCards=pageSize
  const url=new URL(location.href)
  const filters={gallery:typeButtons.querySelector('[aria-pressed=true]').dataset.filter,
-  range:segmentButtons.querySelector('[aria-pressed=true]').dataset.segment,style:styleSelect.value}
+  range:segmentButtons.querySelector('[aria-pressed=true]').dataset.segment,style:styleSelect.value,
+  collection:monoActive()?'mono':'all'}
  for(const [key,value] of Object.entries(filters)){
   if(value==='all')url.searchParams.delete(key)
   else url.searchParams.set(key,value)
@@ -947,13 +960,15 @@ function catalog(){
  const lang=['ru','ky','en'].indexOf(currentLang)
  const type=typeButtons.querySelector('[aria-pressed=true]').dataset.filter
  const segment=segmentButtons.querySelector('[aria-pressed=true]').dataset.segment
- const section=window.jampoModels.filter(m=>belongs(m,type))
+ const mono=monoActive()
+ const section=window.jampoModels.filter(m=>belongs(m,type)&&(!mono||m.collection==='mono'))
+ $('#mono-note').hidden=!mono
  const matches=section.filter(m=>(segment==='all'||segment===m.segment)&&(styleSelect.value==='all'||styleSelect.value===m.style))
- const noRange=segment!=='all'&&!section.some(m=>m.segment)
+ const noRange=segment!=='all'&&section.length>0&&!section.some(m=>m.segment)
  $('.catalog-results [role=status]').textContent=matches.length?tr('Найдено')+' · '+matches.length:
   tr(noRange?'Для этой мебели сегмент не указан.':'Нет совпадений')
  refine.dataset.active=Number(segment!=='all')+Number(styleSelect.value!=='all')
- clearFilters.hidden=type==='all'&&segment==='all'&&styleSelect.value==='all'
+ clearFilters.hidden=type==='all'&&segment==='all'&&styleSelect.value==='all'&&!mono
  const container=$('.models')
  container.replaceChildren()
  function add(tag,parent,text){
@@ -1024,6 +1039,7 @@ clearFilters.onclick=()=>{
  for(const group of [typeButtons,segmentButtons])selectFilter(group,group.firstElementChild)
  typeButtons.firstElementChild.focus({preventScroll:true})
  styleSelect.value='all'
+ monoButton.setAttribute('aria-pressed',false)
  changeCatalog()
 }
 catalog()

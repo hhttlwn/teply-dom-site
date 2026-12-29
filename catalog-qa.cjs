@@ -42,13 +42,15 @@ const out=process.env.QA_DIR||'../'
  await center('.catalog-filters')
  const activate=async node=>w<500?node.tap():node.press('Enter')
  const models=await p.evaluate(()=>window.jampoModels)
- assert.equal(models.length,36)
- assert.equal(new Set(models.map(m=>m.image)).size,36)
+ assert.equal(models.length,61)
+ assert.equal(new Set(models.map(m=>m.image)).size,61)
+ assert.equal(models.filter(m=>m.collection==='mono').length,5)
+ const mono=L('[data-collection=mono]')
  for(const [i,lang] of ['ru','ky','en'].entries()){
   await p.selectOption('#language-toggle',lang)
   if(w<500)await activate(L('.refine'))
   assert(await L('.catalog-filters button:visible').evaluateAll(buttons=>buttons.every(b=>b.scrollWidth<=b.clientWidth&&b.offsetHeight>=44)))
-  const counts={all:[36,10,11,8],kitchen:[17,6,7,4],wardrobe:[12,4,4,4],other:[7,0,0,0]}
+  const counts={all:[61,13,14,11],kitchen:[21,6,9,6],wardrobe:[17,7,5,5],other:[23,0,0,0]}
   for(const [type,row] of Object.entries(counts)){
    await L('[data-filter='+type+']').click()
    for(const [n,segment] of ['all','budget','midrange','premium'].entries()){
@@ -63,7 +65,7 @@ const out=process.env.QA_DIR||'../'
     await fit()
     if(type==='wardrobe'&&segment==='premium'){
      await activate(L('.models .inspect').first())
-     assert.equal(await L('#viewer output').textContent(),'1 / 4')
+     assert.equal(await L('#viewer output').textContent(),'1 / 5')
      await activate(L('#viewer .forward'))
      assert.equal(await L('#viewer img').getAttribute('src'),expected[1].image)
      await activate(L('#viewer .exit'))
@@ -71,7 +73,7 @@ const out=process.env.QA_DIR||'../'
    }
   }
   await L('.catalog-results button').click()
-  for(const [kind,total] of Object.entries({dressing:1,sofa:2,bed:1,dresser:1,tv:1,table:2})){
+  for(const [kind,total] of Object.entries({dressing:3,sofa:5,bed:4,dresser:5,tv:4,table:5})){
    await activate(L('[data-filter='+kind+']'))
    const items=models.filter(m=>m.kind===kind)
    assert.equal(items.length,total)
@@ -80,13 +82,35 @@ const out=process.env.QA_DIR||'../'
    await activate(L('.models .inspect').first())
    assert.equal(await L('#viewer output').textContent(),'1 / '+total)
    assert.equal(await L('#viewer .forward').isDisabled(),total===1)
-   if(total===2){
+   if(total>1){
     await p.keyboard.press('ArrowLeft')
-    assert.equal(await L('#image-title').textContent(),items[1].name[i])
+    assert.equal(await L('#image-title').textContent(),items.at(-1).name[i])
    }
    await p.keyboard.press('Escape')
   }
+  await L('[data-filter=all]').click()
+  for(const [style,total] of Object.entries({modern:22,minimal:15,nordic:11,classic:8,loft:5})){
+   await p.selectOption('#catalog-style',style)
+   assert.equal(await L('.models article').count(),total)
+  }
+  await p.selectOption('#catalog-style','all')
+  await activate(mono)
+  assert(await L('#mono-note').isVisible())
+  assert.deepEqual(await L('.models h3').allTextContents(),models.filter(m=>m.collection==='mono').map(m=>m.name[i]))
   await L('[data-filter=kitchen]').click()
+  assert.equal(await L('.models article').count(),2)
+  await p.selectOption('#catalog-style','modern')
+  await L('[data-segment=midrange]').click()
+  assert.equal(await L('.models h3').innerText(),models.find(m=>m.image==='mono-beige-kitchen.webp').name[i])
+  assert.equal(new URL(p.url()).searchParams.get('collection'),'mono')
+  await activate(L('.models .inspect'))
+  assert(await L('#viewer .forward').isDisabled())
+  await p.keyboard.press('Escape')
+  await activate(mono)
+  assert(await L('#mono-note').isHidden())
+  assert.equal(await L('#catalog-style').inputValue(),'modern')
+  assert.equal(await L('[data-segment=midrange]').getAttribute('aria-pressed'),'true')
+  await L('[data-segment=all]').click()
   for(const style of ['loft','modern','minimal','classic','nordic']){
    await p.selectOption('#catalog-style',style)
    const items=models.filter(m=>m.category==='kitchen'&&m.style===style)
@@ -99,22 +123,22 @@ const out=process.env.QA_DIR||'../'
   assert.equal(await L('.catalog-results [role=status]').innerText(),['Нет совпадений','Табылган жок','No matches'][i])
   await L('[data-filter=dressing]').click()
   await p.selectOption('#catalog-style','modern')
-  assert.equal(await L('.models article').count(),1)
+  assert.equal(await L('.models article').count(),2)
   const link=new URL(p.url())
   assert.equal(link.searchParams.get('gallery'),'dressing')
   assert.equal(link.searchParams.get('style'),'modern')
   assert.equal(link.searchParams.get('range'),'premium')
   if(i===0){
    await p.reload()
-   await L('.models .inspect').waitFor()
-   assert.equal(await L('.models article').count(),1)
-   assert.equal(await L('.models h3').innerText(),models.find(m=>m.kind==='dressing').name[i])
+   await L('.models .inspect').first().waitFor()
+   assert.equal(await L('.models article').count(),2)
+   assert.equal(await L('.models h3').first().innerText(),models.find(m=>m.kind==='dressing'&&m.segment==='premium').name[i])
   }else if(w<500)await activate(L('.refine'))
   await L('.catalog-results button').click()
   assert.equal(p.url(),url+'#catalog')
   const cards=L('.models article')
-  assert.equal(await cards.count(),36)
-  assert.equal(await L('.design-concept').count(),30)
+  assert.equal(await cards.count(),61)
+  assert.equal(await L('.design-concept').count(),55)
   assert(await L('.catalog-results button').isHidden())
   if(lang==='en')assert(!/[а-яё]/i.test(await L('#catalog').innerText()))
   const names=new Set()
@@ -125,13 +149,22 @@ const out=process.env.QA_DIR||'../'
   await snap(lang)
   assert.equal(await L('.models article:visible').count(),6)
   await activate(L('.models .inspect').first())
-  assert.equal(await L('#viewer output').textContent(),'1 / 36')
+  assert.equal(await L('#viewer output').textContent(),'1 / 61')
   await p.keyboard.press('ArrowLeft')
-  assert.equal(await L('#viewer output').textContent(),'36 / 36')
+  assert.equal(await L('#viewer output').textContent(),'61 / 61')
+  if(w<500){
+   const cdp=await p.context().newCDPSession(p)
+   const box=await L('#viewer .pan').boundingBox()
+   for(const [type,x] of [['touchStart',.8],['touchMove',.5],['touchMove',.2],['touchEnd',0]]){
+    await cdp.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x:box.x+x*box.width,y:box.y+.5*box.height}]:[]})
+   }
+   await p.waitForFunction(()=>document.querySelector('#viewer output').textContent==='1 / 61')
+   await cdp.detach()
+  }
   await p.keyboard.press('Escape')
-  for(let n=12;n<=36;n+=6){
+  for(let n=12;n<models.length+6;n+=6){
    await activate(L('.catalog-more button'))
-   assert.equal(await L('.models article:visible').count(),n)
+   assert.equal(await L('.models article:visible').count(),Math.min(n,models.length))
    assert(await cards.nth(n-6).locator('.inspect').evaluate(e=>document.activeElement===e))
   }
   assert(await L('.catalog-more button').isHidden())
@@ -188,10 +221,10 @@ const out=process.env.QA_DIR||'../'
    await L('#viewer').waitFor({state:'hidden'})
    if(w===1440)assert(await opener.evaluate(e=>document.activeElement===e))
   }
-  assert.equal(names.size,36)
+  assert.equal(names.size,61)
   await fit()
   assert.deepEqual(fail,[])
-  console.log('PASS catalog',w,lang,'36 cards, categories, ranges, styles, links, images, zoom, drafts')
+  console.log('PASS catalog',w,lang,'61 cards, categories, collection, ranges, styles, links, images, zoom, drafts')
  }
  await p.close()
  }

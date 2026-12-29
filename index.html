@@ -167,7 +167,7 @@
 <div class="catalog-heading">
 <div><div class="eyebrow">Каталог</div><h2>Идеи для заказа</h2></div>
 <div>
-<p>Сегмент зависит от отделки и фурнитуры.</p>
+<p>Сегмент указан ориентировочно и зависит от отделки и фурнитуры.</p>
 <p>ИИ-визуализации — идеи для заказа, а не фото готовых работ или товаров в наличии.</p>
 </div></div>
 <div class="catalog-filters">
@@ -206,11 +206,18 @@
       <option value="loft">Лофт</option>
     </select>
   </label>
+  <div class="catalog-collection">
+    <b id="collection-label">Коллекция</b>
+    <div class="filters">
+      <button data-collection="mono" aria-pressed="false" aria-controls="catalog-grid" aria-describedby="collection-label">Однотонная</button>
+    </div>
+  </div>
 <div class="catalog-results">
   <div role="status"></div>
   <button hidden>Сбросить фильтры</button>
 </div>
 </div>
+<p id="mono-note" hidden>Корпус и фасады показаны в одном цвете. Оттенки разных партий могут отличаться.</p>
 <div class="models" id="catalog-grid"></div>
 <div class="catalog-more">
   <button class="outline" aria-controls="catalog-grid">Показать ещё</button>

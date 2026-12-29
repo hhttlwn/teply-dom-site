@@ -226,7 +226,8 @@ body:has(#room[open]){overflow:hidden}
 .catalog-filters .filters{gap:6px;margin:7px 0 0}
 .catalog-filters button{padding:9px 15px}
 .kinds button{flex:auto;padding-inline:10px}
-.kinds button:after{content:attr(data-count);margin-left:7px;font-size:12px;opacity:.85}
+.kinds button:after,.catalog-collection button:after{content:attr(data-count);margin-left:7px;font-size:12px;opacity:.85}
+#mono-note{color:var(--muted);font-size:14px;margin:0 0 18px}
 .filters button:is(:hover,[aria-pressed=true]){border-color:var(--olive)}
 #catalog-style{display:block;margin-top:7px;border:1px solid #adb7b7;border-radius:22px;background:white;min-height:45px;padding:8px 12px;width:196px;font-size:15px}
 .catalog-results{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:space-between;margin-left:auto;color:var(--muted);font-size:14px;min-height:44px}
@@ -260,6 +261,8 @@ body:has(#room[open]){overflow:hidden}
  .refine[aria-expanded=false]~:is(#catalog-range,#catalog-look){display:none}
  .catalog-filters [aria-labelledby=type-label]>b{position:absolute;clip-path:inset(50%)}
  .catalog-filters .kinds{margin-top:0}
+ .catalog-collection>b{display:none}
+ .catalog-filters .catalog-collection .filters{margin:0}
  .catalog-heading h2{font-size:31px;margin:8px 0}
  .catalog-heading>div+div{font-size:14px;line-height:1.42}
  .catalog-filters{gap:6px 10px;margin:14px 0;padding:10px 0 5px;font-size:14px}
