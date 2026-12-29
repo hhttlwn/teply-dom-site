@@ -120,3 +120,97 @@ body:has(#room[open]){overflow:hidden}
 .file-box:focus-within{outline:3px solid #976129;outline-offset:4px}
 @media(max-width:570px){.room-scene canvas{max-height:41dvh}#compare-plans td{font-size:13px;padding:4px 5px 8px}.room-head h2{font-size:24px}.room-actions button{font-size:13px}}
 @media print{#pdf[open] .sheet figure :is(canvas,img){height:62mm}}
+
+.mix{margin:0 0 22px;padding:18px 0 0;border-block:1px solid var(--line);font-size:15px}
+.mix-head,.zone-caption,.recipes summary{display:flex;justify-content:space-between;gap:9px;align-items:center}
+.mix-head{margin-top:-9px}
+.mix-head strong{font-size:17px;letter-spacing:-.03em}
+.mix .restore-mix,.auto-tone{font-size:14px;min-height:44px;color:#125853;text-decoration:underline;text-underline-offset:4px}
+.mix select[hidden],.mix [hidden],.materials[hidden]{display:none!important}
+.zones{display:flex;gap:5px;flex-wrap:wrap;margin:7px 0 14px}
+.zones button{display:flex;flex:1 0 auto;justify-content:center;align-items:center;gap:6px;min-height:46px;padding:7px 10px;border-radius:10px;background:#f1f1ed;border:1px solid transparent;font-size:14px}
+.zones i{width:19px;height:19px;flex:none;border-radius:50%;border:1px solid #0001}
+.zones [aria-pressed=true]{background:#153f3c;color:white}
+.zones [aria-pressed=true] i{border-color:#fff8}
+.zone-palette,.mix .swatches{display:flex;gap:10px;padding:5px;justify-content:start}
+.mix .swatches button,.zone-palette button{flex:1;max-width:96px;height:50px;min-height:44px;min-width:0;width:auto;border:1px solid #0001;border-radius:9px;position:relative;overflow:hidden}
+.mix [data-tone]{background:linear-gradient(135deg,#ffffff13,#00000008),var(--tone)}
+.mix :is([data-tone=oak],[data-tone=walnut]){background:repeating-linear-gradient(88deg,#fff1,#53320a25 1px,transparent 3px),repeating-radial-gradient(ellipse 8% 225% at 53% -70%,transparent,#6039191c 25%,#fff2 46%),var(--tone)}
+.mix [data-tone=marble]{background:repeating-linear-gradient(56deg,#f9f6ee,#ece9e5 12px,#d1cac4 13px,#f7f4ef 14px)}
+.mix :is(.swatches,.zone-palette) [aria-pressed=true]{outline:2px solid #11615c;outline-offset:3px}
+.mix :is(.swatches,.zone-palette) [aria-pressed=true]:after{content:'✓';display:block;position:absolute;background:#124440;border-radius:50%;color:white;font-size:13px;font-weight:700;right:4px;bottom:4px;width:20px;line-height:20px;text-align:center}
+.mix :is(.swatches,.zone-palette) button:focus-visible{outline:3px dashed #105d61;outline-offset:4px}
+.zone-caption{min-height:44px;line-height:1.35}
+.zone-caption strong{font-size:14px;text-align:right;margin-left:auto}
+.auto-tone{flex:none}
+.auto-tone[aria-pressed=true]{text-decoration:none;font-weight:600}
+.auto-tone[aria-pressed=true]:before{content:'✓ '}
+.recipes{border-top:1px solid var(--line)}
+.recipes summary{font-weight:600;min-height:47px;cursor:pointer;list-style:none}
+.recipes summary:after{content:'+';font-size:20px}
+.recipes[open] summary:after{content:'−'}
+.recipes>div{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 17px}
+.recipes button{font-size:14px;text-align:left;align-self:start}
+.recipes i{display:block;border-radius:9px;height:56px;margin-bottom:6px;background:linear-gradient(115deg,#eee7d7 45%,#be966c 45% 72%,#faf7ef 72%);box-shadow:inset 0 0 0 1px #0001}
+.recipes [data-set=night] i{background:linear-gradient(115deg,#424744 45%,#845838 45% 72%,#c4bbab 72%)}
+.recipes [data-set=grove] i{background:linear-gradient(115deg,#70765e 45%,#c4bbab 45% 72%,#c0976d 72%)}
+@media(max-width:800px){
+ .mix{margin-top:0;padding-top:8px}
+ .mix .swatches,.zone-palette{gap:8px}
+ .zones{margin:3px 0 8px}
+ .zones button{min-height:44px;font-size:13px;padding:5px 7px;gap:4px}
+ .zones i{width:15px;height:15px}
+ .mix .swatches button,.zone-palette button{height:46px}
+ .mix-head strong{font-size:16px}
+ .recipes button{font-size:13px}
+}
+@media(max-width:370px){
+ .zone-palette,.mix .swatches{gap:5px;padding:4px}
+ .mix .zone-palette button{min-height:46px}
+ .mix .zone-palette button[aria-pressed=true]{outline-offset:2px}
+ .mix-head strong{font-size:14px}
+}
+@keyframes sheen{from{transform:translateX(-135%)}to{transform:translateX(135%)}}
+@keyframes dawn{from{opacity:.12;transform:translateX(-7%)}to{opacity:.85;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+ .hero .frame:before{content:'';position:absolute;inset:0;background:linear-gradient(114deg,transparent 51%,#ffedc224 63%,transparent 72%);pointer-events:none;z-index:1;translate:var(--sun-shift,0%) 0;animation:dawn 1.85s cubic-bezier(.22,.7,.18,1) both}
+ .hero .dim .frame:before{display:none}
+ .mix .swatches button,.zone-palette button,.recipes i,.zones button,.button,.pin,.try,.save,.share{transition:transform .32s cubic-bezier(.22,.8,.24,1)}
+ .mix :is(.swatches,.zone-palette) button:before,.hero-links .button:before{position:absolute;inset:0;content:'';z-index:1;background:linear-gradient(105deg,transparent 20%,#ffffff54,transparent 80%);pointer-events:none;transform:translateX(-135%)}
+ .hero-links .button{position:relative;overflow:hidden}
+ .mix :is(.swatches,.zone-palette) button:is(:hover,:focus-visible):before,.hero-links .button:is(:hover,:focus-visible):before{animation:sheen .82s ease-out}
+ .mix :is(.swatches,.zone-palette) button:hover,.recipes button:hover i,.zones button:hover,.button:hover,.save:hover,.share:hover{transform:translateY(-2px)}
+ .mix button:active,.button:active,.pin:active,.try:active,.save:active,.share:active{transform:scale(.97)}
+ .recipes[open] div,.zones+select~.zone-palette:not([hidden]),.mix .swatches:not([hidden]){animation:entry .26s ease-out}
+}
+@media print{#pdf[open] .sheet figure :is(canvas,img){height:56mm}#pdf .sheet :is(dt,dd){font-size:10pt;line-height:1.2;padding:3px 0}}
+
+.dock{display:contents}
+.studio-title{grid-row:1}
+.studio .mix{grid-column:2;grid-row:2;align-self:start;min-width:0}
+.studio .stage{grid-row:1/4}
+.studio .settings{grid-row:3}
+@media(max-width:800px){
+ .dock{display:block}
+ .studio .stage{margin-bottom:14px}
+ .mix{margin-bottom:26px}
+ .studio .mix .swatches,.studio .zone-palette{padding-block:4px}
+ .studio .zone-palette{min-height:54px}
+}
+@media(max-width:800px) and (min-height:665px){
+ .dock .stage{position:sticky;z-index:2;top:68px;height:clamp(386px,53svh,520px)}
+ .dock .stage .viewport{bottom:136px}
+ .dock .stage .horizontal{bottom:120px}
+ .dock .stage .part-bar{bottom:68px}
+ .dock .mix{scroll-margin-top:calc(68px + clamp(386px,53svh,520px))}
+ .dock .stage.static{height:clamp(320px,43svh,430px)}
+ .dock .stage.static .viewport{bottom:18px}
+}
+@media(max-width:370px){
+ .mix .zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mix .zones button{justify-content:start;padding-inline:12px}
+ .mix .zones button[data-zone=countertop]{grid-column:1/-1}
+ .mix .zone-palette:has(button:nth-child(6)){display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+ .mix .zone-palette button{width:100%;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.hero .frame:before{display:none}}

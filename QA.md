@@ -1,3 +1,13 @@
+# Jampo Style / independent cabinet finishes
+
+Review branch jampo-studio-20261230, base dca3a0373ac4437b3eb7233b75bc5f3bc2aa415f. Re-run node finishes-qa.cjs in addition to the five scripts below. The PREVIEW variable accepts an HTTPS preview URL ending in a slash. Outputs default to the checkout parent, outside the static site.
+
+- Change fronts, exterior, interior, plinth and worktop separately. The matching option follows its parent, explicit selections stay fixed. Doors and drawers retain their positions when colours change. Six board tones and three illustrative colour combinations are provided. Reset restores the default finish controls without changing dimensions. Cabinet shell, shelves, drawer boxes and exposed edge strips are separate from handles, tracks, utensils and textiles.
+- Chrome checks exercise both cabinets closed and open, snapshots of contrasting finishes, mobile taps at 390 and 320, desktop at 1440, presets, comparison, project links, both WhatsApp drafts and one-page PDFs. Existing saved plans without layer fields default to linked finishes. The price of a custom finish needs confirmation. Base rates and exchange rate remain unchanged.
+- Standard animation uses finite reveals, small stagger intervals and a brief material fade. Reduced-motion users get immediate state changes. Static fallback images are examples and cannot show custom 3D geometry. Manual room placement remains illustrative. Screens are emulated, no physical handset or production changes.
+- Local Chrome 159 sample LCP/load ms: 1440 1448/331, 390 308/257, 320 no WebGL 280/256. Unthrottled single observations, not field estimates.
+
+---
 # Jampo Style / virtual studio
 
 Review branch jampo-studio-20261230, based on production 299bb6be9d41949d47ff0b9c8e59219a2bc6847e. Prior QA entries below describe earlier releases.
