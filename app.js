@@ -75,6 +75,8 @@ Object.assign(enTranslations,{"Фасады":"Fronts","По комплектац
 const normalizeI18n=value=>String(value).replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
 Object.assign(kyTranslations,{"Разобрать":"Ажыратуу","Разборка кухни":"Ашкананы ажыратуу","Собрать":"Чогултуу","День":"Күндүз","Вечер":"Кеч","Увеличить":"Чоңойтуу","Уменьшить":"Кичирейтүү","Назад":"Артка","Далее":"Кийинки","Пример интерьера":"Интерьердин үлгүсү","Открыть изображение":"Сүрөттү ачуу","Масштаб":"Масштаб"})
 Object.assign(enTranslations,{"Разобрать":"Explode","Разборка кухни":"Exploded view","Собрать":"Assemble","День":"Day","Вечер":"Evening","Увеличить":"Zoom in","Уменьшить":"Zoom out","Назад":"Previous","Далее":"Next","Пример интерьера":"Interior example","Открыть изображение":"View image","Масштаб":"Zoom"})
+Object.assign(kyTranslations,{"Студия материалов":"Материалдар студиясы","Выберите фасад":"Фасадды тандаңыз","Примерьте декор на кухне или шкафу. Оттенки на экране приблизительные. Наличие и стоимость уточняйте у мастера.":"Ашканага же шкафка декор тандаңыз. Экрандагы түс болжолдуу. Бар-жогун жана баасын устадан тактаңыз.","Производитель":"Өндүрүүчү","Все":"Баары","Мои проекты":"Долбоорлорум","На сайте производителя ↗":"Өндүрүүчүнүн сайты ↗","На кухню":"Ашканага","На шкаф":"Шкафка","Декор фасада":"Фасаддын декору","Стандартная палитра":"Стандарттуу түстөр","Смотреть образцы ↗":"Үлгүлөрдү көрүү ↗","Декор для визуализации. Наличие и совместимость уточните у мастера.":"Декор үлгү катары берилген. Бар-жогун жана шайкештигин устадан тактаңыз.","Модули и техника":"Модулдар жана техника","Ширина секций":"Бөлүктөрдүн туурасы","Стандартная":"Стандарттуу","Узкие секции":"Ичке бөлүктөр","Широкие секции":"Кең бөлүктөр","Нижний ряд":"Төмөнкү катар","Смешанный":"Аралаш","Ящики":"Суурмалар","Дверцы":"Эшиктер","Верхний ряд":"Үстүңкү катар","Закрытые секции":"Жабык бөлүктөр","Открытые полки":"Ачык текчелер","Техника":"Техника","Плита и духовка":"Плита жана меш","Только варочная панель":"Плита гана","Без техники":"Техникасыз","Схема условная. При нехватке места техника скрывается.":"Бул болжолдуу көрүнүш. Орун жетпесе техника көрсөтүлбөйт.","Избранное":"Тандалгандар","Сохраняйте до шести вариантов в этом браузере. Сравните их и выберите проект для обсуждения в WhatsApp. Фото комнаты не сохраняется.":"Бул браузерде алтыга чейин вариант сактаңыз. Салыштырып, WhatsApp аркылуу талкуулай турган долбоорду тандаңыз. Бөлмөнүн сүрөтү сакталбайт.","В избранное":"Тандалгандарга","Примерить в комнате":"Бөлмөдө көрүү","Примерка в комнате":"Бөлмөдө көрүү","Визуальный эскиз без точного масштаба. Фото обрабатывается только в этой вкладке и удаляется при закрытии примерки.":"Бул так масштабы жок эскиз. Сүрөт ушул өтмөктө гана иштетилет жана терезени жапканда өчүрүлөт.","Выбрать фото комнаты":"Бөлмөнүн сүрөтүн тандоо","JPG, PNG, WebP · до 12 МБ":"JPG, PNG, WebP · 12 МБ чейин","Передвигайте мебель стрелками":"Эмеректи жебелер менен жылдырыңыз","Перетащите мебель пальцем или используйте стрелки.":"Эмеректи манжаңыз же жебелер менен жылдырыңыз.","Наклон":"Жантаюу","Яркость":"Жарыктык","Сбросить положение":"Ордун калыбына келтирүү","Удалить фото":"Сүрөттү өчүрүү","Масштаб":"Масштаб","Глянец":"Жалтырак","Матовый":"Күңүрт","Дерево":"Жыгач","Удалить":"Өчүрүү","Изменить":"Өзгөртүү","Сначала добавьте вариант в избранное.":"Адегенде вариантты тандалгандарга кошуңуз.","Этот вариант уже в избранном.":"Бул вариант тандалгандарда бар.","Удалите один из шести вариантов, чтобы добавить новый.":"Жаңы вариант кошуу үчүн алтынын бирин өчүрүңүз.","Сохранено в этом браузере.":"Бул браузерде сакталды.","Браузер запретил сохранение. Проекты доступны только до перезагрузки.":"Браузер сактоого уруксат берген жок. Долбоорлор барак жаңырганга чейин жеткиликтүү.","Не удалось открыть фото. Выберите JPG, PNG или WebP до 12 МБ.":"Сүрөт ачылган жок. 12 МБ чейинки JPG, PNG же WebP тандаңыз.","Упрощённый эскиз без деталей":"Жөнөкөйлөтүлгөн эскиз","Здравствуйте! Хочу обсудить этот вариант.":"Саламатсызбы! Ушул вариантты талкуулагым келет.","Цена ориентировочная и может быть ниже после замера и согласования. Бесплатная доставка по Бишкеку.":"Баасы болжолдуу. Өлчөп, макулдашкандан кийин төмөн болушу мүмкүн. Бишкек ичинде жеткирүү акысыз."})
+Object.assign(enTranslations,{"Студия материалов":"Material studio","Выберите фасад":"Choose a finish","Примерьте декор на кухне или шкафу. Оттенки на экране приблизительные. Наличие и стоимость уточняйте у мастера.":"Try a finish on either model. Screen colours are approximate. Ask us about availability and pricing.","Производитель":"Manufacturer","Все":"All","Мои проекты":"My projects","На сайте производителя ↗":"Manufacturer website ↗","На кухню":"Kitchen","На шкаф":"Wardrobe","Декор фасада":"Front decor","Стандартная палитра":"Standard colours","Смотреть образцы ↗":"Explore samples ↗","Декор для визуализации. Наличие и совместимость уточните у мастера.":"Illustrative finish. Check availability and compatibility with the maker.","Модули и техника":"Modules and appliances","Ширина секций":"Module width","Стандартная":"Standard","Узкие секции":"Narrow units","Широкие секции":"Wide units","Нижний ряд":"Base units","Смешанный":"Mixed","Ящики":"Drawers","Дверцы":"Doors","Верхний ряд":"Wall units","Закрытые секции":"Closed cabinets","Открытые полки":"Open shelves","Техника":"Appliances","Плита и духовка":"Hob and oven","Только варочная панель":"Hob only","Без техники":"No appliances","Схема условная. При нехватке места техника скрывается.":"Illustrative layout. Appliances are hidden where space is limited.","Избранное":"Favourites","Сохраняйте до шести вариантов в этом браузере. Сравните их и выберите проект для обсуждения в WhatsApp. Фото комнаты не сохраняется.":"Keep up to six options in this browser. Compare them and choose one to discuss on WhatsApp. Room photos are never saved.","В избранное":"Save favourite","Примерить в комнате":"Try in my room","Примерка в комнате":"Try in your room","Визуальный эскиз без точного масштаба. Фото обрабатывается только в этой вкладке и удаляется при закрытии примерки.":"This sketch is not to scale. Your photo stays in this tab and is discarded when you close the preview.","Выбрать фото комнаты":"Choose a room photo","JPG, PNG, WebP · до 12 МБ":"JPG, PNG, WebP · up to 12 MB","Передвигайте мебель стрелками":"Move furniture with arrow keys","Перетащите мебель пальцем или используйте стрелки.":"Drag the furniture or use arrow keys.","Наклон":"Tilt","Яркость":"Brightness","Сбросить положение":"Reset position","Удалить фото":"Remove photo","Масштаб":"Scale","Глянец":"Gloss","Матовый":"Matt","Дерево":"Wood","Удалить":"Remove","Изменить":"Edit","Сначала добавьте вариант в избранное.":"Save a favourite to start comparing.","Этот вариант уже в избранном.":"Already in favourites.","Удалите один из шести вариантов, чтобы добавить новый.":"Remove one of your six favourites to add another.","Сохранено в этом браузере.":"Saved in this browser.","Браузер запретил сохранение. Проекты доступны только до перезагрузки.":"Storage is blocked. Projects are available until you reload.","Не удалось открыть фото. Выберите JPG, PNG или WebP до 12 МБ.":"Cannot open this photo. Choose JPG, PNG or WebP up to 12 MB.","Упрощённый эскиз без деталей":"Simplified sketch without details","Здравствуйте! Хочу обсудить этот вариант.":"Hello! I would like to discuss this option.","Цена ориентировочная и может быть ниже после замера и согласования. Бесплатная доставка по Бишкеку.":"Estimates may be lower after measurement and agreement. Free delivery in Bishkek."})
   const originalTextNodes=new WeakMap();
   const originalAttributes=new WeakMap();
   function translateStatic(lang){
@@ -128,7 +130,8 @@ function read(input){
 }
 function send(w,message){
  const box=w?$('.wardrobe'):$('.kitchen')
- if(message&&customFinish(box))message+=' · '+[...box.querySelectorAll('.finish select')].map(choice).join(' · ')
+ if(message&&!w)message+=' · LED · '+tr(studios[1].data.on?'Подсветка включена':'Подсветка выключена')+(studios[1].data.on?' · '+choice(led):'')
+ if(message&&customFinish(box))message+=' · '+[...box.querySelectorAll('.finish select,.modules select,.decor')].map(choice).join(' · ')
  box.querySelectorAll('.wa a').forEach((a,i)=>{
    if(!message){a.removeAttribute('href');a.setAttribute('aria-disabled','true');return}
    a.removeAttribute('aria-disabled')
@@ -205,6 +208,44 @@ cards.forEach((card,i)=>{
  card.append(button)
 })
 
+const finishes=[{"id":"U665","brand":"EGGER","code":"U665 ST9","name":"Stone Green","color":"#737d73","finish":"matte","url":"https://www.egger.com/en/furniture-interior-design/decors/U665_9?country=GB"},{"id":"U702","brand":"EGGER","code":"U702 ST9","name":"Cashmere Grey","color":"#c4baae","finish":"matte","url":"https://www.egger.com/en/furniture-interior-design/decors/U702_9?country=GB"},{"id":"K003","brand":"Kronospan","code":"K003","name":"Gold Craft Oak","color":"#c09059","finish":"oak","url":"https://www.kronospan.com/en_ME/decors/view/kronodesign/standard/K003/"},{"id":"K004","brand":"Kronospan","code":"K004","name":"Tobacco Craft Oak","color":"#765037","finish":"walnut","url":"https://www.kronospan.com/en_US/decors/view/kronodesign/standard/K004/"},{"id":"1917L","brand":"REHAU","code":"1917L","name":"Cappuccino","color":"#b29b87","finish":"gloss","url":"https://interior.rehau.com/en-en/surface-select/rauvisio-brilliant/cappuccino"},{"id":"1918L","brand":"REHAU","code":"1918L","name":"Cappuccino","color":"#b29b87","finish":"matte","url":"https://interior.rehau.com/en-en/surface-select/rauvisio-brilliant/cappuccino"}]
+const finishTitle=d=>d.brand+' '+d.code+' · '+d.name+' · '+tr(d.finish==='gloss'?'Глянец':d.finish==='matte'?'Матовый':'Дерево')
+let selectedDecor=finishes[0]
+const book=$('.swatch-book')
+function pickDecor(decor){
+ selectedDecor=decor
+ book.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===decor.id)))
+ $('.decor-title').textContent=finishTitle(decor)
+ $('.source').href=decor.url
+}
+function drawBook(){
+ book.replaceChildren()
+ const brand=$('.brand-tabs [aria-pressed=true]').dataset.brand
+ for(const d of finishes.filter(d=>!brand||d.brand===brand)){
+  const b=document.createElement('button')
+  b.dataset.id=d.id;b.className='sample-card '+d.finish
+  b.style.setProperty('--finish',d.color)
+  for(const text of ['',d.brand+' · '+d.code,d.name,tr(d.finish==='gloss'?'Глянец':d.finish==='matte'?'Матовый':'Дерево')]){
+   const item=document.createElement('span');item.textContent=text;b.append(item)
+  }
+  b.onclick=()=>pickDecor(d)
+  book.append(b)
+ }
+ pickDecor(!brand||selectedDecor.brand===brand?selectedDecor:finishes.find(d=>d.brand===brand))
+}
+document.querySelectorAll('.brand-tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.brand-tabs button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)))
+ drawBook()
+})
+function applyDecor(s){
+ const unit=s.el.closest('.studio')
+ unit.querySelector('.decor').value=selectedDecor.id
+ unit.querySelector('.surface').value='base'
+ refresh();unit.scrollIntoView({block:'start'})
+}
+$('.apply-k').onclick=()=>applyDecor(studios[1])
+$('.apply-w').onclick=()=>applyDecor(studios[0])
+
 const studios=[...document.querySelectorAll('.stage')].map((el,i)=>{
  const unit=el.closest('.studio'), w=!i
  const open=el.querySelector('.open'),light=el.querySelector('.light')
@@ -247,8 +288,8 @@ const studios=[...document.querySelectorAll('.stage')].map((el,i)=>{
  const paint=()=>{
    panel()
    swatchGroups.forEach(update=>update())
-   unit.querySelector('.color-name').textContent=colors[data.color].getAttribute('aria-label')
-   colors.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===data.color)))
+   unit.querySelector('.color-name').textContent=data.decor?finishTitle(data.decor):colors[data.color].getAttribute('aria-label')
+   colors.forEach((b,i)=>b.setAttribute('aria-pressed',String(!data.decor&&i===data.color)))
    light.setAttribute('aria-pressed',String(data.on))
    open.setAttribute('aria-pressed',String(data.open))
    data.sync?.()
@@ -259,7 +300,7 @@ const studios=[...document.querySelectorAll('.stage')].map((el,i)=>{
    if(el.classList.contains('static'))el.querySelector('.stage-head span').textContent=tr('Статичный пример')
  }
  function turn(delta){if(!data.valid)return;data.angle+=delta;data.render?.()}
- colors.forEach((b,i)=>b.onclick=()=>{data.color=i;refresh()})
+ colors.forEach((b,i)=>b.onclick=()=>{unit.querySelector('.decor').value='base';data.color=i;refresh()})
  light.onclick=()=>{data.on=!data.on;refresh()}
  open.onclick=()=>data.all?.()
  el.querySelectorAll('.rotate').forEach(b=>b.onclick=()=>turn(+b.dataset.direction*.42))
@@ -283,7 +324,7 @@ function fields(s){
 function config(s){
  const query=new URLSearchParams({model:s.data.w?'wardrobe':'calculator',lang:currentLang,finish:String(s.data.color),light:s.data.on?'1':'0'})
  if(s.data.evening)query.set("evening","1")
- for(const [key,e] of fields(s))query.set(key,e.tagName==='SELECT'?e.value:String(+e.value.trim().replace(',','.')))
+ for(const [key,e] of fields(s))query.set(key,e.tagName==='SELECT'?e.value:String(e===lengthInput?s.data.length:e===wardrobeWidth?s.data.width:s.data.height))
  return location.origin+location.pathname+'?'+query+'#'+query.get('model')
 }
 function restore(){
@@ -304,10 +345,11 @@ function restore(){
  s.data.on=q.get('light')!=='0'
  s.data.evening=!s.data.w&&q.get('evening')==='1'
  if(['en','ru','ky'].includes(q.get('lang')))currentLang=q.get('lang')
+ if(clean.some(([e])=>e.closest('.modules')&&e.value!=='base'))s.el.closest('.studio').querySelector('.modules').open=true
  if(clean.some(([e])=>e.closest('.finish')&&e.value!=='base'))s.el.closest('.studio').querySelector('.finish').open=true
 }
 function customFinish(unit){
- return [...unit.querySelectorAll('.finish select')].some(e=>e.value!=='base')
+ return [...unit.querySelectorAll('.finish select,.modules select,.decor')].some(e=>e.value!=='base')
 }
 function specs(s){
  const unit=s.el.closest('.studio'),d=s.data
@@ -318,11 +360,14 @@ function specs(s){
   add('Стиль',design);add('Планировка',layout);add('Комплектация',packageInput)
   pairs.push([tr('Класс фурнитуры'),tr(d.kind==='recommended'?'Средняя':'Базовая')])
   add('Столешница',unit.querySelector('.countertop'))
+  if([...unit.querySelectorAll('.modules select')].some(e=>e.value!=='base')){
+   pairs.push([tr('Модули и техника'),[...unit.querySelectorAll('.modules select')].map(choice).join(' · ')])
+  }
  }
  add('Фасады',unit.querySelector('.surface'))
  pairs.push([tr('Цвет фасада'),unit.querySelector('.color-name').textContent])
  add('Ручки и профиль',unit.querySelector('.handle'))
- pairs.push([tr('Подсветка'),d.on?(d.design==='tech'?choice(led):tr('Подсветка включена')):tr('Подсветка выключена')])
+ pairs.push([tr('Подсветка'),d.on?(!d.w?choice(led):tr('Подсветка включена')):tr('Подсветка выключена')])
  return pairs
 }
 const pdf=$('#pdf')
@@ -352,7 +397,11 @@ $('#pdf .dismiss').onclick=()=>pdf.close()
 $('#pdf .print').onclick=()=>window.print()
 for(const s of studios){
  const unit=s.el.closest('.studio')
- for(const input of unit.querySelectorAll('.finish select'))input.onchange=refresh
+ for(const input of unit.querySelectorAll('.finish select,.modules select,.decor'))input.onchange=()=>{
+   if(input.className==='decor')unit.querySelector('.surface').value='base'
+   if(input.className==='surface'&&input.value!=='base')unit.querySelector('.decor').value='base'
+   refresh()
+ }
  unit.querySelector('.save').onclick=()=>preview(s)
  const shared=unit.querySelector('.shared'),url=shared.querySelector('input'),copy=shared.querySelector('button')
  unit.querySelector('.share').onclick=()=>{
@@ -362,6 +411,260 @@ for(const s of studios){
  }
  copy.onclick=async()=>{url.select();try{await navigator.clipboard.writeText(url.value);copy.textContent=tr('Скопировано')}catch{url.focus();url.select()}}
 }
+
+
+// Only whitelisted configuration values are persisted. Always rebuild text, price and links locally.
+Object.assign(kyTranslations,{'Сравнить':'Салыштыруу','В сравнении':'Салыштырууда','Сравнение проектов':'Долбоорлорду салыштыруу','Выберите ещё один проект для сравнения.':'Салыштыруу үчүн дагы бир долбоор тандаңыз.','Модель':'Модель','Стоимость':'Баасы','Без изменений':'Өзгөртүүсүз'})
+Object.assign(enTranslations,{'Сравнить':'Compare','В сравнении':'Comparing','Сравнение проектов':'Project comparison','Выберите ещё один проект для сравнения.':'Choose one more project to compare.','Модель':'Model','Стоимость':'Price','Без изменений':'Unchanged'})
+let compared=[]
+const storageKey='jampo:plans:v1'
+function decodePlan(encoded){
+ if(typeof encoded!=='string'||encoded.length>700)return
+ const query=new URLSearchParams(encoded)
+ const s=studios.find(s=>s.el.closest('.studio').id===query.get('model'))
+ if(!s||!/^[0-4]$/.test(query.get('finish'))||!['0','1'].includes(query.get('light')))return
+ const data={model:query.get('model'),finish:query.get('finish'),light:query.get('light')}
+ if(!s.data.w&&query.get('evening')==='1')data.evening='1'
+ for(const [key,e] of fields(s)){
+  const v=query.get(key)
+  if(e.tagName==='SELECT'){
+   if(![...e.options].some(o=>o.value===v))return
+  }else if(!/^\d{1,3}(\.\d{1,3})?$/.test(v)||+v<+e.dataset.min||+v>+e.dataset.max)return
+  data[key]=v
+ }
+ return {s,data,key:new URLSearchParams(data).toString()}
+}
+let saved=[]
+try{
+ const raw=JSON.parse(localStorage.getItem(storageKey))
+ if(Array.isArray(raw))saved=raw.slice(0,6).map(decodePlan).filter(Boolean)
+}catch{}
+function persist(){
+ try{localStorage.setItem(storageKey,JSON.stringify(saved.map(p=>p.key)));return tr('Сохранено в этом браузере.')}
+ catch{return tr('Браузер запретил сохранение. Проекты доступны только до перезагрузки.')}
+}
+function planInfo(plan){
+ const {s,data:d}=plan,w=s.data.w,unit=s.el.closest('.studio')
+ const labels=Object.fromEntries(fields(s).filter(([,e])=>e.options).map(([key,e])=>[key,[...e.options].find(o=>o.value===d[key]).textContent]))
+ const dec=finishes.find(item=>item.id===d.decor)
+ const color=dec?finishTitle(dec):unit.querySelectorAll('.swatches button')[+d.finish].getAttribute('aria-label')
+ const title=w?labels['wardrobe-type']:tr('Кухня')+' · '+labels.layout
+ const size=w?d['wardrobe-width']+' × '+d['wardrobe-height']+' '+tr('см'):d['kitchen-length']+' '+tr('пог. м')
+ const custom=['surface','countertop','handle','decor','storage','pitch','appliance','upper'].some(k=>d[k]&&d[k]!=='base')
+ let price=tr('Индивидуальный расчёт')
+ if(!custom&&w&&d.filling==='standard'){
+  const item=wardrobeRates[d['wardrobe-type']],area=+d['wardrobe-width']*+d['wardrobe-height']/10000
+  const values=[item.min*area,item.max*area]
+  price=values.map(v=>somFmt.format(Math.round(v*87.4492/100)*100)).join('–')+(currentLang==='en'?' som':' сом')+' / '+values.map(v=>usdFmt.format(v)).join('–')+' $'
+ }else if(!custom&&!w&&d.design==='classic'&&d.layout==='straight'){
+  const rate=rates[d['kitchen-package']]
+  price=[rate.min,rate.max].map(v=>fmt.format(Math.round(v*d['kitchen-length']))).join('–')+(currentLang==='en'?' som':' сом')
+ }
+ const details=[w?labels.filling:[labels.design,labels['kitchen-package'],labels.pitch,labels.storage,labels.upper,labels.appliance].join(' · '),labels.surface,labels.handle,labels.countertop,d.light==='0'?tr('Подсветка выключена'):labels.led||tr('Подсветка включена'),d.evening?tr('Вечер'):''].filter(Boolean).join(' · ')
+ return {color,title,size,price,details,dec,labels}
+}
+function compareProjects(){
+ const panel=$('#compare-plans')
+ panel.replaceChildren()
+ const rows=[...document.querySelectorAll('.saved-list article')]
+ compared=compared.filter(p=>saved.includes(p))
+ rows.forEach((row,i)=>{
+  const b=row.querySelector('.compare-plan'),chosen=compared.includes(saved[i])
+  b.setAttribute('aria-pressed',String(chosen))
+  b.textContent=tr(chosen?'В сравнении':'Сравнить')
+ })
+ if(compared.length<2){
+  if(compared.length)panel.textContent=tr('Выберите ещё один проект для сравнения.')
+  return
+ }
+ const view=compared.map(planInfo)
+ const table=document.createElement('table')
+ const caption=table.createCaption()
+ caption.textContent=tr('Сравнение проектов')
+ panel.append(table)
+ const add=(name,values)=>{
+  if(!values.some(Boolean))return
+  const title=document.createElement('th')
+  title.colSpan=2;title.scope='rowgroup';title.textContent=tr(name)
+  const body=table.createTBody()
+  body.insertRow().append(title)
+  const line=body.insertRow()
+  for(const v of values)line.insertCell().textContent=v||'—'
+  if(values[0]!==values[1])line.className='different'
+ }
+ add('Модель',view.map((v,i)=>'0'+(saved.indexOf(compared[i])+1)+' · '+v.title))
+ add('Размеры',view.map(v=>v.size))
+ add('Цвет фасада',view.map(v=>v.color))
+ for(const [name,key] of [['Стиль','design'],['Комплектация','kitchen-package'],['Наполнение','filling'],['Фасады','surface'],['Столешница','countertop'],['Ширина секций','pitch'],['Верхний ряд','upper'],['Нижний ряд','storage'],['Техника','appliance'],['Ручки и профиль','handle']])add(name,view.map(v=>v.labels[key]))
+ add('Подсветка',view.map((v,i)=>compared[i].data.light==='0'?tr('Подсветка выключена'):v.labels.led||tr('Подсветка включена')))
+ add('Стоимость',view.map(v=>v.price))
+ const row=table.insertRow()
+ compared.forEach(p=>{
+   const a=rows[saved.indexOf(p)].querySelector('a[href^="https://wa.me"]').cloneNode()
+   a.textContent='WhatsApp ↗';row.insertCell().append(a)
+ })
+}
+function renderSaved(status=''){
+ const root=$('.saved-list')
+ root.replaceChildren()
+ document.querySelectorAll('.project-count').forEach(el=>el.textContent=saved.length)
+ $('#save-status').textContent=status||(!saved.length?tr('Сначала добавьте вариант в избранное.'):'')
+ function add(parent,tag,text){
+  const node=document.createElement(tag);node.textContent=text;parent.append(node);return node
+ }
+ saved.forEach((p,index)=>{
+  const {s,data:d}=p,{title,color,size,price,details,dec}=planInfo(p)
+  const card=add(root,'article','')
+  const tag=add(card,'small','0'+(index+1)+' / '+title)
+  tag.style.setProperty('--plan',dec?.color||['#bc8e63','#e5dfd3','#71775e','#825738','#454849'][+d.finish])
+  add(card,'h3',size)
+  add(card,'b',color);add(card,'p',details)
+  add(card,'strong',price)
+  const url=location.origin+location.pathname+'?'+p.key+'&lang='+currentLang+'#'+d.model
+  const compare=add(card,'button',tr('Сравнить'))
+  compare.className='compare-plan'
+  compare.onclick=()=>{
+   if(compared.includes(p))compared=compared.filter(el=>el!==p)
+   else compared=[...compared.slice(-1),p]
+   compareProjects()
+   if(compared.length===2){$('#compare-plans').focus({preventScroll:true});$('#compare-plans').scrollIntoView()}
+  }
+  const edit=add(card,'a',tr('Изменить')+' ↗');edit.href=url;edit.className='edit-plan'
+  const draft=[tr('Здравствуйте! Хочу обсудить этот вариант.'),title,size,color,details,price,tr('Цена ориентировочная и может быть ниже после замера и согласования. Бесплатная доставка по Бишкеку.'),url].join('\n')
+  const row=add(card,'div','')
+  for(const phone of ['996555424216','996556117760']){
+   const a=add(row,'a','WhatsApp · 0'+phone.slice(3)+' ↗')
+   a.href='https://wa.me/'+phone+'?text='+encodeURIComponent(draft);a.target='_blank';a.rel='noopener noreferrer'
+  }
+  const remove=add(card,'button',tr('Удалить'))
+  remove.className='remove-plan'
+  remove.setAttribute('aria-label',tr('Удалить')+' · '+title+' '+size)
+  remove.onclick=()=>{
+   saved.splice(index,1)
+   renderSaved(persist())
+   const controls=root.querySelectorAll('.remove-plan')
+   ;(controls[Math.min(index,controls.length-1)]||$('#saved-heading')).focus()
+  }
+ })
+ compareProjects()
+ if(saved.length)add(root,'p',tr('Цена ориентировочная и может быть ниже после замера и согласования. Бесплатная доставка по Бишкеку.')).className='saved-policy'
+}
+for(const s of studios){
+ const unit=s.el.closest('.studio')
+ unit.querySelector('.pin').onclick=()=>{
+   if(!s.data.valid)return
+   const p=decodePlan(new URL(config(s)).search)
+   if(!p)return
+   let status
+   if(saved.some(x=>x.key===p.key))status=tr('Этот вариант уже в избранном.')
+   else if(saved.length>=6)status=tr('Удалите один из шести вариантов, чтобы добавить новый.')
+   else {saved.push(p);status=persist()}
+   renderSaved(status);$('#saved-heading').focus({preventScroll:true});$('#saved').scrollIntoView()
+ }
+}
+
+
+// The room bitmap is never serialised, stored or included in a project.
+const room=$('#room'),fileInput=room.querySelector('input[type=file]'),scene=room.querySelector('.room-scene')
+const surface=scene.querySelector('canvas'),brush=surface.getContext('2d')
+const scale=$('#scale'),tilt=$('#tilt'),brightness=$('#brightness')
+const item=document.createElement('canvas')
+let background,revision=0,px=.5,py=.57,drag,approx,queued=0
+function redraw(){
+ queued=0
+ if(!background)return
+ const w=surface.width,h=surface.height
+ brush.drawImage(background,0,0,w,h)
+ brush.save()
+ brush.translate(w*px,h*py)
+ brush.rotate(+tilt.value*Math.PI/180)
+ const k=Math.min(w/item.width,h/item.height)*scale.value/100
+ const width=item.width*k,height=item.height*k
+ brush.filter='brightness('+brightness.value+'%)'
+ brush.drawImage(item,-width/2,-height/2,width,height)
+ brush.restore()
+}
+function frameRoom(){if(!queued)queued=requestAnimationFrame(redraw)}
+function recenter(){
+ px=.5;py=.57;scale.value=77;tilt.value=0;brightness.value=97;frameRoom()
+}
+function clearRoom(){
+ revision++;if(background)background.width=background.height=1;background=null;drag=null
+ fileInput.value='';scene.hidden=true;surface.width=surface.height=1
+ $('.file-info').textContent=tr('JPG, PNG, WebP · до 12 МБ')
+ recenter()
+}
+function moveTo(x,y){px=Math.min(1,Math.max(0,x));py=Math.min(1,Math.max(0,y));frameRoom()}
+surface.onpointerdown=e=>{
+ if(!e.isPrimary)return
+ const r=surface.getBoundingClientRect()
+ surface.setPointerCapture(e.pointerId)
+ drag={x:e.clientX,y:e.clientY,px,py,w:r.width,h:r.height}
+}
+surface.onpointermove=e=>{
+ if(drag&&e.isPrimary)moveTo(drag.px+(e.clientX-drag.x)/drag.w,drag.py+(e.clientY-drag.y)/drag.h)
+}
+surface.onlostpointercapture=()=>drag=null
+surface.onkeydown=e=>{
+ const i=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(e.key)
+ if(i<0)return
+ e.preventDefault();moveTo(px+[-.02,.02,0,0][i],py+[0,0,-.02,.02][i])
+}
+for(const el of [scale,tilt,brightness])el.oninput=frameRoom
+$('.recenter').onclick=recenter
+$('.forget').onclick=()=>{clearRoom();fileInput.focus()}
+$('.room-exit').onclick=()=>room.close()
+room.onclose=()=>{clearRoom();item.width=item.height=1}
+fileInput.onchange=async()=>{
+ const f=fileInput.files[0]
+ if(!f)return
+ clearRoom()
+ const version=revision
+ try{
+  if(f.size>12*1024*1024||!['image/png','image/jpeg','image/webp'].includes(f.type))throw Error()
+  const header=new Uint8Array(await f.slice(0,12).arrayBuffer())
+  if(!((header[0]===255&&header[1]===216)||(header[0]===137&&header[1]===80)||String.fromCharCode(...header.slice(8))==='WEBP'))throw Error()
+  if(version!==revision)return
+  const image=await createImageBitmap(f,{imageOrientation:'from-image'})
+  if(version!==revision||!room.open){image.close();return}
+  const ratio=Math.min(1,1440/Math.max(image.width,image.height))
+  surface.width=Math.max(1,Math.round(image.width*ratio));surface.height=Math.max(1,Math.round(image.height*ratio))
+  background=document.createElement('canvas')
+  background.width=surface.width;background.height=surface.height
+  background.getContext('2d').drawImage(image,0,0,surface.width,surface.height)
+  image.close();scene.hidden=false
+  $('.file-info').textContent=approx?tr('Упрощённый эскиз без деталей'):''
+  redraw();room.scrollTop=0
+ }catch{
+  if(version===revision)$('.file-info').textContent=tr('Не удалось открыть фото. Выберите JPG, PNG или WebP до 12 МБ.')
+ }
+}
+function silhouette(s){
+ item.width=960;item.height=700
+ const c=item.getContext('2d'),d=s.data
+ const w=Math.min(880,d.w?640*d.width/d.height:d.length*270),h=d.w?Math.min(640,880*d.height/d.width):Math.min(630,880*2.22/d.length)
+ const count=Math.max(1,Math.min(24,Math.round(d.w?d.width/(d.kind==='sliding'?100:50):d.length/.6)))
+ c.translate((960-w)/2,(700-h)/2)
+ c.fillStyle='#241d1838';c.fillRect(-4,h-3,w+8,10)
+ const fill=d.decor?.color||['#c99a67','#e7e1d7','#777d61','#80543c','#454849'][d.color]
+ for(const [y,height] of d.w?[[0,h]]:[[0,h*.33],[h*.61,h*.39]]){
+  for(let i=0;i<count;i++){
+   c.fillStyle=fill;c.fillRect(i*w/count,y,w/count-2,height)
+   c.fillStyle='#494239';c.fillRect((i+.88)*w/count,y+.4*height,3,height*.21)
+  }
+ }
+ if(!d.w){c.fillStyle='#635849';c.fillRect(-2,h*.61,w+4,7)}
+}
+for(const s of studios){
+ s.el.closest('.studio').querySelector('.try').onclick=()=>{
+  if(!s.data.valid)return
+  clearRoom()
+  approx=s.el.classList.contains('static')||!s.data.snapshot?.(item)
+  if(approx)silhouette(s)
+  room.showModal();room.scrollTop=0
+ }
+}
+
 restore()
 
 for(const control of [design,layout,led,filling])control.onchange=()=>{
@@ -372,7 +675,7 @@ for(const control of [design,layout,led,filling])control.onchange=()=>{
 function refresh(){
  $('#project-link').href='https://wa.me/996555424216?text='+encodeURIComponent(tr('Здравствуйте! Хочу заказать платный 3D-проект кухни. Подскажите стоимость, сроки и какие замеры вам нужны.'))
  const tech=design.value==='tech',custom=tech||layout.value!=='straight'||customFinish($('.kitchen'))
- $('#temperature').hidden=!tech
+ $('#temperature').hidden=false
  $('.compact-note').hidden=layout.value==='straight'||Number(lengthInput.value.replace(',','.'))>=(layout.value==='u'?4.6:2.9)
  $('.calc-includes').hidden=custom
  $('.custom-note').hidden=!custom
@@ -387,6 +690,12 @@ function refresh(){
  Object.assign(studios[1].data,{length,kind:packageInput.value,valid:!!length})
  studios.forEach(s=>{
   const unit=s.el.closest('.studio'),control=key=>unit.querySelector('.'+key)?.value||'base'
+  s.data.decor=finishes.find(d=>d.id===control('decor'))
+  for(const key of ['pitch','storage','upper','appliance'])s.data[key]=control(key)
+  unit.querySelector('.decor-note').hidden=!s.data.decor
+  unit.querySelectorAll('.atelier-tools button').forEach(b=>b.disabled=!s.data.valid)
+
+
   const changes=[control('surface'),control('handle'),control('countertop')]
   Object.assign(s.data,{surface:changes[0],handle:changes[1],counter:changes[2]})
   unit.querySelectorAll('.export button').forEach(b=>b.disabled=!s.data.valid)
@@ -405,7 +714,7 @@ function refresh(){
    $('#wardrobe-som').textContent=somFmt.format(minSom)+'–'+somFmt.format(maxSom)+currency
    $('#wardrobe-usd').textContent=usdFmt.format(minUsd)+'–'+usdFmt.format(maxUsd)+' $'
    const message=currentLang==="ky"?"Саламатсызбы! Шкафты эсептеп бериңизчи: "+wardrobeLabel.toLowerCase()+", туурасы "+width+" см, бийиктиги "+height+" см, фасаддын аянты "+areaLabel+" м². Болжолдуу баа: "+usdFmt.format(minUsd)+"–"+usdFmt.format(maxUsd)+" $ / "+somFmt.format(minSom)+"–"+somFmt.format(maxSom)+" сом.":currentLang==="en"?"Hello! Please estimate a wardrobe: "+wardrobeLabel.toLowerCase()+", width "+width+" cm, height "+height+" cm, front area "+areaLabel+" m². Estimated price: "+usdFmt.format(minUsd)+"–"+usdFmt.format(maxUsd)+" USD / "+somFmt.format(minSom)+"–"+somFmt.format(maxSom)+" som.":"Здравствуйте! Хочу рассчитать шкаф: "+wardrobeLabel.toLowerCase()+", ширина "+width+" см, высота "+height+" см, площадь фасада "+areaLabel+" м². Предварительная оценка: "+usdFmt.format(minUsd)+"–"+usdFmt.format(maxUsd)+" $ / "+somFmt.format(minSom)+"–"+somFmt.format(maxSom)+" сом.";
-    
+
    if(filling.value==='standard'&&!customFinish($('.wardrobe')))send(true,message)
    else{
      $('#wardrobe-area').textContent=areaLabel+' m²'
@@ -424,12 +733,12 @@ function refresh(){
   total.textContent=fmt.format(min)+'–'+fmt.format(max)+currency
   perMeter.textContent=fmt.format(item.min)+'–'+fmt.format(item.max)+currency+' / '+tr('пог. м')
   const message=currentLang==="ky"?"Саламатсызбы! Ашканага эсеп чыгарып бериңизчи: "+itemLabel.toLowerCase()+", узундугу "+lengthLabel+" погондук метр. Сайттагы болжолдуу баа: "+fmt.format(min)+"–"+fmt.format(max)+" сом. Үстөл тактайы 38 мм.":currentLang==="en"?"Hello! Please estimate a kitchen: "+itemLabel.toLowerCase()+", length "+lengthLabel+" linear metres. Estimated website price: "+fmt.format(min)+"–"+fmt.format(max)+" som. 38 mm worktop.":"Здравствуйте! Рассчитайте, пожалуйста, кухню: "+itemLabel.toLowerCase()+", длина "+lengthLabel+" пог. м. Предварительная стоимость на сайте: "+fmt.format(min)+"–"+fmt.format(max)+" сом. Столешница 38 мм.";
-    
+
   if(!custom)send(false,message)
   else{
    total.textContent=tr('Индивидуальный расчёт')
    perMeter.textContent=tr('Примерная схема. Длины сторон уточним при замере.')
-   send(false,[concept,tr('Кухня'),choice(design),choice(layout),lengthLabel+' '+tr('пог. м'),itemLabel,tech?tr('Встроенная техника')+' · LED '+choice(led):''].filter(Boolean).join(' · '))
+   send(false,[concept,tr('Кухня'),choice(design),choice(layout),lengthLabel+' '+tr('пог. м'),itemLabel,''].filter(Boolean).join(' · '))
   }
  }else{total.textContent=perMeter.textContent='—';send(false,null)}
 }
@@ -447,9 +756,9 @@ lamp.onclick=()=>lamp.setAttribute('aria-pressed',!$('.photo').classList.toggle(
 $('#language-toggle').onchange=e=>{
  currentLang=e.target.value
  try{localStorage.setItem('jampo-language',currentLang)}catch{}
- translateStatic(currentLang);refresh();catalog()
+ translateStatic(currentLang);refresh();drawBook();renderSaved();catalog()
 }
-translateStatic(currentLang);refresh()
+translateStatic(currentLang);refresh();drawBook();renderSaved()
 let filter='all'
 function catalog(){
  const lang=['ru','ky','en'].indexOf(currentLang)
@@ -525,13 +834,13 @@ const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(e.isIntersecting){
   if(!minimal.matches){
    const photo=e.target.matches('img,.card-visual,.split,.models article>div')
-   const frames=photo?[{clipPath:'inset(9% 0 0 round 14px)',opacity:.6},{clipPath:'inset(0% 0 0 round 14px)',opacity:1}]:[{opacity:.5,transform:'translateY(16px)'},{opacity:1,transform:'none'}]
+   const frames=photo?[{transform:'translateY(14px)',opacity:.56},{transform:'none',opacity:1}]:[{opacity:.5,transform:'translateY(16px)'},{opacity:1,transform:'none'}]
    e.target.animate(frames,{duration:photo?760:490,easing:'cubic-bezier(.2,.75,.18,1)'})
   }
   reveal.unobserve(e.target)
  }
 }))
-document.querySelectorAll('.studio-title,.service img,.models article>div,.card-visual,.split,.compare h2,.step,.social-copy').forEach(el=>reveal.observe(el))
+document.querySelectorAll('.studio-title,.atelier .intro,.swatch-book,.saved .intro,.service img,.models article>div,.card-visual,.split,.compare h2,.step,.social-copy').forEach(el=>reveal.observe(el))
 
 const frame=$('.frame')
 let raf
@@ -541,7 +850,23 @@ function scrollMotion(){
  frame.style.transform=minimal.matches?'':'scale('+(1+progress*.065)+')'
 }
 window.addEventListener('scroll',()=>{if(!raf&&!minimal.matches&&scrollY<innerHeight*2)raf=requestAnimationFrame(scrollMotion)},{passive:true})
-minimal.onchange=scrollMotion
+minimal.onchange=()=>{
+ scrollMotion()
+ if(minimal.matches)document.getAnimations().forEach(a=>{if(a.playbackRate>0&&a.effect?.getTiming().iterations===1)a.finish()})
+ studios.forEach(s=>s.data.render?.())
+}
+const glow=$('.hero .photo')
+let glowFrame=0,dx=0,dy=0
+glow.parentElement.addEventListener('pointermove',e=>{
+ if(minimal.matches||e.pointerType!=='mouse')return
+ dx=e.clientX;dy=e.clientY
+ if(!glowFrame)glowFrame=requestAnimationFrame(()=>{
+  glowFrame=0
+  const r=glow.getBoundingClientRect()
+  glow.style.setProperty('--beam-x',((dx-r.left)/r.width-.65)*120+'px')
+  glow.style.setProperty('--beam-y',((dy-r.top)/r.height-.45)*70+'px')
+ })
+},{passive:true})
 const lazy=new IntersectionObserver(entries=>entries.forEach(async entry=>{
  const el=entry.target,s=studios.find(s=>s.el===el)
  s.data.visible=entry.isIntersecting

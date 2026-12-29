@@ -76,7 +76,7 @@ const out=process.env.QA_DIR||'../'
  assert(new URL(await L('.kitchen .shared input').inputValue()).searchParams.get('evening')==='1')
  await center('.kitchen .stage')
  await press('.night')
- await press('.kitchen summary')
+ await press('.kitchen .finish summary')
  await center('.kitchen .finish')
  await press('.kitchen [data-texture=marble]')
  await press('.kitchen [data-texture=fluted]')

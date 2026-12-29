@@ -35,6 +35,7 @@
 <link rel="preload" href="manrope-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="project.css">
+<link rel="stylesheet" href="atelier.css">
 <script defer src="catalog.js"></script>
 <script defer src="app.js"></script>
 </head>
@@ -50,12 +51,20 @@
 <p>Кухни и шкафы на заказ в Бишкеке. Бесплатная доставка по городу.</p>
 <div class="hero-links"><a class="button" href="#catalog">Смотреть каталог <span>↗</span></a>
 <a class="button secondary" href="#wardrobe">Шкаф в 3D <span>↘</span></a></div>
+<a class="material-jump" href="#atelier"><i aria-hidden="true"></i><span>Студия материалов</span> ↘</a>
 </div>
 <div class="photo"><div class="frame">
 <img src="panorama-1920.webp" srcset="panorama-960.webp 960w,panorama-1920.webp 1920w" sizes="100vw" width="1920" height="820" fetchpriority="high" alt="Визуализация кухни">
 </div><a class="spot" href="#calculator"><i aria-hidden="true">+</i><span>Кухня в 3D</span></a>
 <button class="photo-light" aria-pressed="true" aria-label="Подсветка"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg><span>Подсветка</span></button>
 </div></section>
+<section id="atelier" class="shell atelier" aria-labelledby="decor-heading">
+<div class="intro"><div><div class="eyebrow">Студия материалов</div><h2 id="decor-heading">Выберите фасад</h2></div>
+<p>Примерьте декор на кухне или шкафу. Оттенки на экране приблизительные. Наличие и стоимость уточняйте у мастера.</p></div>
+<div class="palette-actions"><div class="brand-tabs" role="group" aria-label="Производитель"><button aria-pressed="true" data-brand="">Все</button><button aria-pressed="false" data-brand="EGGER">EGGER</button><button aria-pressed="false" data-brand="Kronospan">Kronospan</button><button aria-pressed="false" data-brand="REHAU">REHAU</button></div><a href="#saved"><span>Мои проекты</span> <b class="project-count">0</b> ↘</a></div>
+<div class="swatch-book"></div>
+<div class="apply-row"><div><strong class="decor-title" aria-live="polite"></strong><a class="source" rel="noopener noreferrer" target="_blank">На сайте производителя ↗</a></div>
+<div><button class="apply-k">На кухню</button><button class="apply-w">На шкаф</button></div></div></section>
 <section class="studio wardrobe" id="wardrobe">
 <div class="studio-title"><div class="eyebrow">01 / Конструктор</div><h2>Соберите свой шкаф</h2></div>
 <div class="stage" data-stage="wardrobe">
@@ -71,6 +80,7 @@
 <label class="extra" for="filling">Наполнение</label><select id="filling"><option value="standard">Комбинированное</option><option value="shelves">Полки и ящики</option><option value="rail">Штанги и полки</option></select><div class="dims"><div class="dimension"><label for="wardrobe-width">Ширина</label><div class="counter"><button aria-label="Уменьшить" id="wardrobe-width-minus" data-step="-1">−</button><input id="wardrobe-width" type="text" inputmode="decimal" value="200" data-min="40" data-max="600" data-step-size="5" maxlength="8" aria-describedby="wardrobe-width-hint"><span>см</span><button aria-label="Увеличить" id="wardrobe-width-plus" data-step="1">+</button></div><small id="wardrobe-width-hint" hidden>40–600 см</small></div><div class="dimension"><label for="wardrobe-height">Высота</label><div class="counter"><button aria-label="Уменьшить" id="wardrobe-height-minus" data-step="-1">−</button><input id="wardrobe-height" type="text" inputmode="decimal" value="220" data-min="50" data-max="350" data-step-size="5" maxlength="8" aria-describedby="wardrobe-height-hint"><span>см</span><button aria-label="Увеличить" id="wardrobe-height-plus" data-step="1">+</button></div><small id="wardrobe-height-hint" hidden>50–350 см</small></div></div>
 <div class="materials"><div><span>Цвет фасада</span> · <span class="color-name">Дуб</span></div>
 <div class="swatches"><button aria-label="Дуб" aria-pressed="true"></button><button aria-label="Молочный" aria-pressed="false"></button><button aria-label="Олива" aria-pressed="false"></button><button aria-label="Орех" aria-pressed="false"></button><button aria-label="Графит" aria-pressed="false"></button></div></div>
+<div class="decor-select"><label><span>Декор фасада</span><select class="decor"><option value="base">Стандартная палитра</option><option value="U665">EGGER U665 ST9 · Stone Green</option><option value="U702">EGGER U702 ST9 · Cashmere Grey</option><option value="K003">Kronospan K003 · Gold Craft Oak</option><option value="K004">Kronospan K004 · Tobacco Craft Oak</option><option value="1917L">REHAU 1917L · Cappuccino</option><option value="1918L">REHAU 1918L · Cappuccino</option></select></label><a href="#atelier">Смотреть образцы ↗</a><p hidden class="decor-note">Декор для визуализации. Наличие и совместимость уточните у мастера.</p></div>
 <details class="finish"><summary>Отделка и фурнитура</summary>
 <label><span>Фасады</span><select class="surface"><option value="base">По комплектации</option><option value="matte">Матовый фасад</option><option value="gloss">Глянцевый акрил</option><option value="fluted">Рифлёный фасад</option></select></label>
 
@@ -79,7 +89,7 @@
 <p class="fine">Цвета и наполнение показаны для примера. Уточните варианты у мастера.</p>
 <div class="quote" aria-live="polite"><span>Примерная стоимость</span>
 <strong id="wardrobe-som">—</strong><b id="wardrobe-usd"></b><p id="wardrobe-area"></p>
-</div><p class="disclaimer">Цена ориентировочная. После замера и согласования она может быть ниже. Доставка по Бишкеку бесплатная.</p><div class="export"><button class="save">Сохранить PDF</button><button class="share">Ссылка на проект</button></div>
+</div><p class="disclaimer">Цена ориентировочная. После замера и согласования она может быть ниже. Доставка по Бишкеку бесплатная.</p><div class="atelier-tools"><button class="pin"><span>В избранное</span></button><button class="try">Примерить в комнате</button></div><a class="mine" href="#saved"><span>Мои проекты</span> · <b class="project-count">0</b> ↘</a><div class="export"><button class="save">Сохранить PDF</button><button class="share">Ссылка на проект</button></div>
 <div class="shared" hidden><input type="text" readonly aria-label="Ссылка на проект"><button type="button">Скопировать</button></div><div class="wa"><a target="_blank" rel="noopener noreferrer" id="wardrobe-whatsapp-one">WhatsApp · 0555 424 216 <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5 M5 5h14v14"/></svg></a><a target="_blank" rel="noopener noreferrer" id="wardrobe-whatsapp-two">WhatsApp · 0556 117 760 <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5 M5 5h14v14"/></svg></a></div>
 <p class="wardrobe-note">Расчёт ориентировочный. Сомовый эквивалент пересчитывается по курсу НБКР на 28.10.2026: 1 $ = 87,4492 сом. Точную цену подтвердит мастер.</p>
 </div></section><section class="studio kitchen" id="calculator">
@@ -99,10 +109,16 @@
 <button class="circle rotate" data-direction="1" aria-label="Повернуть вправо"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M14 5l7 7-7 7M3 12h18"/></svg></button></div></div>
 <div class="settings"><p class="help">Нажмите на фасад, чтобы открыть. Потяните, чтобы повернуть.</p>
 
-<label class="extra" for="design">Стиль</label><select id="design"><option value="classic">Классика</option><option value="tech">Хай-тек</option></select><label class="extra" for="layout">Планировка</label><select id="layout"><option value="straight">Прямая</option><option value="corner">Угловая</option><option value="u">П-образная</option></select><div id="temperature" hidden><label class="extra" for="led">Свет LED</label><select id="led"><option value="warm">Тёплый</option><option value="cool">Нейтральный</option></select></div><label class="extra" for="kitchen-package">Комплектация</label><select id="kitchen-package"><option value="economy">Эконом · ЛДСП</option><option value="recommended">Рекомендованная · Акрил</option></select>
+<label class="extra" for="design">Стиль</label><select id="design"><option value="classic">Классика</option><option value="tech">Хай-тек</option></select><label class="extra" for="layout">Планировка</label><select id="layout"><option value="straight">Прямая</option><option value="corner">Угловая</option><option value="u">П-образная</option></select><details class="modules"><summary>Модули и техника</summary>
+<label><span>Ширина секций</span><select class="pitch"><option value="base">Стандартная</option><option value="narrow">Узкие секции</option><option value="wide">Широкие секции</option></select></label>
+<label><span>Нижний ряд</span><select class="storage"><option value="base">Смешанный</option><option value="drawers">Ящики</option><option value="doors">Дверцы</option></select></label>
+<label><span>Верхний ряд</span><select class="upper"><option value="base">Закрытые секции</option><option value="open">Открытые полки</option></select></label>
+<label><span>Техника</span><select class="appliance"><option value="base">Плита и духовка</option><option value="hob">Только варочная панель</option><option value="none">Без техники</option></select></label><p>Схема условная. При нехватке места техника скрывается.</p>
+</details><div id="temperature"><label class="extra" for="led">Свет LED</label><select id="led"><option value="warm">Тёплый</option><option value="cool">Нейтральный</option></select></div><label class="extra" for="kitchen-package">Комплектация</label><select id="kitchen-package"><option value="economy">Эконом · ЛДСП</option><option value="recommended">Рекомендованная · Акрил</option></select>
 <p id="package-detail"></p><div class="dimension"><label for="kitchen-length">Общая длина кухни</label><div class="counter"><button aria-label="Уменьшить" id="length-minus" data-step="-1">−</button><input id="kitchen-length" type="text" inputmode="decimal" value="3" data-min="0.5" data-max="30" data-step-size="0.1" maxlength="8" aria-describedby="kitchen-length-hint"><span>пог. м</span><button aria-label="Увеличить" id="length-plus" data-step="1">+</button></div><small id="kitchen-length-hint" hidden>0.5–30 пог. м</small></div>
 <div class="materials"><div><span>Цвет фасада</span> · <span class="color-name">Дуб</span></div>
 <div class="swatches"><button aria-label="Дуб" aria-pressed="true"></button><button aria-label="Молочный" aria-pressed="false"></button><button aria-label="Олива" aria-pressed="false"></button><button aria-label="Орех" aria-pressed="false"></button><button aria-label="Графит" aria-pressed="false"></button></div></div>
+<div class="decor-select"><label><span>Декор фасада</span><select class="decor"><option value="base">Стандартная палитра</option><option value="U665">EGGER U665 ST9 · Stone Green</option><option value="U702">EGGER U702 ST9 · Cashmere Grey</option><option value="K003">Kronospan K003 · Gold Craft Oak</option><option value="K004">Kronospan K004 · Tobacco Craft Oak</option><option value="1917L">REHAU 1917L · Cappuccino</option><option value="1918L">REHAU 1918L · Cappuccino</option></select></label><a href="#atelier">Смотреть образцы ↗</a><p hidden class="decor-note">Декор для визуализации. Наличие и совместимость уточните у мастера.</p></div>
 <details class="finish"><summary>Отделка и фурнитура</summary>
 <label><span>Фасады</span><select class="surface"><option value="base">По комплектации</option><option value="matte">Матовый фасад</option><option value="gloss">Глянцевый акрил</option><option value="fluted">Рифлёный фасад</option></select></label>
 <label><span>Столешница</span><select class="countertop"><option value="base">Базовая · 38 мм</option><option value="marble">Светлый мрамор</option><option value="graphite">Тёмный камень</option><option value="oak">Под дуб</option></select></label>
@@ -111,10 +127,12 @@
 <p class="fine">Цвета и наполнение показаны для примера. Уточните варианты у мастера.</p>
 <div class="quote" aria-live="polite"><span>Примерная стоимость</span>
 <strong id="estimate-total">—</strong><p id="estimate-per-meter"></p>
-</div><p class="disclaimer">Цена ориентировочная. После замера и согласования она может быть ниже. Доставка по Бишкеку бесплатная.</p><div class="export"><button class="save">Сохранить PDF</button><button class="share">Ссылка на проект</button></div>
+</div><p class="disclaimer">Цена ориентировочная. После замера и согласования она может быть ниже. Доставка по Бишкеку бесплатная.</p><div class="atelier-tools"><button class="pin"><span>В избранное</span></button><button class="try">Примерить в комнате</button></div><a class="mine" href="#saved"><span>Мои проекты</span> · <b class="project-count">0</b> ↘</a><div class="export"><button class="save">Сохранить PDF</button><button class="share">Ссылка на проект</button></div>
 <div class="shared" hidden><input type="text" readonly aria-label="Ссылка на проект"><button type="button">Скопировать</button></div><div class="wa"><a target="_blank" rel="noopener noreferrer" id="whatsapp-one">WhatsApp · 0555 424 216 <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5 M5 5h14v14"/></svg></a><a target="_blank" rel="noopener noreferrer" id="whatsapp-two">WhatsApp · 0556 117 760 <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5 M5 5h14v14"/></svg></a></div>
 <p class="compact-note" hidden>Схема условная. Для компактных угловых кухонь показан пример с увеличенными секциями.</p><p>Техника и подсветка показаны для примера и не входят в базовый расчёт.</p><p class="custom-note" hidden>Состав заказа и стоимость техники, подсветки и монтажа уточните у мастера.</p><div class="calc-includes"><strong>Уже включено</strong><p>Изготовление · сборка · установка<br>Бесплатная доставка по Бишкеку<br>Базовая мойка · столешница 38 мм</p></div><p class="calc-note" hidden>Расчёт примерный. Точную стоимость подтвердим после согласования размеров и комплектации.</p>
 </div></section>
+<section id="saved" class="shell saved" aria-labelledby="saved-heading"><div class="intro"><div><div class="eyebrow">Избранное</div><h2 id="saved-heading" tabindex="-1">Мои проекты</h2></div><p>Сохраняйте до шести вариантов в этом браузере. Сравните их и выберите проект для обсуждения в WhatsApp. Фото комнаты не сохраняется.</p></div>
+<div id="compare-plans" tabindex="-1" aria-live="polite"></div><div class="saved-list"></div><div role="status" id="save-status"></div></section>
 <section id="compare" class="shell compare">
 <div class="eyebrow">Визуализация</div><h2>Сравните отделку</h2>
 <p>Передвигайте ползунок, чтобы сравнить два варианта одной кухни.</p>
@@ -164,10 +182,21 @@
   <section class="shell social" aria-label="Instagram Jampo style"><div class="social-copy"><div class="eyebrow">Jampo style онлайн</div><h2>Больше наших работ — в Instagram</h2><p>Подписывайтесь на мастерскую и смотрите новые идеи мебели на заказ.</p><a class="button" href="https://www.instagram.com/jampo_style/" target="_blank" rel="noopener noreferrer">Открыть Instagram · @jampo_style ↗</a></div><a class="social-qr" href="https://www.instagram.com/jampo_style/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Instagram Jampo style по QR-коду"><img src="instagram.svg" width="168" height="168" loading="lazy" alt="QR-код Instagram @jampo_style"><span>Наведите камеру</span></a></section><div class="shell guides"><a href="kitchens/">Кухни на заказ в Бишкеке</a><a href="wardrobes/">Шкафы-купе в Бишкеке</a></div>
 <footer class="shell"><a class="brand" href="#top"><svg viewBox="0 0 40 42" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 38V11L18 3v35H2ZM24 38V3l14 8v27ZM8 38V14l4-2v26M30 38V12l3 2v24"/></svg>Jampo<i>Style</i></a><span>Доставка по Бишкеку — бесплатно</span><span>Бишкек · Кыргызстан</span><div class="credits">Фото интерьеров: <a href="https://unsplash.com/photos/spacious-modern-living-room-with-white-sofas-and-fireplace-yQvGZRrnk30" target="_blank" rel="noopener noreferrer">GoodLifeConstruction</a>, <a href="https://unsplash.com/photos/modern-living-room-with-large-windows-overlooking-trees-A9DmoCgM5iw" target="_blank" rel="noopener noreferrer">Clay Banks</a>, <a href="https://unsplash.com/photos/dining-room-with-wooden-table-and-modern-chairs-AptA9A5gjL0" target="_blank" rel="noopener noreferrer">Rochelle Lee</a> и <a href="https://unsplash.com/photos/modern-bedroom-with-large-white-wardrobe-and-dresser-Og7lgJjwESM" target="_blank" rel="noopener noreferrer">Caroline Badran</a> / Unsplash.</div></footer>
 
-<div class="quick" hidden><div id="shortcuts" hidden><a href="#calculator">Кухня в 3D</a><a href="#wardrobe">Шкаф в 3D</a><a href="#compare">Сравнить варианты</a><a href="#request">Оставить заявку</a></div><button type="button" aria-label="Быстрые действия" aria-expanded="false" aria-controls="shortcuts">+</button></div>
+<div class="quick" hidden><div id="shortcuts" hidden><a href="#atelier">Студия материалов</a><a href="#saved">Мои проекты</a><a href="#calculator">Кухня в 3D</a><a href="#wardrobe">Шкаф в 3D</a><a href="#compare">Сравнить варианты</a><a href="#request">Оставить заявку</a></div><button type="button" aria-label="Быстрые действия" aria-expanded="false" aria-controls="shortcuts">+</button></div>
 <dialog id="pdf" aria-labelledby="sheet-title"><div class="sheet-actions"><button class="print">Сохранить или распечатать</button><button class="dismiss">Закрыть</button><p>Выберите «Сохранить как PDF» в меню печати. На iPhone разверните лист двумя пальцами и выберите «Поделиться» → «Сохранить в Файлы».</p></div>
 <article class="sheet"><div class="mast">Jampo Style <time></time></div><h2 id="sheet-title"></h2><figure><canvas></canvas><img alt="" hidden><figcaption></figcaption></figure><dl></dl><div class="amount"></div><p class="policy"></p><p class="sheet-note"></p><div class="signature">Jampo Style · jampo-style.pages.dev</div></article></dialog>
-<dialog id="viewer" aria-labelledby="image-title">
+<dialog id="room" aria-labelledby="room-title">
+<div class="room-head"><h2 id="room-title">Примерка в комнате</h2><button class="room-exit" aria-label="Закрыть">×</button></div>
+<p>Визуальный эскиз без точного масштаба. Фото обрабатывается только в этой вкладке и удаляется при закрытии примерки.</p>
+<label class="file-box"><span>Выбрать фото комнаты</span><input type="file" accept="image/png,image/jpeg,image/webp"></label>
+<p class="file-info" role="status">JPG, PNG, WebP · до 12 МБ</p>
+<div class="room-scene" hidden><canvas tabindex="0" aria-label="Передвигайте мебель стрелками"></canvas>
+<p>Перетащите мебель пальцем или используйте стрелки.</p>
+<div class="room-options"><label><span>Масштаб</span><input type="range" min="10" max="160" value="77" id="scale"></label>
+<label><span>Наклон</span><input type="range" min="-20" max="20" value="0" id="tilt"></label>
+<label><span>Яркость</span><input type="range" min="40" max="140" value="97" id="brightness"></label></div>
+<div class="room-actions"><button class="recenter">Сбросить положение</button><button class="forget">Удалить фото</button></div></div>
+</dialog><dialog id="viewer" aria-labelledby="image-title">
 <div class="viewer-bar"><output></output><button class="zoom" aria-pressed="false">Увеличить</button><button class="exit" aria-label="Закрыть" autofocus>×</button></div>
 <div class="pan"><img draggable="false" alt=""></div>
 <div class="viewer-foot"><button aria-label="Назад" class="back">←</button><div aria-live="polite"><strong id="image-title"></strong><p></p></div><button aria-label="Далее" class="forward">→</button></div>

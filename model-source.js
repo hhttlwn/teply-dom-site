@@ -176,7 +176,7 @@ export function mount(el,state,reduced,fallback){
   }
  }
  function build(){
-  const key=[state.kind,state.layout,state.design,state.width,state.height,state.length,state.filling,state.reset].join('/')
+  const key=[state.kind,state.layout,state.design,state.width,state.height,state.length,state.filling,state.pitch,state.upper,state.storage,state.appliance,state.reset].join('/')
   const saved=key===layoutKey?parts:[]
   const selection=selector.selectedIndex
   layoutKey=key
@@ -196,7 +196,7 @@ export function mount(el,state,reduced,fallback){
   root.clear()
 
   const w=state.w
-  const tech=state.design==='tech',cool=tech&&state.led==='cool'
+  const tech=state.design==='tech',cool=state.led==='cool'
   const wings=w||state.layout==='straight'?0:state.layout==='corner'?1:2
   const run=w?0:Math.max(state.length,wings===2?4.6:wings?2.9:.5)
   const sideLength=wings?run*(wings===2?.235:.34):0
@@ -204,8 +204,9 @@ export function mount(el,state,reduced,fallback){
   H=w?state.height/100:2.22
   D=w?.55:.6
   const oak=wood(0),back=backs[state.on&&cool?2:+state.on]
-  const colour=[oak,ivory,'#71775e',wood(3),'#454849'][state.color]
-  const gloss=state.surface==='gloss'||state.surface==='base'&&state.kind==='recommended'
+  const decor=state.decor
+  const colour=decor?(decor.finish==='oak'?wood(0):decor.finish==='walnut'?wood(3):decor.color):[oak,ivory,'#71775e',wood(3),'#454849'][state.color]
+  const gloss=decor?decor.finish==='gloss':state.surface==='gloss'||state.surface==='base'&&state.kind==='recommended'
   const front=new T.MeshStandardMaterial({
     ...(colour.isTexture?{map:colour}:{color:colour}),
     roughness:gloss?.17:state.surface==="matte"?.96:.72,metalness:gloss?.11:0
@@ -364,7 +365,7 @@ export function mount(el,state,reduced,fallback){
    }
   }else{
 
-   const fac=state.surface!=='base'?front:tech?(state.color===1?'#46494a':'#e5e1d8'):state.surface==='base'&&state.kind==='recommended'?ivory:front
+   const fac=decor?front:state.surface!=='base'?front:tech?(state.color===1?'#46494a':'#e5e1d8'):state.surface==='base'&&state.kind==='recommended'?ivory:front
    const edge=tech?'#343738':oak,stone=({marble,graphite,oak})[state.counter]||(tech?'#b4b2ad':'#ded0b7')
    function drawer(unit,x,y,a,h,upper){
     const g=pivot(x,y,.012,unit)
@@ -401,6 +402,7 @@ export function mount(el,state,reduced,fallback){
     }
    }
    function oven(unit,x,a){
+    if(state.appliance!=='hob'){
     const inside='#171b1d',g=pivot(x,.113,.018,unit)
     box(x,.46,-.26,a-.035,.69,.46,inside,unit)
     for(let n=0;n<3;n++)box(x,.21+.16*n,-.02,a-.08,.012,.058,steel,unit)
@@ -417,6 +419,7 @@ export function mount(el,state,reduced,fallback){
     for(const side of [-1,1])round(unit,x+side*a*.32,.77,.051,.032,.034,steel).rotation.x=Math.PI/2
     box(x,.77,.036,a*.25,.059,.006,black,unit)
     for(let j=0;j<4;j++)box(x+(j-1.5)*.018,.77,.041,.01,.016,.002,new T.MeshBasicMaterial({color:0xffcf87}),unit)
+    }
     const stoveStart=unit.children.length
     box(x,.9,-.286,a-.02,.013,.49,'#171b1d',unit,.005)
     for(const i of [-1,1])for(const j of [-1,1]){
@@ -445,7 +448,7 @@ export function mount(el,state,reduced,fallback){
     unit.children.slice(sinkStart).forEach(o=>layer(o,0,.39,0))
    }
    function runUnits(unit,len,sideRun=false){
-    const n=Math.min(28,Math.max(1,Math.round(len/.596))),a=len/n
+    const n=Math.min(28,Math.max(1,Math.round(len/(state.pitch==="narrow"?.45:state.pitch==="wide"?.78:.596)))),a=len/n
     layer(box(0,.049,-.3,len-.014,.098,.492,dark,unit),0,-.17,0)
     layer(box(0,.87,-.278,len,.038,.653,stone,unit,.002),0,.32,0)
     layer(box(0,.47,-.58,len,.754,.024,dark,unit),0,0,-.35)
@@ -462,7 +465,7 @@ export function mount(el,state,reduced,fallback){
      }
      box(0,1.476,-.233,len,.015,.015,new T.MeshBasicMaterial({color:state.on?(cool?0xf8ffff:0xffe2a0):0x5e574d}),unit)
     }
-    const stove=n>=2&&!sideRun?Math.max(1,n-2):-1
+    const stove=state.appliance!=="none"&&n>=2&&!sideRun?Math.max(1,n-2):-1
     const basin=n>=4?1:0
     for(let i=0;i<n;i++){
      const x=-len/2+(i+.5)*a
@@ -473,16 +476,19 @@ export function mount(el,state,reduced,fallback){
        dishes(upper,0,1.859,-.151,a,i)
        dishes(upper,0,1.511,-.161,a,i+1)
       }
-      hinge(upper,0,1.858,.01,a,.704,i<n/2?-1:1,fac,'Верхняя дверца')
+      if(state.upper!=='open')hinge(upper,0,1.858,.01,a,.704,i<n/2?-1:1,fac,'Верхняя дверца')
      }
      box(x,.105,-.286,a-.022,.02,.56,edge,unit)
-     if(i===stove)oven(unit,x,a)
-     else if(sideRun||i!==basin&&(i%2===0||n===3)){
+     if(i===stove){
+      oven(unit,x,a)
+      if(state.appliance!=='hob')continue
+     }
+     if((sideRun||i!==basin)&&(state.storage==='drawers'||state.storage!=='doors'&&(sideRun||i%2===0||n===3))){
       drawer(unit,x,.22,a,.224,false)
       drawer(unit,x,.45,a,.233,false)
       drawer(unit,x,.71,a,.279,true)
      }else{
-      if(i===basin)sink(unit,x,a)
+      if(!sideRun&&i===basin)sink(unit,x,a)
       box(x,.46,-.26,a-.02,.023,.49,oak,unit)
       if(n<=10){dishes(unit,x,.48,-.257,a,i);dishes(unit,x,.12,-.249,a,i+1)}
       hinge(unit,x,.477,.014,a,.735,i<n/2?-1:1,front,'Нижняя дверца')
@@ -524,7 +530,7 @@ export function mount(el,state,reduced,fallback){
  function draw(time){
   frame=0
   if(!state.visible||!state.valid)return
-  const signature=[state.width,state.height,state.length,state.color,state.kind,state.on,state.design,state.layout,state.led,state.filling,state.reset,state.surface,state.handle,state.counter].join('/')
+  const signature=[state.width,state.height,state.length,state.color,state.kind,state.on,state.design,state.layout,state.led,state.filling,state.reset,state.surface,state.handle,state.counter,state.decor?.id,state.pitch,state.upper,state.storage,state.appliance].join('/')
   if(previous!==signature){build();previous=signature}
   const dt=Math.min(48,time-(stamp||time-16));stamp=time
   const follow=(from,to,speed)=>reduced.matches||Math.abs(from-to)<.001?to:to+(from-to)*Math.exp(-dt/speed)
@@ -539,7 +545,7 @@ export function mount(el,state,reduced,fallback){
   key.intensity=2.35-evening*1.53
   rim.intensity=.77+evening*.65
   ledWash.position.set(0,-.015,.8)
-  ledWash.color.set(state.design==='tech'&&state.led==='cool'?0xc5ebff:0xffcc82)
+  ledWash.color.set(state.led==='cool'?0xc5ebff:0xffcc82)
   ledWash.intensity=state.on?evening*1.04:0
   for(const {node,base,delta} of layers)node.position.copy(base).addScaledVector(delta,f)
   for(const part of parts){

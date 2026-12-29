@@ -1,3 +1,27 @@
+# Jampo Style / virtual studio
+
+Review branch jampo-studio-20261230, based on production 299bb6be9d41949d47ff0b9c8e59219a2bc6847e. Prior QA entries below describe earlier releases.
+
+## Materials
+- [EGGER U665 ST9 Stone Green (matte)](https://www.egger.com/en/furniture-interior-design/decors/U665_9?country=GB)
+- [EGGER U702 ST9 Cashmere Grey (matte)](https://www.egger.com/en/furniture-interior-design/decors/U702_9?country=GB)
+- [Kronospan K003 Gold Craft Oak (oak)](https://www.kronospan.com/en_ME/decors/view/kronodesign/standard/K003/)
+- [Kronospan K004 Tobacco Craft Oak (walnut)](https://www.kronospan.com/en_US/decors/view/kronodesign/standard/K004/)
+- [REHAU 1917L Cappuccino (gloss)](https://interior.rehau.com/en-en/surface-select/rauvisio-brilliant/cappuccino)
+- [REHAU 1918L Cappuccino (matte)](https://interior.rehau.com/en-en/surface-select/rauvisio-brilliant/cappuccino)
+
+Manufacturer pages are outbound links only. Samples and shader colours are illustrative approximations. No swatch files, trackers or account integrations added. No claims about availability, compatibility or regional prices. Branded finishes and nonstandard module options use an individual quote. Named ranges are illustrative selections, not a stock feed.
+
+## Checks
+
+Run node atelier-qa.cjs from the checkout with the same dependencies as below. Use PREVIEW with the HTTPS URL including the trailing slash for deployed checks. Also run qa.cjs, parts-qa.cjs, lab-qa.cjs, project-qa.cjs. The studio test uses a local existing example image as a test input. It checks actual changes to both canvases, module configurations, hardware, a six-entry palette, favourite persistence, comparison, removal, link restoration, WhatsApp drafts, PDF output, file type rejection, local overlay movement and reset. No WhatsApp submission. Desktop and mobile emulation include 1440, 390, 320, reduced motion and no WebGL.
+
+- Only whitelisted parameters are used to reconstruct saved configurations and prices. No names, phone numbers or uploaded photos in the plan store. Favourites are per browser and origin. Preview favourites do not transfer to production. Up to six saved variants. A device blocking storage can compare in memory.
+- Room preview uses the current WebGL rendering with local manual placement, tilt, brightness and scale. Without WebGL the overlay is a simple front elevation. Images never enter project links or PDF. There is no camera calibration, automatic wall detection, occlusion, measurement or AR. Use a physical material sample and site measurements before ordering.
+- The brief decorative transitions use opacity and transforms. The frame probe measures requestAnimationFrame scheduling in Chromium for a small transform, not real-device 3D frame rate. Real iOS/Android browsers and hardware GPU performance are unverified. Native print controls vary by platform.
+
+---
+
 # Jampo Style / kitchen assembly and gallery
 
 Test branch jampo-redesign-20261229. Base 8aca03c085c4e5539d9d138fc7d993a70d708fcf passed project-qa on https://175fae84.jampo-style.pages.dev/ before this layer was added. No production changes.

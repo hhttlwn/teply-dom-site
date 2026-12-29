@@ -45,7 +45,7 @@ const out=process.env.QA_DIR||'../'
   else await p.fill('#kitchen-length','3.6')
   await center(id+' .stage')
   if(w!==320)await L(id+' .stage canvas').waitFor()
-  await unit.locator('summary').click()
+  await unit.locator('.finish summary').click()
   const c=unit.locator('.stage canvas')
   for(const [k,v] of [['surface','gloss'],['surface','fluted'],['handle','black'],['handle','profile'],...(!wardrobe?[['countertop','graphite'],['countertop','marble']]:[])]){
    await center(id+' .stage')
