@@ -1,4 +1,19 @@
-# Jampo Style / interactive studio review
+# Jampo Style / project sharing and finish studio
+
+Review branch jampo-redesign-20261229 from 256a459df066b188c47222d6481a353757144a8a. Production and Search Console unchanged.
+
+## Local browser checks
+Chrome 159 on Windows. Single cold localhost samples before interaction with the same CSP as Pages, no throttling. LCP/load in milliseconds: 1440 × 960 1608/463, 390 × 844 276/269, 320 × 740 reduced motion + no WebGL 356/415. Mobile emulation, not physical phones. The calculator and parts regression scenarios below were repeated for this review.
+
+Run node project-qa.cjs in addition to the two regression scripts below. PREVIEW=https://<deployment>.jampo-style.pages.dev/ switches the test target and checks noindex on the preview. The main page and six translated guide paths are checked for English, Kyrgyz and Russian, navigation, sitemap, production canonical URLs, structured data, layout, unexpected origins, HTTP failures and console errors. Tests exercise the comparison slider by keyboard, quick actions, valid and invalid links, disabled export, all finish selectors, WebGL pixel changes and no-WebGL image fallback. No live messages sent.
+
+- Six one-page A4 PDFs via Chromium print, two configurations per language. Checked page count, exclusion of test form values and Cyrillic/Kyrgyz rendering. Save via the device print dialog. System print options vary by platform. The static fallback illustration is generic. Links carry validated design settings only. Custom finishes need a separate quote.
+- The comparison uses two renderings of the same concept, generated with compare-build.cjs. No matching before/after images cleared for publication were available. For a real case supply two authorised, unoccupied shots of the same kitchen from the same position before and after installation.
+- Analytics: no beacon found in the production HTML sampled. Private Cloudflare dashboard status not verified. No tracker, identifier, storage, form logging or CSP relaxation added. If approved later, check the Pages project Metrics / Web Analytics panel and review its required beacon origins before enabling. Compare aggregated page views by guide path and referrer where available. [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/faq/) has no custom events. Views cannot establish model selections, WhatsApp clicks, sent messages or lead attribution. No event backend assumed.
+
+---
+
+## Previous interactive studio review
 
 Base 7d09aec6d782dbf3d505aec6bf1efc9e66527c6e on jampo-redesign-20261229. Preview only. Static HTML, local Manrope incl. Cyrillic Extended, bundled Three.js 0.180.0 and generated editorial visualisation. No new external runtime origins. Original Unsplash credits, sitemap, verification, canonical, OG, JSON-LD, QR, two WhatsApp contacts and dated exchange rate retained.
 

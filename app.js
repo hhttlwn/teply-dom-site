@@ -70,6 +70,8 @@ Object.assign(kyTranslations,{"Открыть":"Ачуу","Закрыть":"Жа
 Object.assign(enTranslations,{"Открыть":"Open","Закрыть":"Close","Открыть всё":"Open all","Закрыть всё":"Close all","Сдвинуть двери":"Slide doors","Дверь":"Door","Полотно":"Sliding door","Ящик":"Drawer","Духовка":"Oven","Верхняя дверца":"Upper door","Нижняя дверца":"Base door","Выберите деталь":"Choose a part","Нажмите на фасад, чтобы открыть. Потяните, чтобы повернуть.":"Tap a front to open it. Drag to rotate.","Техника и подсветка показаны для примера и не входят в базовый расчёт.":"Appliances and lighting are illustrative and excluded from the base estimate.","Кухня в 3D":"3D kitchen","Шкаф в 3D":"3D wardrobe","Смотреть каталог":"View designs","Студия мебели · Бишкек":"Furniture studio · Bishkek","Показать кухню":"Explore kitchen","Кухни и шкафы на заказ в Бишкеке. Бесплатная доставка по городу.":"Custom kitchens and wardrobes in Bishkek. Free delivery within the city.","Детали":"Parts","Схема условная. Для компактных угловых кухонь показан пример с увеличенными секциями.":"Illustrative layout. Small corner kitchens use enlarged sections in the preview."})
 Object.assign(kyTranslations,{"3D-проект кухни":"Ашкананын 3D долбоору","Платная услуга · Стоимость по запросу":"Акы төлөнүүчү кызмат · Баасы суроо боюнча","Покажем будущую кухню до заказа. Подготовим детальную визуализацию по вашим размерам, планировке, материалам и цветам.":"Буйрутма берерден мурун ашканаңыз кандай болорун көрүңүз. Өлчөмдөрүңүзгө, пландооңузга, материалдарга жана түстөргө жараша деталдуу сүрөт даярдайбыз.","Состав проекта, количество ракурсов, сроки и цену согласуем с вами. Конструктор на сайте остаётся бесплатным.":"Долбоордун курамын, көрүнүштөрдүн санын, мөөнөтүн жана баасын сиз менен макулдашабыз. Сайттагы конструктор акысыз.","Запросить проект в WhatsApp ↗":"WhatsApp аркылуу долбоор сураңыз ↗","Здравствуйте! Хочу заказать платный 3D-проект кухни. Подскажите стоимость, сроки и какие замеры вам нужны.":"Саламатсызбы! Ашкананын акы төлөнүүчү 3D долбооруна буйрутма бергим келет. Баасын, мөөнөтүн жана керектүү өлчөмдөрдү айтып бересизби?"})
 Object.assign(enTranslations,{"3D-проект кухни":"3D kitchen design","Платная услуга · Стоимость по запросу":"Paid service · Price on request","Покажем будущую кухню до заказа. Подготовим детальную визуализацию по вашим размерам, планировке, материалам и цветам.":"See your kitchen before ordering. We create a detailed visualisation using your measurements, layout, materials and colours.","Состав проекта, количество ракурсов, сроки и цену согласуем с вами. Конструктор на сайте остаётся бесплатным.":"We agree on the scope, number of views, timing and price with you. The online configurator is free to use.","Запросить проект в WhatsApp ↗":"Request a design on WhatsApp ↗","Здравствуйте! Хочу заказать платный 3D-проект кухни. Подскажите стоимость, сроки и какие замеры вам нужны.":"Hello! I’d like to order a paid 3D kitchen design. What is the price, timeline and which measurements do you need?"})
+Object.assign(kyTranslations,{"Фасады":"Фасаддар","По комплектации":"Топтом боюнча","Матовый фасад":"Күңүрт фасад","Глянцевый акрил":"Жалтырак акрил","Рифлёный фасад":"Сайлуу фасад","Ручки и профиль":"Туткалар жана профиль","Стандартные":"Стандарттык","Чёрный металл":"Кара металл","Встроенный профиль":"Камтылган профиль","Столешница":"Үстөл тактайы","Базовая · 38 мм":"Стандарттык · 38 мм","Светлый мрамор":"Ачык мрамор","Тёмный камень":"Кара таш","Под дуб":"Эмен өңдүү","Отделка и фурнитура":"Жасалгалоо жана фурнитура","Варианты для визуализации. Нестандартные материалы и фурнитуру мастер рассчитает отдельно.":"Көрсөтмө үлгүлөр. Өзгөчө материалдар менен фурнитуранын баасын уста өзүнчө эсептейт.","Сохранить PDF":"PDF сактоо","Ссылка на проект":"Долбоордун шилтемеси","Скопировать":"Көчүрүү","Скопировано":"Көчүрүлдү","Закрыть":"Жабуу","Сохранить или распечатать":"Сактоо же басып чыгаруу","Выберите «Сохранить как PDF» в меню печати. На iPhone разверните лист двумя пальцами и выберите «Поделиться» → «Сохранить в Файлы».":"Басып чыгаруу менюсунан «PDF катары сактоо» тандаңыз. iPhone телефондо баракты эки манжа менен чоңойтуп, «Бөлүшүү» → «Файлдарга сактоо» тандаңыз.","Размеры":"Өлчөмдөрү","Подсветка включена":"Жарык күйгүзүлгөн","Подсветка выключена":"Жарык өчүрүлгөн","Визуализация":"Визуалдаштыруу","Сравните отделку":"Жасалгаларды салыштырыңыз","Передвигайте ползунок, чтобы сравнить два варианта одной кухни.":"Бир ашкананын эки түрүн салыштыруу үчүн жылдыргычты сүйрөңүз.","Дуб и латунь":"Эмен жана жез","Графит и камень":"Графит жана таш","Сравнить варианты":"Эки түрдү салыштыруу","Быстрые действия":"Тез аракеттер","Кухни на заказ в Бишкеке":"Бишкекте буюртма менен ашканалар","Шкафы-купе в Бишкеке":"Бишкектеги жылма эшиктүү шкафтар","Сравнить и выбрать":"Салыштырып тандоо","Пример без учёта выбранной отделки":"Тандалган жасалгасы көрсөтүлбөгөн үлгү","Проект мебели":"Эмерек долбоору","Размер и отделка":"Өлчөм жана жасалга","Класс фурнитуры":"Фурнитуранын классы","Средняя":"Орточо","Базовая":"Негизги","Техника и подсветка показаны для примера и не входят в базовый расчёт.":"Техника жана жарыктандыруу үлгү катары көрсөтүлгөн, негизги эсепке кирбейт."})
+Object.assign(enTranslations,{"Фасады":"Fronts","По комплектации":"Standard finish","Матовый фасад":"Matte finish","Глянцевый акрил":"Gloss acrylic","Рифлёный фасад":"Fluted front","Ручки и профиль":"Handles and profile","Стандартные":"Standard","Чёрный металл":"Black metal","Встроенный профиль":"Recessed profile","Столешница":"Worktop","Базовая · 38 мм":"Standard · 38 mm","Светлый мрамор":"Light marble","Тёмный камень":"Dark stone","Под дуб":"Oak effect","Отделка и фурнитура":"Finishes and hardware","Варианты для визуализации. Нестандартные материалы и фурнитуру мастер рассчитает отдельно.":"Illustrative finishes. Custom materials and hardware require a separate quote.","Сохранить PDF":"Save PDF","Ссылка на проект":"Project link","Скопировать":"Copy","Скопировано":"Copied","Закрыть":"Close","Сохранить или распечатать":"Save or print","Выберите «Сохранить как PDF» в меню печати. На iPhone разверните лист двумя пальцами и выберите «Поделиться» → «Сохранить в Файлы».":"Choose Save as PDF in the print menu. On iPhone, spread two fingers on the preview, then tap Share → Save to Files.","Размеры":"Dimensions","Подсветка включена":"Lighting on","Подсветка выключена":"Lighting off","Визуализация":"Visualisation","Сравните отделку":"Compare finishes","Передвигайте ползунок, чтобы сравнить два варианта одной кухни.":"Drag the divider to compare two finishes on the same kitchen.","Дуб и латунь":"Oak and brass","Графит и камень":"Graphite and stone","Сравнить варианты":"Compare finishes","Быстрые действия":"Quick actions","Кухни на заказ в Бишкеке":"Custom kitchens in Bishkek","Шкафы-купе в Бишкеке":"Sliding wardrobes in Bishkek","Сравнить и выбрать":"Compare and choose","Пример без учёта выбранной отделки":"Static example without your finish selections","Проект мебели":"Furniture design","Размер и отделка":"Dimensions and finish","Класс фурнитуры":"Hardware grade","Средняя":"Mid-range","Базовая":"Basic","Техника и подсветка показаны для примера и не входят в базовый расчёт.":"Appliances and lighting are illustrative and excluded from the base estimate."})
 const normalizeI18n=value=>String(value).replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
   const originalTextNodes=new WeakMap();
   const originalAttributes=new WeakMap();
@@ -100,6 +102,10 @@ const normalizeI18n=value=>String(value).replace(/\u00a0/g," ").replace(/\s+/g,"
       });
     });
     document.documentElement.lang=lang;
+    document.querySelectorAll('.guides a').forEach(a=>{
+      const section=a.getAttribute('href').split('/')[0]
+      a.href=section+'/'+(lang==='ru'?'':lang+'/')
+    })
     const toggle=document.getElementById("language-toggle");
 toggle.value=lang;
     document.title=lang==="ru"?"Jampo style (Жампо Стиль) — мебель на заказ в Бишкеке":lang==="ky"?"Jampo style — Бишкекте буйрутма эмерек":"Jampo style — custom furniture in Bishkek";
@@ -120,6 +126,7 @@ function read(input){
 }
 function send(w,message){
  const box=w?$('.wardrobe'):$('.kitchen')
+ if(message&&customFinish(box))message+=' · '+[...box.querySelectorAll('.finish select')].map(choice).join(' · ')
  box.querySelectorAll('.wa a').forEach((a,i)=>{
    if(!message){a.removeAttribute('href');a.setAttribute('aria-disabled','true');return}
    a.removeAttribute('aria-disabled')
@@ -145,7 +152,7 @@ const studios=[...document.querySelectorAll('.stage')].map((el,i)=>{
  }
  function turn(delta){if(!data.valid)return;data.angle+=delta;data.render?.()}
  colors.forEach((b,i)=>b.onclick=()=>{data.color=i;refresh()})
- light.onclick=()=>{data.on=!data.on;paint()}
+ light.onclick=()=>{data.on=!data.on;refresh()}
  open.onclick=()=>data.all?.()
  el.querySelectorAll('.rotate').forEach(b=>b.onclick=()=>turn(+b.dataset.direction*.42))
  const view=el.querySelector('.viewport')
@@ -159,6 +166,94 @@ const studios=[...document.querySelectorAll('.stage')].map((el,i)=>{
 })
 const design=$('#design'),layout=$('#layout'),led=$('#led'),filling=$('#filling')
 const choice=el=>el.selectedOptions[0].textContent
+
+// Keep the public link limited to enumerated design options and dimensions.
+function fields(s){
+ const unit=s.el.closest('.studio')
+ return [...unit.querySelectorAll('.settings select,.counter input')].map(e=>[e.id||e.className,e])
+}
+function config(s){
+ const query=new URLSearchParams({model:s.data.w?'wardrobe':'calculator',lang:currentLang,finish:String(s.data.color),light:s.data.on?'1':'0'})
+ for(const [key,e] of fields(s))query.set(key,e.tagName==='SELECT'?e.value:String(+e.value.trim().replace(',','.')))
+ return location.origin+location.pathname+'?'+query+'#'+query.get('model')
+}
+function restore(){
+ const q=new URLSearchParams(location.search)
+ const s=studios.find(s=>s.el.closest('.studio').id===q.get('model'))
+ if(!s)return
+ const clean=[]
+ for(const [key,e] of fields(s)){
+   if(!q.has(key))continue
+   const v=q.get(key)
+   if(e.tagName==='SELECT'){
+     if(![...e.options].some(o=>o.value===v))return
+   }else if(!/^\d{1,3}([.,]\d{1,3})?$/.test(v)||+v.replace(',','.')<+e.dataset.min||+v.replace(',','.')>+e.dataset.max)return
+   clean.push([e,v])
+ }
+ for(const [e,v] of clean)e.value=v
+ if(/^[0-4]$/.test(q.get('finish')))s.data.color=Number(q.get('finish'))
+ s.data.on=q.get('light')!=='0'
+ if(['en','ru','ky'].includes(q.get('lang')))currentLang=q.get('lang')
+ if(clean.some(([e])=>e.closest('.finish')&&e.value!=='base'))s.el.closest('.studio').querySelector('.finish').open=true
+}
+function customFinish(unit){
+ return [...unit.querySelectorAll('.finish select')].some(e=>e.value!=='base')
+}
+function specs(s){
+ const unit=s.el.closest('.studio'),d=s.data
+ const pairs=[[tr('Размеры'),d.w?d.width+' × '+d.height+' '+tr('см'):d.length+' '+tr('пог. м')]]
+ const add=(name,e)=>pairs.push([tr(name),choice(e)])
+ if(d.w){add('Тип шкафа',wardrobeType);add('Наполнение',filling)}
+ else{
+  add('Стиль',design);add('Планировка',layout);add('Комплектация',packageInput)
+  pairs.push([tr('Класс фурнитуры'),tr(d.kind==='recommended'?'Средняя':'Базовая')])
+  add('Столешница',unit.querySelector('.countertop'))
+ }
+ add('Фасады',unit.querySelector('.surface'))
+ pairs.push([tr('Цвет фасада'),unit.querySelector('.color-name').textContent])
+ add('Ручки и профиль',unit.querySelector('.handle'))
+ pairs.push([tr('Подсветка'),d.on?(d.design==='tech'?choice(led):tr('Подсветка включена')):tr('Подсветка выключена')])
+ return pairs
+}
+const pdf=$('#pdf')
+function preview(s){
+ if(!s.data.valid)return
+ const unit=s.el.closest('.studio'),w=s.data.w
+ const title=w?choice(wardrobeType):tr('Кухня')
+ $('#sheet-title').textContent=title
+ $('#pdf time').textContent=new Date().toLocaleDateString(currentLang==='en'?'en-GB':'ru-RU')
+ const canvas=$('#pdf canvas'),img=$('#pdf img')
+ const captured=!s.el.classList.contains('static')&&s.data.snapshot?.(canvas)
+ canvas.hidden=!captured;img.hidden=!!captured
+ if(!captured)img.src=s.el.querySelector('img').src
+ $('#pdf figcaption').textContent=tr(captured?'Визуализация':'Пример без учёта выбранной отделки')
+ const table=$('#pdf dl')
+ table.replaceChildren()
+ for(const [key,value] of specs(s)){
+  const dt=document.createElement('dt'),dd=document.createElement('dd')
+  dt.textContent=key;dd.textContent=value;table.append(dt,dd)
+ }
+ $('#pdf .amount').textContent=[...unit.querySelectorAll('.quote strong,.quote b')].map(e=>e.textContent).filter(Boolean).join('  /  ')
+ $('#pdf .policy').textContent=unit.querySelector('.disclaimer').textContent
+ $('#pdf .sheet-note').textContent=w?$('.wardrobe-note').textContent:tr('Техника и подсветка показаны для примера и не входят в базовый расчёт.')
+ pdf.showModal();pdf.scrollTop=0
+}
+$('#pdf .dismiss').onclick=()=>pdf.close()
+$('#pdf .print').onclick=()=>window.print()
+for(const s of studios){
+ const unit=s.el.closest('.studio')
+ for(const input of unit.querySelectorAll('.finish select'))input.onchange=refresh
+ unit.querySelector('.save').onclick=()=>preview(s)
+ const shared=unit.querySelector('.shared'),url=shared.querySelector('input'),copy=shared.querySelector('button')
+ unit.querySelector('.share').onclick=()=>{
+   if(!s.data.valid)return
+   shared.hidden=!shared.hidden
+   if(!shared.hidden){url.value=config(s);url.select();copy.textContent=tr('Скопировать')}
+ }
+ copy.onclick=async()=>{url.select();try{await navigator.clipboard.writeText(url.value);copy.textContent=tr('Скопировано')}catch{url.focus();url.select()}}
+}
+restore()
+
 for(const control of [design,layout,led,filling])control.onchange=()=>{
  if(control===design)studios[1].data.color=design.value==='tech'?4:0
  if(control===layout)studios[1].data.angle=layout.value==='straight'?.25:.39
@@ -166,7 +261,7 @@ for(const control of [design,layout,led,filling])control.onchange=()=>{
 }
 function refresh(){
  $('#project-link').href='https://wa.me/996555424216?text='+encodeURIComponent(tr('Здравствуйте! Хочу заказать платный 3D-проект кухни. Подскажите стоимость, сроки и какие замеры вам нужны.'))
- const tech=design.value==='tech',custom=tech||layout.value!=='straight'
+ const tech=design.value==='tech',custom=tech||layout.value!=='straight'||customFinish($('.kitchen'))
  $('#temperature').hidden=!tech
  $('.compact-note').hidden=layout.value==='straight'||Number(lengthInput.value.replace(',','.'))>=(layout.value==='u'?4.6:2.9)
  $('.calc-includes').hidden=custom
@@ -180,7 +275,14 @@ function refresh(){
  const length=Math.round(read(lengthInput)*10)/10
  Object.assign(studios[0].data,{width,height,kind:wardrobeType.value,valid:!!(width&&height)})
  Object.assign(studios[1].data,{length,kind:packageInput.value,valid:!!length})
- studios.forEach(s=>s.paint())
+ studios.forEach(s=>{
+  const unit=s.el.closest('.studio'),control=key=>unit.querySelector('.'+key)?.value||'base'
+  const changes=[control('surface'),control('handle'),control('countertop')]
+  Object.assign(s.data,{surface:changes[0],handle:changes[1],counter:changes[2]})
+  unit.querySelectorAll('.export button').forEach(b=>b.disabled=!s.data.valid)
+  unit.querySelector('.shared').hidden=true
+  s.paint()
+ })
  const currency=currentLang==='en'?' som':' сом'
  const num=n=>String(n).replace('.',currentLang==='en'?'.':',')
  const label=item=>currentLang==='en'?item.labelEn:currentLang==='ky'?item.labelKy:item.label
@@ -194,7 +296,7 @@ function refresh(){
    $('#wardrobe-usd').textContent=usdFmt.format(minUsd)+'–'+usdFmt.format(maxUsd)+' $'
    const message=currentLang==="ky"?"Саламатсызбы! Шкафты эсептеп бериңизчи: "+wardrobeLabel.toLowerCase()+", туурасы "+width+" см, бийиктиги "+height+" см, фасаддын аянты "+areaLabel+" м². Болжолдуу баа: "+usdFmt.format(minUsd)+"–"+usdFmt.format(maxUsd)+" $ / "+somFmt.format(minSom)+"–"+somFmt.format(maxSom)+" сом.":currentLang==="en"?"Hello! Please estimate a wardrobe: "+wardrobeLabel.toLowerCase()+", width "+width+" cm, height "+height+" cm, front area "+areaLabel+" m². Estimated price: "+usdFmt.format(minUsd)+"–"+usdFmt.format(maxUsd)+" USD / "+somFmt.format(minSom)+"–"+somFmt.format(maxSom)+" som.":"Здравствуйте! Хочу рассчитать шкаф: "+wardrobeLabel.toLowerCase()+", ширина "+width+" см, высота "+height+" см, площадь фасада "+areaLabel+" м². Предварительная оценка: "+usdFmt.format(minUsd)+"–"+usdFmt.format(maxUsd)+" $ / "+somFmt.format(minSom)+"–"+somFmt.format(maxSom)+" сом.";
     
-   if(filling.value==='standard')send(true,message)
+   if(filling.value==='standard'&&!customFinish($('.wardrobe')))send(true,message)
    else{
      $('#wardrobe-area').textContent=areaLabel+' m²'
      $('#wardrobe-usd').textContent=''
@@ -262,6 +364,7 @@ function catalog(){
     const wardrobe=m.category==='wardrobe'
     link.href=wardrobe?'#wardrobe':'#calculator'
     link.onclick=()=>{
+     studios[wardrobe?0:1].el.closest('.studio').querySelectorAll('.finish select').forEach(e=>e.value='base')
      for(const [id,v] of Object.entries(m.options))document.getElementById(id).value=v
      Object.assign(studios[wardrobe?0:1].data,{reset:Date.now(),color:m.color,angle:wardrobe?-.28:.25,open:wardrobe&&m.options['wardrobe-type']==='hinged',on:true})
      refresh()
@@ -284,6 +387,34 @@ menu.onclick=()=>toggle(menu.getAttribute('aria-expanded')!=='true')
 document.addEventListener('click',e=>{if(!menu.contains(e.target))toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){toggle(false);menu.focus()}})
 const minimal=matchMedia('(prefers-reduced-motion: reduce)')
+const split=$('.split'),slider=split.querySelector('input')
+slider.oninput=()=>split.style.setProperty('--split',slider.value+'%')
+const quick=$('.quick'),shortcuts=$('#shortcuts'),quickButton=quick.querySelector('button')
+function more(show){shortcuts.hidden=!show;quickButton.setAttribute('aria-expanded',show)}
+quickButton.onclick=()=>more(shortcuts.hidden)
+document.addEventListener('click',e=>{if(!quickButton.contains(e.target))more(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!shortcuts.hidden){more(false);quickButton.focus()}})
+const navLinks=[...document.querySelectorAll('#nav a')]
+const sections=navLinks.map(link=>$(link.hash))
+function position(){
+ quick.hidden=scrollY<innerHeight*.68
+ let active=sections.filter(el=>el.getBoundingClientRect().top<=innerHeight*.4).sort((a,b)=>b.getBoundingClientRect().top-a.getBoundingClientRect().top)[0]
+ navLinks.forEach(link=>{
+  if(active&&active.getBoundingClientRect().bottom>60&&link.hash==='#'+active.id)link.setAttribute('aria-current','location')
+  else link.removeAttribute('aria-current')
+ })
+}
+let pending=false
+window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(()=>{position();pending=false})}},{passive:true})
+position()
+const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
+ if(e.isIntersecting){
+  if(!minimal.matches)e.target.animate([{opacity:.45,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],{duration:520,easing:'ease-out'})
+  reveal.unobserve(e.target)
+ }
+}))
+document.querySelectorAll('.studio-title,.service img,.models article,.compare h2,.step,.social-copy').forEach(el=>reveal.observe(el))
+
 const frame=$('.frame')
 let raf
 function scrollMotion(){

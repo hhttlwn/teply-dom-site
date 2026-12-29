@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://jampo-style.pages.dev/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://jampo-style.pages.dev/</loc></url>
+  <url><loc>https://jampo-style.pages.dev/kitchens/</loc></url>
+  <url><loc>https://jampo-style.pages.dev/kitchens/ky/</loc></url>
+  <url><loc>https://jampo-style.pages.dev/kitchens/en/</loc></url>
+  <url><loc>https://jampo-style.pages.dev/wardrobes/</loc></url>
+  <url><loc>https://jampo-style.pages.dev/wardrobes/ky/</loc></url>
+  <url><loc>https://jampo-style.pages.dev/wardrobes/en/</loc></url>
 </urlset>
-

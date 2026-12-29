@@ -51,6 +51,22 @@ const backs=[lining(false),lining(true),texture(c=>{
  g.addColorStop(0,'#ffffff');g.addColorStop(.28,'#dfebf3');g.addColorStop(1,'#838889')
  c.fillStyle=g;c.fillRect(0,0,512,512)
 })]
+const white=texture(c=>{c.fillStyle="white";c.fillRect(0,0,512,512)})
+const marble=texture(c=>{
+ c.fillStyle='#f2efe8';c.fillRect(0,0,512,512)
+ for(let i=0;i<72;i++){
+  const x=(i%7)*93-96+Math.sin(i*11)*13
+  c.strokeStyle=i%4?'#796f6414':'#766f6635';c.lineWidth=.5+i%3
+  c.beginPath();c.moveTo(x,0);c.bezierCurveTo(x+150,255,x-20,262,x+140,512);c.stroke()
+ }
+})
+const graphite=texture(c=>{
+ c.fillStyle='#32383a';c.fillRect(0,0,512,512)
+ for(let i=0;i<5500;i++){
+  c.fillStyle=i%2?'#d5d6d656':'#1618196b'
+  c.fillRect((i*233.72)%512,(i*i*.59)%512,1+i%3,1+i%3)
+ }
+})
 export function mount(el,state,reduced,fallback){
  const view=el.querySelector('.viewport')
  const canvas=document.createElement('canvas')
@@ -138,7 +154,32 @@ export function mount(el,state,reduced,fallback){
   H=w?state.height/100:2.22
   D=w?.55:.6
   const oak=wood(0),back=backs[state.on&&cool?2:+state.on]
-  const front=[oak,ivory,'#71775e',wood(3),'#454849'][state.color]
+  const colour=[oak,ivory,'#71775e',wood(3),'#454849'][state.color]
+  const gloss=state.surface==='gloss'||state.surface==='base'&&state.kind==='recommended'
+  const front=new T.MeshStandardMaterial({
+    ...(colour.isTexture?{map:colour}:{color:colour}),
+    roughness:gloss?.17:.72,metalness:gloss?.11:0
+  })
+  if(gloss){
+   front.onBeforeCompile=shader=>{
+    shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+      float reflection = smoothstep(0.84, 0.98, sin(normalize(vViewPosition).x * 5. + normal.x * 4. + 1.2));
+      outgoingLight += vec3(.135,.145,.15) * reflection * max(0.,normal.z);
+      #include <opaque_fragment>`)
+   }
+  }
+  if(state.surface==='fluted'){
+    const baseMap=colour.isTexture?colour:null
+    front.onBeforeCompile=shader=>{
+     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
+      float fluting=sin(vMapUv.x*150.);
+      outgoingLight *= .85+.14*fluting;
+      #include <opaque_fragment>`)
+    }
+    front.map=baseMap||white
+  }
+  const hardware=state.handle==='profile'||(state.handle==='base'&&tech)
+  const pull=state.handle==='black'?black:brass
   function box(x,y,z,a,b,d,finish,parent=root,r=0){
    const geo=r?new RoundedBoxGeometry(a,b,d,2,r):new T.BoxGeometry(a,b,d)
    const mat=finish.isMaterial?finish:new T.MeshStandardMaterial(finish.isTexture?{map:finish,roughness:.67}:{color:finish,roughness:finish===brass?.32:.68,metalness:finish===brass?.56:0})
@@ -168,7 +209,8 @@ export function mount(el,state,reduced,fallback){
       round(g,-side*.005,sign*height*.33,-.008,.009,.052,metal)
       box(-side*.038,sign*height*.33,-.015,.058,.035,.009,steel,g)
     }
-    if(!tech||w)box(-side*(width-.056),0,.022,.013,Math.min(height*.45,.68),.022,brass,g,.003)
+    if(!hardware)box(-side*(width-.056),0,.022,state.handle==='black'?.025:.013,Math.min(height*.51,.68),.022,pull,g,.003)
+    else if(w)box(-side*(width-.03),0,.015,.026,height-.012,.014,black,g)
     else box(middle,height*.46,.012,width-.023,.014,.009,black,g)
     moving(g,name,t=>g.rotation.y=side*t*1.37)
   }
@@ -238,7 +280,7 @@ export function mount(el,state,reduced,fallback){
    if(sliding){
     const interior=W-.066,bottom=.132,top=H-.058
     const rail=interior/pairs,leaf=rail*.5+.008
-    const trim='#51473e'
+    const trim=state.handle==='black'?'#13161a':hardware?'#999b99':'#51473e'
     for(const y of [.117,H-.044]){
      box(0,y,.331,interior,.018,.105,trim)
      for(const z of [.304,.353])box(0,y+.003,z,interior,.022,.012,steel)
@@ -253,7 +295,7 @@ export function mount(el,state,reduced,fallback){
       for(const edge of [-1,1]){
        const a=edge*(leaf/2-.009)
        box(a,0,0,.018,h,.029,trim,g)
-       box(a-edge*.005,0,.016,.004,h-.01,.004,brass,g)
+       box(a-edge*.005,0,.016,hardware?.014:.004,h-.01,.004,hardware?steel:pull,g)
        box(0,edge*(h/2-.012),0,leaf-.012,.024,.024,trim,g)
        if(h>.9)box(a-edge*.011,0,.015,.012,h*.47,.009,metal,g)
       }
@@ -265,12 +307,12 @@ export function mount(el,state,reduced,fallback){
    }
   }else{
 
-   const fac=tech?(state.color===1?'#46494a':'#e5e1d8'):state.kind==='recommended'?ivory:front
-   const edge=tech?'#343738':oak,stone=tech?'#b4b2ad':'#ded0b7'
+   const fac=tech?(state.color===1?'#46494a':'#e5e1d8'):state.surface==='base'&&state.kind==='recommended'?ivory:front
+   const edge=tech?'#343738':oak,stone=({marble,graphite,oak})[state.counter]||(tech?'#b4b2ad':'#ded0b7')
    function drawer(unit,x,y,a,h,upper){
     const g=pivot(x,y,.012,unit)
     box(0,0,0,a-.012,h-.01,.023,front,g,.003)
-    box(0,h*.3,.018,a*(tech?.93:.42),.012,.019,tech?black:brass,g)
+    box(0,h*.3,.018,a*(hardware?.93:.42),hardware?.024:.015,.019,hardware?black:pull,g)
     const bottom=-h*.39
     box(0,bottom,-.258,a-.068,.016,.49,oak,g)
     for(const side of [-1,1]){
@@ -413,7 +455,7 @@ export function mount(el,state,reduced,fallback){
  function draw(time){
   frame=0
   if(!state.visible||!state.valid)return
-  const signature=[state.width,state.height,state.length,state.color,state.kind,state.on,state.design,state.layout,state.led,state.filling,state.reset].join('/')
+  const signature=[state.width,state.height,state.length,state.color,state.kind,state.on,state.design,state.layout,state.led,state.filling,state.reset,state.surface,state.handle,state.counter].join('/')
   if(previous!==signature){build();previous=signature}
   const dt=Math.min(48,time-(stamp||time-16));stamp=time
   const follow=(from,to,speed)=>reduced.matches||Math.abs(from-to)<.001?to:to+(from-to)*Math.exp(-dt/speed)
@@ -435,6 +477,17 @@ export function mount(el,state,reduced,fallback){
  function request(){if(!frame&&state.visible&&state.valid)frame=requestAnimationFrame(draw)}
  function resize(){renderer.setSize(view.clientWidth,view.clientHeight,false);request()}
  new ResizeObserver(resize).observe(view)
+ state.snapshot=target=>{
+  if(gl.isContextLost()||!state.valid)return false
+  const visible=state.visible
+  state.visible=true
+  cancelAnimationFrame(frame)
+  draw(performance.now())
+  state.visible=visible
+  target.width=canvas.width;target.height=canvas.height
+  target.getContext('2d').drawImage(canvas,0,0)
+  return true
+ }
  state.render=request
  resize();view.append(canvas)
 }
