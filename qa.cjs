@@ -105,10 +105,10 @@ const out=process.env.QA_DIR||'../'
  }
  await center('#catalog')
  await snap('catalog')
- assert.equal(await L('.models article').count(),6)
+ assert.equal(await L('.models article').count(),11)
  for(const f of ['other','wardrobe','kitchen']){
   await L('[data-filter='+f+']').click()
-  assert.equal(await L('.models article').count(),2)
+  assert.equal(await L('.models article').count(),f==='kitchen'?7:2)
   assert((await L('.models a[target]').first().getAttribute('href')).includes('?text='))
  }
  await L('.models article').last().locator('a').first().click()

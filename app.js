@@ -158,10 +158,11 @@ function slide(step){
  cursor=(cursor+step+slides.length)%slides.length
  const item=slides[cursor],index=photos.indexOf(item.image)
  picture.src=item.image==='kitchen-768.webp'?'kitchen-1536.webp':item.image
- picture.alt=item.name[['ru','ky','en'].indexOf(currentLang)]
- $('#image-title').textContent=picture.alt
+ const lang=['ru','ky','en'].indexOf(currentLang)
+ picture.alt=(item.alt||item.name)[lang]
+ $('#image-title').textContent=item.name[lang]
  viewer.querySelector('output').textContent=(cursor+1)+' / '+slides.length
- viewer.querySelector('p').textContent=index<0?tr('Концепт')+' · Jampo Style':tr('Пример интерьера')+' · '+sources[index]+' / Unsplash'
+ viewer.querySelector('p').textContent=item.concept?['Дизайн-концепция · ИИ-визуализация','Дизайн концепциясы · ЖИ менен түзүлгөн сүрөт','Design concept · AI visualisation'][lang]:index<0?tr('Концепт')+' · Jampo Style':tr('Пример интерьера')+' · '+sources[index]+' / Unsplash'
  magnify(false)
  if(!minimal.matches)picture.animate([{opacity:.5,transform:'scale(1.025)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})
 }
@@ -874,15 +875,22 @@ function catalog(){
    if(filter!=='all'&&m.category!==filter)continue
    const card=add('article',container)
    const cover=add('div',card)
-   const img=add('img',cover);img.loading='lazy';img.src=m.image;img.alt=m.name[lang]
-   add('span',cover,tr(m.options?'Концепт':'Пример'))
+   const img=add('img',cover);img.loading='lazy';img.decoding='async'
+   if(m.concept){
+    card.className='kitchen-concept'
+    img.width=1536;img.height=1024
+    img.sizes='(max-width:570px) 90vw, (max-width:900px) 44vw, 29vw'
+    img.srcset=m.thumb+' 690w, '+m.image+' 1536w'
+   }
+   img.src=m.thumb||m.image;img.alt=(m.alt||m.name)[lang]
+   add('span',cover,m.concept?['Дизайн-концепция','Дизайн концепциясы','Design concept'][lang]:tr(m.options?'Концепт':'Пример'))
    const enlarge=add('button',cover)
    enlarge.className='inspect'
    enlarge.setAttribute('aria-label',tr('Открыть изображение')+' · '+m.name[lang])
    enlarge.onclick=()=>gallery(window.jampoModels.filter(item=>filter==='all'||item.category===filter),m,enlarge)
    add('h3',card,m.name[lang]);add('p',card,m.spec[lang])
    const custom=!m.options||m.options.design==='tech'
-   add('small',card,tr(custom?'Индивидуальный расчёт':'Уточнить стоимость'))
+   add('small',card,m.concept?['Под заказ · Стоимость по запросу','Буйрутма менен · Баасын тактаңыз','Made to order · Price on request'][lang]:tr(custom?'Индивидуальный расчёт':'Уточнить стоимость'))
    if(m.options){
     const link=add('a',card,tr(custom?'Настроить':'Настроить и рассчитать')+' ↗')
     const wardrobe=m.category==='wardrobe'
@@ -894,8 +902,15 @@ function catalog(){
      refresh()
     }
    }
-   const wa=add('a',card,tr('Обсудить в WhatsApp')+' ↗')
-   wa.href='https://wa.me/996555424216?text='+encodeURIComponent([tr('Здравствуйте! Нужен индивидуальный расчёт.'),m.name[lang],m.spec[lang]].join(' '))
+   const action=m.concept?['Обсудить проект','Долбоорду талкуулоо','Discuss project'][lang]:tr('Обсудить в WhatsApp')
+   const wa=add('a',card,action+' ↗')
+   wa.setAttribute('aria-label',action+' · '+m.name[lang]+(m.concept?' · WhatsApp':''))
+   const inquiry=m.concept?[
+    'Здравствуйте! Меня интересует кухня «'+m.name[lang]+'». Подскажите, пожалуйста, стоимость под мои размеры. Какие замеры нужны?',
+    'Саламатсызбы! Мени «'+m.name[lang]+'» ашканасы кызыктырат. Менин өлчөмдөрүм боюнча баасы канча болот? Кайсы өлчөмдөр керек?',
+    'Hello! I am interested in the '+m.name[lang]+' kitchen. Could you quote a price for my space? What measurements do you need?'
+   ][lang]:[tr('Здравствуйте! Нужен индивидуальный расчёт.'),m.name[lang],m.spec[lang]].join(' ')
+   wa.href='https://wa.me/996555424216?text='+encodeURIComponent(inquiry)
    wa.rel='noopener noreferrer';wa.target='_blank'
  }
 }
