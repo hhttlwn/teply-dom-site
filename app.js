@@ -163,6 +163,8 @@ function read(input){
 function send(w,message){
  const box=w?$('.wardrobe'):$('.kitchen')
  if(message&&!w)message+=' · LED · '+tr(studios[1].data.on?'Подсветка включена':'Подсветка выключена')+(studios[1].data.on?' · '+choice(led):'')
+ const plan=studios[w?0:1].plan
+ if(message&&plan)message+=' · '+PlanStudio.describe(plan)
  if(message)message+=' · '+layerText(layerLabels(box))
  if(message&&customFinish(box))message+=' · '+[...box.querySelectorAll('.finish select,.modules select,.decor')].map(choice).join(' · ')
  box.querySelectorAll('.wa a').forEach((a,i)=>{
@@ -451,12 +453,13 @@ function fields(s){
 }
 function config(s){
  const query=new URLSearchParams({model:s.data.w?'wardrobe':'calculator',lang:currentLang,finish:String(s.data.color),light:s.data.on?'1':'0'})
+ if(s.plan)query.set('plan',PlanStudio.encode(s.plan))
  if(s.data.evening)query.set("evening","1")
  for(const [key,e] of fields(s))query.set(key,e.tagName==='SELECT'?e.value:String(e===lengthInput?s.data.length:e===wardrobeWidth?s.data.width:s.data.height))
  return location.origin+location.pathname+'?'+query+'#'+query.get('model')
 }
-function restore(){
- const q=new URLSearchParams(location.search)
+function restore(q,fromLink=false){
+ if(q.toString().length>1200)return
  const s=studios.find(s=>s.el.closest('.studio').id===q.get('model'))
  if(!s)return
  const clean=[]
@@ -468,6 +471,11 @@ function restore(){
    }else if(!/^\d{1,3}([.,]\d{1,3})?$/.test(v)||+v.replace(',','.')<+e.dataset.min||+v.replace(',','.')>+e.dataset.max)return
    clean.push([e,v])
  }
+ if(q.has('plan')){
+  const plan=decodePlan(q.toString())
+  if(!plan?.plan)return
+  s.plan=plan.plan;s.fromLink=fromLink
+ }
  for(const [e,v] of clean)e.value=v
  if(/^[0-4]$/.test(q.get('finish')))s.data.color=Number(q.get('finish'))
  s.data.on=q.get('light')!=='0'
@@ -477,13 +485,13 @@ function restore(){
  if(clean.some(([e])=>e.closest('.finish')&&e.value!=='base'))s.el.closest('.studio').querySelector('.finish').open=true
 }
 function customFinish(unit){
- return [...unit.querySelectorAll('.finish select,.modules select,.decor,.mix select')].some(e=>e.value!=='base')
+ return !!studios.find(s=>unit.contains(s.el))?.plan||[...unit.querySelectorAll('.finish select,.modules select,.decor,.mix select')].some(e=>e.value!=='base')
 }
 function specs(s){
  const unit=s.el.closest('.studio'),d=s.data
  const pairs=[[tr('Размеры'),d.w?d.width+' × '+d.height+' '+tr('см'):d.length+' '+tr('пог. м')]]
  const add=(name,e)=>pairs.push([tr(name),choice(e)])
- if(d.w){add('Тип шкафа',wardrobeType);add('Наполнение',filling)}
+ if(d.w){add('Тип шкафа',wardrobeType);if(!s.plan)add('Наполнение',filling)}
  else{
   add('Стиль',design);add('Планировка',layout);add('Комплектация',packageInput)
   pairs.push([tr('Класс фурнитуры'),tr(d.kind==='recommended'?'Средняя':'Базовая')])
@@ -497,6 +505,7 @@ function specs(s){
  for(const key of zoneKeys)add(zoneLabels[key],unit.querySelector('.'+key))
  add('Ручки и профиль',unit.querySelector('.handle'))
  pairs.push([tr('Подсветка'),d.on?(!d.w?choice(led):tr('Подсветка включена')):tr('Подсветка выключена')])
+ if(s.plan)pairs.push([PlanStudio.title(d.w),PlanStudio.describe(s.plan)])
  return pairs
 }
 const pdf=$('#pdf')
@@ -520,6 +529,13 @@ function preview(s){
  $('#pdf .amount').textContent=[...unit.querySelectorAll('.quote strong,.quote b')].map(e=>e.textContent).filter(Boolean).join('  /  ')
  $('#pdf .policy').textContent=unit.querySelector('.disclaimer').textContent
  $('#pdf .sheet-note').textContent=w?$('.wardrobe-note').textContent:tr('Техника и подсветка показаны для примера и не входят в базовый расчёт.')
+ pdf.querySelector('figure svg')?.remove()
+ pdf.classList.toggle('bp-print',!!s.plan)
+ if(s.plan){
+  canvas.hidden=img.hidden=true
+  pdf.querySelector('figure').prepend(s.planGraphic())
+  $('#pdf figcaption').textContent=PlanStudio.caution()
+ }
  pdf.showModal();pdf.scrollTop=0
 }
 $('#pdf .dismiss').onclick=()=>pdf.close()
@@ -548,7 +564,7 @@ Object.assign(enTranslations,{'Сравнить':'Compare','В сравнени�
 let compared=[]
 const storageKey='jampo:plans:v1'
 function decodePlan(encoded){
- if(typeof encoded!=='string'||encoded.length>700)return
+ if(typeof encoded!=='string'||encoded.length>1200)return
  const query=new URLSearchParams(encoded)
  const s=studios.find(s=>s.el.closest('.studio').id===query.get('model'))
  if(!s||!/^[0-4]$/.test(query.get('finish'))||!['0','1'].includes(query.get('light')))return
@@ -561,11 +577,18 @@ function decodePlan(encoded){
   }else if(!/^\d{1,3}(\.\d{1,3})?$/.test(v)||+v<+e.dataset.min||+v>+e.dataset.max)return
   data[key]=v
  }
- return {s,data,key:new URLSearchParams(data).toString()}
+ let plan
+ if(query.has('plan')){
+  plan=PlanStudio.decode(query.get('plan'),s.data.w,data)
+  if(!plan)return
+  data.plan=PlanStudio.encode(plan)
+ }
+ return {s,data,plan,key:new URLSearchParams(data).toString()}
 }
 let saved=[]
 try{
- const raw=JSON.parse(localStorage.getItem(storageKey))
+ const source=localStorage.getItem(storageKey)
+ const raw=source?.length<=10000?JSON.parse(source):null
  if(Array.isArray(raw))saved=raw.slice(0,6).map(decodePlan).filter(Boolean)
 }catch{}
 function persist(){
@@ -579,7 +602,7 @@ function planInfo(plan){
  const color=dec?finishTitle(dec):unit.querySelectorAll('.swatches button')[+d.finish].getAttribute('aria-label')
  const title=w?labels['wardrobe-type']:tr('Кухня')+' · '+labels.layout
  const size=w?d['wardrobe-width']+' × '+d['wardrobe-height']+' '+tr('см'):d['kitchen-length']+' '+tr('пог. м')
- const custom=[...zoneKeys,'surface','countertop','handle','decor','storage','pitch','appliance','upper'].some(k=>d[k]&&d[k]!=='base')
+ const custom=!!plan.plan||[...zoneKeys,'surface','countertop','handle','decor','storage','pitch','appliance','upper'].some(k=>d[k]&&d[k]!=='base')
  let price=tr('Индивидуальный расчёт')
  if(!custom&&w&&d.filling==='standard'){
   const item=wardrobeRates[d['wardrobe-type']],area=+d['wardrobe-width']*+d['wardrobe-height']/10000
@@ -589,7 +612,11 @@ function planInfo(plan){
   const rate=rates[d['kitchen-package']]
   price=[rate.min,rate.max].map(v=>fmt.format(Math.round(v*d['kitchen-length']))).join('–')+(currentLang==='en'?' som':' сом')
  }
- const details=[w?labels.filling:[labels.design,labels['kitchen-package'],labels.pitch,labels.storage,labels.upper,labels.appliance].join(' · '),labels.surface,layerText(labels),labels.handle,labels.countertop,d.light==='0'?tr('Подсветка выключена'):labels.led||tr('Подсветка включена'),d.evening?tr('Вечер'):''].filter(Boolean).join(' · ')
+ if(plan.plan){
+  for(const k of ['filling','pitch','storage','upper','appliance'])delete labels[k]
+ }
+ const options=w?labels.filling:[labels.design,labels['kitchen-package'],labels.pitch,labels.storage,labels.upper,labels.appliance].filter(Boolean).join(' · ')
+ const details=[plan.plan?PlanStudio.describe(plan.plan):'',options,labels.surface,layerText(labels),labels.handle,labels.countertop,d.light==='0'?tr('Подсветка выключена'):labels.led||tr('Подсветка включена'),d.evening?tr('Вечер'):''].filter(Boolean).join(' · ')
  return {color,title,size,price,details,dec,labels}
 }
 function compareProjects(){
@@ -626,6 +653,7 @@ function compareProjects(){
  add('Цвет фасада',view.map(v=>v.color))
  for(const [name,key] of [...zoneKeys.map(key=>[zoneLabels[key],key]),['Стиль','design'],['Комплектация','kitchen-package'],['Наполнение','filling'],['Фасады','surface'],['Столешница','countertop'],['Ширина секций','pitch'],['Верхний ряд','upper'],['Нижний ряд','storage'],['Техника','appliance'],['Ручки и профиль','handle']])add(name,view.map(v=>v.labels[key]))
  add('Подсветка',view.map((v,i)=>compared[i].data.light==='0'?tr('Подсветка выключена'):v.labels.led||tr('Подсветка включена')))
+ add(PlanStudio.title(false)+' / '+PlanStudio.title(true),compared.map(p=>p.plan?PlanStudio.describe(p.plan):''))
  add('Стоимость',view.map(v=>v.price))
  const row=table.insertRow()
  compared.forEach(p=>{
@@ -798,7 +826,16 @@ for(const s of studios){
  }
 }
 
-restore()
+const draftKey=s=>'jampo:editor:v1:'+s.el.closest('.studio').id
+for(const s of studios){
+ PlanStudio.mount(s,{refresh,samples,front:()=>samples[boards[s.data.color][0]]})
+ if(!new URLSearchParams(location.search).has('model'))try{
+  const raw=localStorage.getItem(draftKey(s))
+  const savedPlan=decodePlan(raw)
+  if(savedPlan?.s===s&&savedPlan.plan)restore(new URLSearchParams(savedPlan.key))
+ }catch{}
+}
+if(location.search.length<=1201)restore(new URLSearchParams(location.search),true)
 
 for(const control of [design,layout,led,filling])control.onchange=()=>{
  if(control===design)studios[1].data.color=design.value==='tech'?4:0
@@ -835,6 +872,12 @@ function refresh(){
   unit.querySelectorAll('.export button').forEach(b=>b.disabled=!s.data.valid)
   unit.querySelector('.shared').hidden=true
   s.paint()
+  s.paintPlan()
+  if(!s.fromLink&&(s.plan||s.hadPlan))try{
+   if(s.plan)localStorage.setItem(draftKey(s),new URL(config(s)).search)
+   else localStorage.removeItem(draftKey(s))
+  }catch{}
+  s.hadPlan=!!s.plan&&!s.fromLink
  })
  const currency=currentLang==='en'?' som':' сом'
  const num=n=>String(n).replace('.',currentLang==='en'?'.':',')
@@ -854,7 +897,7 @@ function refresh(){
      $('#wardrobe-area').textContent=areaLabel+' m²'
      $('#wardrobe-usd').textContent=''
      $('#wardrobe-som').textContent=tr('Индивидуальный расчёт')
-     send(true,[concept,wardrobeLabel,width+' × '+height+' '+tr('см'),choice(filling)].join(' · '))
+     send(true,[concept,wardrobeLabel,width+' × '+height+' '+tr('см'),studios[0].plan?'':choice(filling)].filter(Boolean).join(' · '))
    }
  }else{
    $('#wardrobe-area').textContent=$('#wardrobe-som').textContent=$('#wardrobe-usd').textContent='—'
@@ -1005,6 +1048,7 @@ function catalog(){
     link.href=wardrobe?'#wardrobe':'#calculator'
     link.onclick=()=>{
      studios[wardrobe?0:1].el.closest('.studio').querySelectorAll('.finish select,.mix select,.modules select,.decor').forEach(e=>e.value='base')
+     Object.assign(studios[wardrobe?0:1],{plan:null,fromLink:false})
      for(const [id,v] of Object.entries(m.options))document.getElementById(id).value=v
      Object.assign(studios[wardrobe?0:1].data,{reset:Date.now(),spread:0,evening:false,color:m.color,angle:wardrobe?-.28:.25,open:wardrobe&&m.options['wardrobe-type']==='hinged',on:true})
      refresh()
