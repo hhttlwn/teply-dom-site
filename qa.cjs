@@ -118,7 +118,7 @@ const out=process.env.QA_DIR||'../'
  assert.equal(await txt('#estimate-total'),'Индивидуальныйрасчёт')
  await valid(false,/Хай-тек.*Угловая.*4,5.*LED.*Нейтральный/)
  await snap('tech')
- const canvas=L('#calculator canvas')
+ const canvas=L('#calculator .stage canvas')
  const initial=mobile?null:await canvas.screenshot()
  await p.selectOption('#layout','u')
  await center('#calculator .stage')

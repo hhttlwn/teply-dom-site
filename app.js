@@ -73,6 +73,8 @@ Object.assign(enTranslations,{"3D-проект кухни":"3D kitchen design","
 Object.assign(kyTranslations,{"Фасады":"Фасаддар","По комплектации":"Топтом боюнча","Матовый фасад":"Күңүрт фасад","Глянцевый акрил":"Жалтырак акрил","Рифлёный фасад":"Сайлуу фасад","Ручки и профиль":"Туткалар жана профиль","Стандартные":"Стандарттык","Чёрный металл":"Кара металл","Встроенный профиль":"Камтылган профиль","Столешница":"Үстөл тактайы","Базовая · 38 мм":"Стандарттык · 38 мм","Светлый мрамор":"Ачык мрамор","Тёмный камень":"Кара таш","Под дуб":"Эмен өңдүү","Отделка и фурнитура":"Жасалгалоо жана фурнитура","Варианты для визуализации. Нестандартные материалы и фурнитуру мастер рассчитает отдельно.":"Көрсөтмө үлгүлөр. Өзгөчө материалдар менен фурнитуранын баасын уста өзүнчө эсептейт.","Сохранить PDF":"PDF сактоо","Ссылка на проект":"Долбоордун шилтемеси","Скопировать":"Көчүрүү","Скопировано":"Көчүрүлдү","Закрыть":"Жабуу","Сохранить или распечатать":"Сактоо же басып чыгаруу","Выберите «Сохранить как PDF» в меню печати. На iPhone разверните лист двумя пальцами и выберите «Поделиться» → «Сохранить в Файлы».":"Басып чыгаруу менюсунан «PDF катары сактоо» тандаңыз. iPhone телефондо баракты эки манжа менен чоңойтуп, «Бөлүшүү» → «Файлдарга сактоо» тандаңыз.","Размеры":"Өлчөмдөрү","Подсветка включена":"Жарык күйгүзүлгөн","Подсветка выключена":"Жарык өчүрүлгөн","Визуализация":"Визуалдаштыруу","Сравните отделку":"Жасалгаларды салыштырыңыз","Передвигайте ползунок, чтобы сравнить два варианта одной кухни.":"Бир ашкананын эки түрүн салыштыруу үчүн жылдыргычты сүйрөңүз.","Дуб и латунь":"Эмен жана жез","Графит и камень":"Графит жана таш","Сравнить варианты":"Эки түрдү салыштыруу","Быстрые действия":"Тез аракеттер","Кухни на заказ в Бишкеке":"Бишкекте буюртма менен ашканалар","Шкафы-купе в Бишкеке":"Бишкектеги жылма эшиктүү шкафтар","Сравнить и выбрать":"Салыштырып тандоо","Пример без учёта выбранной отделки":"Тандалган жасалгасы көрсөтүлбөгөн үлгү","Проект мебели":"Эмерек долбоору","Размер и отделка":"Өлчөм жана жасалга","Класс фурнитуры":"Фурнитуранын классы","Средняя":"Орточо","Базовая":"Негизги","Техника и подсветка показаны для примера и не входят в базовый расчёт.":"Техника жана жарыктандыруу үлгү катары көрсөтүлгөн, негизги эсепке кирбейт."})
 Object.assign(enTranslations,{"Фасады":"Fronts","По комплектации":"Standard finish","Матовый фасад":"Matte finish","Глянцевый акрил":"Gloss acrylic","Рифлёный фасад":"Fluted front","Ручки и профиль":"Handles and profile","Стандартные":"Standard","Чёрный металл":"Black metal","Встроенный профиль":"Recessed profile","Столешница":"Worktop","Базовая · 38 мм":"Standard · 38 mm","Светлый мрамор":"Light marble","Тёмный камень":"Dark stone","Под дуб":"Oak effect","Отделка и фурнитура":"Finishes and hardware","Варианты для визуализации. Нестандартные материалы и фурнитуру мастер рассчитает отдельно.":"Illustrative finishes. Custom materials and hardware require a separate quote.","Сохранить PDF":"Save PDF","Ссылка на проект":"Project link","Скопировать":"Copy","Скопировано":"Copied","Закрыть":"Close","Сохранить или распечатать":"Save or print","Выберите «Сохранить как PDF» в меню печати. На iPhone разверните лист двумя пальцами и выберите «Поделиться» → «Сохранить в Файлы».":"Choose Save as PDF in the print menu. On iPhone, spread two fingers on the preview, then tap Share → Save to Files.","Размеры":"Dimensions","Подсветка включена":"Lighting on","Подсветка выключена":"Lighting off","Визуализация":"Visualisation","Сравните отделку":"Compare finishes","Передвигайте ползунок, чтобы сравнить два варианта одной кухни.":"Drag the divider to compare two finishes on the same kitchen.","Дуб и латунь":"Oak and brass","Графит и камень":"Graphite and stone","Сравнить варианты":"Compare finishes","Быстрые действия":"Quick actions","Кухни на заказ в Бишкеке":"Custom kitchens in Bishkek","Шкафы-купе в Бишкеке":"Sliding wardrobes in Bishkek","Сравнить и выбрать":"Compare and choose","Пример без учёта выбранной отделки":"Static example without your finish selections","Проект мебели":"Furniture design","Размер и отделка":"Dimensions and finish","Класс фурнитуры":"Hardware grade","Средняя":"Mid-range","Базовая":"Basic","Техника и подсветка показаны для примера и не входят в базовый расчёт.":"Appliances and lighting are illustrative and excluded from the base estimate."})
 const normalizeI18n=value=>String(value).replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
+Object.assign(kyTranslations,{"Разобрать":"Ажыратуу","Разборка кухни":"Ашкананы ажыратуу","Собрать":"Чогултуу","День":"Күндүз","Вечер":"Кеч","Увеличить":"Чоңойтуу","Уменьшить":"Кичирейтүү","Назад":"Артка","Далее":"Кийинки","Пример интерьера":"Интерьердин үлгүсү","Открыть изображение":"Сүрөттү ачуу","Масштаб":"Масштаб"})
+Object.assign(enTranslations,{"Разобрать":"Explode","Разборка кухни":"Exploded view","Собрать":"Assemble","День":"Day","Вечер":"Evening","Увеличить":"Zoom in","Уменьшить":"Zoom out","Назад":"Previous","Далее":"Next","Пример интерьера":"Interior example","Открыть изображение":"View image","Масштаб":"Zoom"})
   const originalTextNodes=new WeakMap();
   const originalAttributes=new WeakMap();
   function translateStatic(lang){
@@ -133,12 +135,118 @@ function send(w,message){
    a.href='https://wa.me/'+(i?'996556117760':'996555424216')+'?text='+encodeURIComponent(message+' '+tr('Цвет фасада')+': '+box.querySelector('.color-name').textContent+'.')
  })
 }
+
+// Native modal handles focus containment. A zoomed picture pans via native scrolling.
+const viewer=$('#viewer'),pan=viewer.querySelector('.pan'),picture=pan.querySelector('img')
+const zoom=viewer.querySelector('.zoom')
+let slides=[],cursor=0,trigger,swipe
+const photos=['collection-sofa.jpeg','collection-chair.jpeg','collection-room.jpeg']
+const sources=['Clay Banks','Rochelle Lee','Caroline Badran']
+function magnify(show,fx=.5,fy=.5){
+ pan.classList.toggle('large',show)
+ zoom.setAttribute('aria-pressed',String(show))
+ zoom.textContent=tr(show?'Уменьшить':'Увеличить')
+ pan.scrollTo(pan.scrollWidth*fx-pan.clientWidth/2,pan.scrollHeight*fy-pan.clientHeight/2)
+}
+function slide(step){
+ cursor=(cursor+step+slides.length)%slides.length
+ const item=slides[cursor],index=photos.indexOf(item.image)
+ picture.src=item.image==='kitchen-768.webp'?'kitchen-1536.webp':item.image
+ picture.alt=item.name[['ru','ky','en'].indexOf(currentLang)]
+ $('#image-title').textContent=picture.alt
+ viewer.querySelector('output').textContent=(cursor+1)+' / '+slides.length
+ viewer.querySelector('p').textContent=index<0?tr('Концепт')+' · Jampo Style':tr('Пример интерьера')+' · '+sources[index]+' / Unsplash'
+ magnify(false)
+ if(!minimal.matches)picture.animate([{opacity:.5,transform:'scale(1.025)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})
+}
+function gallery(items,item,opener){
+ trigger=opener;slides=items;cursor=items.indexOf(item)
+ viewer.showModal();slide(0)
+}
+viewer.querySelector('.exit').onclick=()=>viewer.close()
+viewer.onclose=()=>{trigger?.focus({preventScroll:true});picture.removeAttribute('src');swipe=null}
+viewer.querySelector('.back').onclick=()=>slide(-1)
+viewer.querySelector('.forward').onclick=()=>slide(1)
+zoom.onclick=()=>magnify(!pan.classList.contains('large'))
+viewer.onkeydown=e=>{
+ const arrows=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown']
+ if(e.key==='+'||e.key==='=')magnify(true)
+ if(e.key==='-')magnify(false)
+ if(!arrows.includes(e.key))return
+ e.preventDefault()
+ const i=arrows.indexOf(e.key)
+ if(pan.classList.contains('large'))pan.scrollBy([-70,70,0,0][i],[0,0,-70,70][i])
+ else if(i<2)slide(i?1:-1)
+}
+pan.onpointerdown=e=>{
+ if(e.isPrimary)swipe={x:e.clientX,y:e.clientY,large:pan.classList.contains('large'),mouse:e.pointerType==='mouse'}
+ pan.setPointerCapture(e.pointerId)
+}
+pan.onpointermove=e=>{
+ if(swipe?.large&&swipe.mouse&&e.buttons)pan.scrollBy(-e.movementX,-e.movementY)
+}
+pan.onpointercancel=()=>{swipe=null}
+pan.onpointerup=e=>{
+ if(!swipe||!e.isPrimary)return
+ const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y,rect=pan.getBoundingClientRect()
+ if(Math.hypot(dx,dy)<7)magnify(!swipe.large,(swipe.x-rect.left)/rect.width,(swipe.y-rect.top)/rect.height)
+ else if(!swipe.large&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy))slide(dx>0?-1:1)
+ swipe=null
+}
+const cards=[...document.querySelectorAll('.collection .card')]
+cards.forEach((card,i)=>{
+ const button=document.createElement('button')
+ button.className='inspect'
+ button.setAttribute('aria-label','Открыть изображение')
+ button.onclick=()=>{
+   const items=cards.map((c,n)=>({image:photos[n],name:Array(3).fill(c.querySelector('h3').textContent)}))
+   gallery(items,items[i],button)
+ }
+ card.append(button)
+})
+
 const studios=[...document.querySelectorAll('.stage')].map((el,i)=>{
  const unit=el.closest('.studio'), w=!i
  const open=el.querySelector('.open'),light=el.querySelector('.light')
  const colors=[...unit.querySelectorAll('.swatches button')]
  const data={tr,w,angle:w?-.2:.19,open:w,on:true,color:0,valid:true}
+ const swatchGroups=[...unit.querySelectorAll('.finish select')].map(select=>{
+  const tray=document.createElement('div')
+  tray.className='samples '+select.className+'-tray'
+  const buttons=[...select.options].map(option=>{
+   const b=document.createElement('button')
+   b.type='button';b.dataset.texture=option.value
+   b.onclick=()=>{select.value=option.value;refresh()}
+   tray.append(b);return b
+  })
+  select.parentElement.after(tray)
+  return ()=>buttons.forEach((b,n)=>{
+    b.title=select.options[n].textContent
+    b.setAttribute('aria-label',b.title)
+    b.setAttribute('aria-pressed',String(n===select.selectedIndex))
+  })
+ })
+ const range=el.querySelector('.separate'),night=el.querySelector('.night'),unpack=el.querySelector('.unpack')
+ function panel(){
+  if(w)return
+  el.classList.toggle('dusk',!!data.evening&&!el.classList.contains('static'))
+  night.setAttribute('aria-pressed',String(!!data.evening))
+  night.querySelector('span').textContent=tr(data.evening?'День':'Вечер')
+  unpack.textContent=tr(data.spread?'Собрать':'Разобрать')
+  unpack.setAttribute('aria-pressed',String(!!data.spread))
+  range.value=Math.round((data.spread||0)*100)
+  range.setAttribute('aria-valuetext',range.value+'%')
+ }
+ if(!w){
+  const separate=n=>{data.spread=n;panel();data.render?.()}
+  data.assemble=()=>separate(0)
+  range.oninput=()=>separate(+range.value/100)
+  unpack.onclick=()=>separate(data.spread?0:1)
+  night.onclick=()=>{data.evening=!data.evening;refresh()}
+ }
  const paint=()=>{
+   panel()
+   swatchGroups.forEach(update=>update())
    unit.querySelector('.color-name').textContent=colors[data.color].getAttribute('aria-label')
    colors.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===data.color)))
    light.setAttribute('aria-pressed',String(data.on))
@@ -174,6 +282,7 @@ function fields(s){
 }
 function config(s){
  const query=new URLSearchParams({model:s.data.w?'wardrobe':'calculator',lang:currentLang,finish:String(s.data.color),light:s.data.on?'1':'0'})
+ if(s.data.evening)query.set("evening","1")
  for(const [key,e] of fields(s))query.set(key,e.tagName==='SELECT'?e.value:String(+e.value.trim().replace(',','.')))
  return location.origin+location.pathname+'?'+query+'#'+query.get('model')
 }
@@ -193,6 +302,7 @@ function restore(){
  for(const [e,v] of clean)e.value=v
  if(/^[0-4]$/.test(q.get('finish')))s.data.color=Number(q.get('finish'))
  s.data.on=q.get('light')!=='0'
+ s.data.evening=!s.data.w&&q.get('evening')==='1'
  if(['en','ru','ky'].includes(q.get('lang')))currentLang=q.get('lang')
  if(clean.some(([e])=>e.closest('.finish')&&e.value!=='base'))s.el.closest('.studio').querySelector('.finish').open=true
 }
@@ -356,6 +466,10 @@ function catalog(){
    const cover=add('div',card)
    const img=add('img',cover);img.loading='lazy';img.src=m.image;img.alt=m.name[lang]
    add('span',cover,tr(m.options?'Концепт':'Пример'))
+   const enlarge=add('button',cover)
+   enlarge.className='inspect'
+   enlarge.setAttribute('aria-label',tr('Открыть изображение')+' · '+m.name[lang])
+   enlarge.onclick=()=>gallery(window.jampoModels.filter(item=>filter==='all'||item.category===filter),m,enlarge)
    add('h3',card,m.name[lang]);add('p',card,m.spec[lang])
    const custom=!m.options||m.options.design==='tech'
    add('small',card,tr(custom?'Индивидуальный расчёт':'Уточнить стоимость'))
@@ -366,7 +480,7 @@ function catalog(){
     link.onclick=()=>{
      studios[wardrobe?0:1].el.closest('.studio').querySelectorAll('.finish select').forEach(e=>e.value='base')
      for(const [id,v] of Object.entries(m.options))document.getElementById(id).value=v
-     Object.assign(studios[wardrobe?0:1].data,{reset:Date.now(),color:m.color,angle:wardrobe?-.28:.25,open:wardrobe&&m.options['wardrobe-type']==='hinged',on:true})
+     Object.assign(studios[wardrobe?0:1].data,{reset:Date.now(),spread:0,evening:false,color:m.color,angle:wardrobe?-.28:.25,open:wardrobe&&m.options['wardrobe-type']==='hinged',on:true})
      refresh()
     }
    }
@@ -409,11 +523,15 @@ window.addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimation
 position()
 const reveal=new IntersectionObserver(entries=>entries.forEach(e=>{
  if(e.isIntersecting){
-  if(!minimal.matches)e.target.animate([{opacity:.45,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],{duration:520,easing:'ease-out'})
+  if(!minimal.matches){
+   const photo=e.target.matches('img,.card-visual,.split,.models article>div')
+   const frames=photo?[{clipPath:'inset(9% 0 0 round 14px)',opacity:.6},{clipPath:'inset(0% 0 0 round 14px)',opacity:1}]:[{opacity:.5,transform:'translateY(16px)'},{opacity:1,transform:'none'}]
+   e.target.animate(frames,{duration:photo?760:490,easing:'cubic-bezier(.2,.75,.18,1)'})
+  }
   reveal.unobserve(e.target)
  }
 }))
-document.querySelectorAll('.studio-title,.service img,.models article,.compare h2,.step,.social-copy').forEach(el=>reveal.observe(el))
+document.querySelectorAll('.studio-title,.service img,.models article>div,.card-visual,.split,.compare h2,.step,.social-copy').forEach(el=>reveal.observe(el))
 
 const frame=$('.frame')
 let raf

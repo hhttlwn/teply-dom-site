@@ -1,3 +1,15 @@
+# Jampo Style / kitchen assembly and gallery
+
+Test branch jampo-redesign-20261229. Base 8aca03c085c4e5539d9d138fc7d993a70d708fcf passed project-qa on https://175fae84.jampo-style.pages.dev/ before this layer was added. No production changes.
+
+## Verification
+
+Run node lab-qa.cjs with the same setup as the checks below. Chrome 159, 1440 × 960 with normal motion and touch emulation at 390 × 844 and 320 × 740 with reduced motion. The test checks real canvas images at rest, in the exploded view, at dusk and on reassembly with a door open. It exercises the range by keyboard, day/night, layout changes, finish samples, link settings, gallery swipe, detail zoom, buttons, keyboard and focus return. Static fallback remains available with WebGL off. The exploded view is a visual demonstration, not an assembly plan. The slider and time of day affect presentation only. Day/night is shareable, temporary disassembly and current door positions are not saved in the link.
+
+Unthrottled localhost observations during Chrome regression tests (LCP/load ms): 1440 1132/404, 390 240/189, 320 no WebGL 164/150. Single runs, no field data. Test files and render helpers are development utilities, not loaded by the site. Existing pricing, WhatsApp drafts and exclusions remain in effect. Gallery examples are credited, no claims of customer installations.
+
+---
+
 # Jampo Style / project sharing and finish studio
 
 Review branch jampo-redesign-20261229 from 256a459df066b188c47222d6481a353757144a8a. Production and Search Console unchanged.

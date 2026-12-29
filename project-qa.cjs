@@ -44,7 +44,7 @@ const out=process.env.QA_DIR||'../'
   if(wardrobe){await p.selectOption('#wardrobe-type','sliding');await p.fill('#wardrobe-width','120')}
   else await p.fill('#kitchen-length','3.6')
   await center(id+' .stage')
-  if(w!==320)await L(id+' canvas').waitFor()
+  if(w!==320)await L(id+' .stage canvas').waitFor()
   await unit.locator('summary').click()
   const c=unit.locator('.stage canvas')
   for(const [k,v] of [['surface','gloss'],['surface','fluted'],['handle','black'],['handle','profile'],...(!wardrobe?[['countertop','graphite'],['countertop','marble']]:[])]){

@@ -85,6 +85,11 @@
 </div></section><section class="studio kitchen" id="calculator">
 <div class="studio-title"><div class="eyebrow">02 / Конструктор</div><h2>Создайте свою кухню</h2></div>
 <div class="stage" data-stage="kitchen">
+<div class="lab">
+<button class="unpack" type="button" aria-pressed="false">Разобрать</button>
+<input aria-label="Разборка кухни" class="separate" type="range" min="0" max="100" value="0" step="1">
+<button class="night" type="button" aria-pressed="false"><span>Вечер</span></button>
+</div>
 <div class="stage-head"><span>3D</span><button class="circle light" aria-label="Подсветка" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg></button></div>
 <div class="viewport" role="group" tabindex="0" aria-label="Поверните модель стрелками">
 <img class="fallback" loading="lazy" alt="Кухня" src="unit.webp">
@@ -162,4 +167,9 @@
 <div class="quick" hidden><div id="shortcuts" hidden><a href="#calculator">Кухня в 3D</a><a href="#wardrobe">Шкаф в 3D</a><a href="#compare">Сравнить варианты</a><a href="#request">Оставить заявку</a></div><button type="button" aria-label="Быстрые действия" aria-expanded="false" aria-controls="shortcuts">+</button></div>
 <dialog id="pdf" aria-labelledby="sheet-title"><div class="sheet-actions"><button class="print">Сохранить или распечатать</button><button class="dismiss">Закрыть</button><p>Выберите «Сохранить как PDF» в меню печати. На iPhone разверните лист двумя пальцами и выберите «Поделиться» → «Сохранить в Файлы».</p></div>
 <article class="sheet"><div class="mast">Jampo Style <time></time></div><h2 id="sheet-title"></h2><figure><canvas></canvas><img alt="" hidden><figcaption></figcaption></figure><dl></dl><div class="amount"></div><p class="policy"></p><p class="sheet-note"></p><div class="signature">Jampo Style · jampo-style.pages.dev</div></article></dialog>
+<dialog id="viewer" aria-labelledby="image-title">
+<div class="viewer-bar"><output></output><button class="zoom" aria-pressed="false">Увеличить</button><button class="exit" aria-label="Закрыть" autofocus>×</button></div>
+<div class="pan"><img draggable="false" alt=""></div>
+<div class="viewer-foot"><button aria-label="Назад" class="back">←</button><div aria-live="polite"><strong id="image-title"></strong><p></p></div><button aria-label="Далее" class="forward">→</button></div>
+</dialog>
 </body></html>

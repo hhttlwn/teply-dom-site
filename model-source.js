@@ -10,6 +10,13 @@ function texture(paint){
  t.colorSpace=T.SRGBColorSpace
  return t
 }
+const brushed=texture(c=>{
+ c.fillStyle='#dddcd9';c.fillRect(0,0,512,512)
+ for(let i=0;i<1700;i++){
+  c.fillStyle=i%2?'#ffffff65':'#33271920'
+  c.fillRect((i*117.3)%580-70,(i*37.64)%512,35+i%120,.78)
+ }
+})
 const woods=new Map()
 function wood(index){
  if(woods.has(index))return woods.get(index)
@@ -17,6 +24,13 @@ function wood(index){
   let seed=113
   const random=()=>((seed=seed*16807%2147483647)/2147483647)
   c.fillStyle=index===3?'#865538':'#d0a573';c.fillRect(0,0,512,512)
+  for(let j=0;j<12;j++){
+   const x=random()*512,y=random()*620
+   for(let n=0;n<22;n++){
+    c.strokeStyle=n%3?'#6d33130d':'#fff6cf1a';c.lineWidth=1+random()*1.8
+    c.beginPath();c.ellipse(x,y,4+n*1.2,60+n*11,.017,0,Math.PI*2);c.stroke()
+   }
+  }
   for(let i=0;i<3200;i++){
     const x=random()*512, start=random()*640-190
     c.strokeStyle=random()>.49?'#49261118':'#ffedc925'
@@ -51,13 +65,22 @@ const backs=[lining(false),lining(true),texture(c=>{
  g.addColorStop(0,'#ffffff');g.addColorStop(.28,'#dfebf3');g.addColorStop(1,'#838889')
  c.fillStyle=g;c.fillRect(0,0,512,512)
 })]
+const halo=texture(c=>{
+ const g=c.createLinearGradient(0,0,0,512)
+ for(const [n,a] of [[0,0],[.35,.1],[.43,.92],[.53,.37],[1,0]])g.addColorStop(n,'rgba(255,255,255,'+a+')')
+ c.fillStyle=g;c.fillRect(0,0,512,512)
+})
 const white=texture(c=>{c.fillStyle="white";c.fillRect(0,0,512,512)})
 const marble=texture(c=>{
  c.fillStyle='#f2efe8';c.fillRect(0,0,512,512)
- for(let i=0;i<72;i++){
+ for(let i=0;i<96;i++){
   const x=(i%7)*93-96+Math.sin(i*11)*13
   c.strokeStyle=i%4?'#796f6414':'#766f6635';c.lineWidth=.5+i%3
-  c.beginPath();c.moveTo(x,0);c.bezierCurveTo(x+150,255,x-20,262,x+140,512);c.stroke()
+  c.beginPath();c.moveTo(x,0);for(let y=0;y<=512;y+=4){
+   const drift=45*Math.sin(y/75+i%7)+7*Math.sin(y/21+i%7)+2*Math.sin(i*y)
+   c.lineTo(x+y*.24+drift,y)
+  }
+  c.stroke()
  }
 })
 const graphite=texture(c=>{
@@ -75,14 +98,38 @@ export function mount(el,state,reduced,fallback){
  const renderer=new T.WebGLRenderer({canvas,context:gl,alpha:true,antialias:true})
  canvas.addEventListener('webglcontextlost',fallback)
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.65))
+ const unitEl=el.closest('.studio')
+ const maps={marble,graphite,oak:wood(0),base:brushed}
+ const samples=[
+  [unitEl.querySelector('.swatches button:first-child'),wood(0)],
+  [unitEl.querySelector('.swatches button:nth-child(4)'),wood(3)],
+  ...[...unitEl.querySelectorAll('.countertop-tray button:not([data-texture=base]),.handle-tray button[data-texture=base]')].map(b=>[b,maps[b.dataset.texture]])
+ ]
+ for(const [button,map] of samples){
+  const chip=document.createElement('canvas')
+  chip.width=144;chip.height=96
+  const c=chip.getContext('2d')
+  c.drawImage(map.image,0,0,144,96)
+  if(map===brushed){c.globalCompositeOperation='multiply';c.fillStyle='#cda265';c.fillRect(0,0,144,96)}
+  button.append(chip)
+ }
  const scene=new T.Scene(),cam=new T.OrthographicCamera(-2,2,2,-2,.01,40)
  const root=new T.Group()
  scene.add(root)
- scene.add(new T.HemisphereLight(0xfff9ec,0xdcd5c9,1.42))
+ const sky=new T.HemisphereLight(0xfff9ec,0xdcd5c9,1.42)
+ scene.add(sky)
+ const ledWash=new T.PointLight(0xffcc82,0,2.8,1.6)
+ scene.add(ledWash)
  const key=new T.DirectionalLight(0xfff4dd,2.35);key.position.set(4,6,4);scene.add(key)
  const rim=new T.DirectionalLight(0xffefd8,.77);rim.position.set(-3,2,-4);scene.add(rim)
 
  let W,H,D,previous,frame,yaw=state.angle,parts=[],layoutKey,stamp
+ let layers=[],spread=0,evening=0
+ // A layer's origin stays fixed. Animated joints are nested below their layer.
+ function layer(node,x,y,z){
+  layers.push({node,base:node.position.clone(),delta:new T.Vector3(x,y,z)})
+  return node
+ }
  const dark='#443a30',brass='#a78351',pale='#e3d6c0',ivory='#f0e8dc'
  const metal='#837562',steel='#a3a4a1',black='#202325'
  const ray=new T.Raycaster()
@@ -106,6 +153,7 @@ export function mount(el,state,reduced,fallback){
  function operate(i){
   const p=parts[i]
   if(!p||!state.valid)return
+  if(state.spread)state.assemble?.()
   selector.selectedIndex=i
   p.goal=1-p.goal
   if(p.pair&&p.goal)p.pair.goal=0
@@ -114,6 +162,7 @@ export function mount(el,state,reduced,fallback){
  selector.onchange=controls
  single.onclick=()=>operate(selector.selectedIndex)
  state.all=()=>{
+  if(state.spread)state.assemble?.()
   for(const p of parts)p.goal=Number(!state.open&&!p.rear)
   controls();request()
  }
@@ -132,6 +181,7 @@ export function mount(el,state,reduced,fallback){
   const selection=selector.selectedIndex
   layoutKey=key
   const defaultOpen=state.w&&state.kind==='hinged'
+  layers=[]
   parts=[]
   const counts=new Map()
   function moving(node,name,apply,rear=false){
@@ -158,7 +208,7 @@ export function mount(el,state,reduced,fallback){
   const gloss=state.surface==='gloss'||state.surface==='base'&&state.kind==='recommended'
   const front=new T.MeshStandardMaterial({
     ...(colour.isTexture?{map:colour}:{color:colour}),
-    roughness:gloss?.17:.72,metalness:gloss?.11:0
+    roughness:gloss?.17:state.surface==="matte"?.96:.72,metalness:gloss?.11:0
   })
   if(gloss){
    front.onBeforeCompile=shader=>{
@@ -183,6 +233,9 @@ export function mount(el,state,reduced,fallback){
   function box(x,y,z,a,b,d,finish,parent=root,r=0){
    const geo=r?new RoundedBoxGeometry(a,b,d,2,r):new T.BoxGeometry(a,b,d)
    const mat=finish.isMaterial?finish:new T.MeshStandardMaterial(finish.isTexture?{map:finish,roughness:.67}:{color:finish,roughness:finish===brass?.32:.68,metalness:finish===brass?.56:0})
+   if(finish===metal||finish===steel||finish===brass||finish===black){
+     mat.map=brushed;mat.metalness=.39;mat.roughness=.33
+   }
    const obj=new T.Mesh(geo,mat)
    parent.add(obj);obj.position.set(x,y,z);return obj
   }
@@ -212,6 +265,10 @@ export function mount(el,state,reduced,fallback){
     if(!hardware)box(-side*(width-.056),0,.022,state.handle==='black'?.025:.013,Math.min(height*.51,.68),.022,pull,g,.003)
     else if(w)box(-side*(width-.03),0,.015,.026,height-.012,.014,black,g)
     else box(middle,height*.46,.012,width-.023,.014,.009,black,g)
+    if(!w){
+      layer(g,0,y>1?.32:0,y>1?.72:.9)
+      layer(g.children.at(-1),0,0,.19)
+    }
     moving(g,name,t=>g.rotation.y=side*t*1.37)
   }
   const floor=new T.Mesh(new T.PlaneGeometry(W*1.54+.3,D*2.7),new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}))
@@ -307,18 +364,18 @@ export function mount(el,state,reduced,fallback){
    }
   }else{
 
-   const fac=tech?(state.color===1?'#46494a':'#e5e1d8'):state.surface==='base'&&state.kind==='recommended'?ivory:front
+   const fac=state.surface!=='base'?front:tech?(state.color===1?'#46494a':'#e5e1d8'):state.surface==='base'&&state.kind==='recommended'?ivory:front
    const edge=tech?'#343738':oak,stone=({marble,graphite,oak})[state.counter]||(tech?'#b4b2ad':'#ded0b7')
    function drawer(unit,x,y,a,h,upper){
     const g=pivot(x,y,.012,unit)
-    box(0,0,0,a-.012,h-.01,.023,front,g,.003)
-    box(0,h*.3,.018,a*(hardware?.93:.42),hardware?.024:.015,.019,hardware?black:pull,g)
+    layer(box(0,0,0,a-.012,h-.01,.023,front,g,.003),0,0,.32)
+    layer(box(0,h*.3,.018,a*(hardware?.93:.42),hardware?.024:.015,.019,hardware?black:pull,g),0,0,.51)
     const bottom=-h*.39
     box(0,bottom,-.258,a-.068,.016,.49,oak,g)
     for(const side of [-1,1]){
      box(side*(a/2-.038),0,-.26,.016,h*.77,.49,oak,g)
      box(side*(a/2-.026),bottom+.026,-.26,.008,.031,.473,steel,g)
-     box(side*(a/2-.019),bottom+.026,-.26,.006,.02,.485,metal, g)
+     layer(box(side*(a/2-.019),bottom+.026,-.26,.006,.02,.485,metal,g),side*.012,0,-.32)
     }
     box(0,0,-.497,a-.071,h*.76,.014,oak,g)
     if(upper){
@@ -331,7 +388,7 @@ export function mount(el,state,reduced,fallback){
     }else{
      for(let j=0;j<4;j++)round(g,0,bottom+.02+j*.029,-.237,Math.min(.14,a*.29),.027,j%2?pale:ivory,Math.min(.15,a*.32))
     }
-    moving(g,'Ящик',t=>g.position.z=.012+t*.388)
+    moving(g,'Ящик',(t,f)=>g.position.z=.012+t*.388+f*.58)
    }
    function dishes(parent,x,y,z,a,variant){
     if(variant%2===0){
@@ -353,11 +410,14 @@ export function mount(el,state,reduced,fallback){
     for(let k=0;k<3;k++)box(0,.175+k*.082,.028,a-.16,.005,.003,'#465154',g)
     box(0,.514,.054,a-.081,.026,.036,steel,g,.005)
     for(const side of [-1,1])box(side*(a/2-.065),.514,.032,.027,.025,.045,metal,g)
+    layer(g,0,0,.9)
+    for(const piece of g.children.slice(6))layer(piece,0,0,.16)
     moving(g,'Духовка',t=>g.rotation.x=t*1.37)
     box(x,.769,.018,a-.012,.154,.034,'#282a2a',unit)
     for(const side of [-1,1])round(unit,x+side*a*.32,.77,.051,.032,.034,steel).rotation.x=Math.PI/2
     box(x,.77,.036,a*.25,.059,.006,black,unit)
     for(let j=0;j<4;j++)box(x+(j-1.5)*.018,.77,.041,.01,.016,.002,new T.MeshBasicMaterial({color:0xffcf87}),unit)
+    const stoveStart=unit.children.length
     box(x,.9,-.286,a-.02,.013,.49,'#171b1d',unit,.005)
     for(const i of [-1,1])for(const j of [-1,1]){
      const radius=Math.min(a*.183,.094)*(i===j?1:.76)
@@ -367,11 +427,13 @@ export function mount(el,state,reduced,fallback){
      ring(unit,cx,.912,cz,radius*.67,.0022,'#888c8b')
     }
     for(let j=0;j<5;j++)round(unit,x+(j-2)*.024,.91,-.065,.006,.004,ivory)
+    unit.children.slice(stoveStart).forEach(o=>layer(o,0,.47,.19))
     box(x,1.467,-.337,a-.008,.058,.51,metal,unit)
     box(x,1.459,-.078,a-.018,.039,.016,black,unit)
     for(let j=0;j<3;j++)box(x+.05+j*.025,1.461,-.067,.012,.007,.003,steel,unit)
    }
    function sink(unit,x,a){
+    const sinkStart=unit.children.length
     box(x,.898,-.278,a*.84,.012,.388,steel,unit,.006)
     box(x,.905,-.278,a*.76,.008,.34,'#616362',unit,.005)
     box(x,.91,-.278,a*.69,.004,.292,'#858989',unit)
@@ -380,19 +442,24 @@ export function mount(el,state,reduced,fallback){
     unit.add(new T.Mesh(new T.TubeGeometry(pipe,26,.013,10),new T.MeshStandardMaterial({color:tech?steel:brass,metalness:.42,roughness:.35})))
     round(unit,x,.949,-.51,.024,.105,metal)
     box(x+.04,.976,-.51,.065,.015,.019,metal,unit)
+    unit.children.slice(sinkStart).forEach(o=>layer(o,0,.39,0))
    }
    function runUnits(unit,len,sideRun=false){
     const n=Math.min(28,Math.max(1,Math.round(len/.596))),a=len/n
-    box(0,.049,-.3,len-.014,.098,.492,dark,unit)
-    box(0,.87,-.278,len,.038,.653,stone,unit,.002)
-    box(0,.47,-.58,len,.754,.024,dark,unit)
+    layer(box(0,.049,-.3,len-.014,.098,.492,dark,unit),0,-.17,0)
+    layer(box(0,.87,-.278,len,.038,.653,stone,unit,.002),0,.32,0)
+    layer(box(0,.47,-.58,len,.754,.024,dark,unit),0,0,-.35)
     for(let j=0;j<=n;j++)box((j-n/2)*(len-.016)/n,.47,-.295,.016,.755,.58,edge,unit)
     if(!sideRun){
-     box(0,1.184,-.583,len,.59,.023,new T.MeshBasicMaterial({map:back}),unit)
-     box(0,1.837,-.584,len,.72,.022,dark,unit)
+     layer(box(0,1.184,-.583,len,.59,.023,new T.MeshBasicMaterial({map:back}),unit),0,0,-.35)
+     layer(box(0,1.837,-.584,len,.72,.022,dark,unit),0,0,-.35)
      box(0,1.494,-.405,len,.024,.385,edge,unit)
-     box(0,2.205,-.405,len,.03,.385,edge,unit)
+     layer(box(0,2.205,-.405,len,.03,.385,edge,unit),0,.47,0)
      for(let j=0;j<=n;j++)box((j-n/2)*(len-.016)/n,1.85,-.401,.016,.69,.37,edge,unit)
+     if(state.on){
+      const glow=new T.Mesh(new T.PlaneGeometry(len,.37),new T.MeshBasicMaterial({map:halo,transparent:true,opacity:.42,depthWrite:false,blending:T.AdditiveBlending,color:cool?0xcceeff:0xffbd65}))
+      glow.position.set(0,1.45,-.219);unit.add(glow)
+     }
      box(0,1.476,-.233,len,.015,.015,new T.MeshBasicMaterial({color:state.on?(cool?0xf8ffff:0xffe2a0):0x5e574d}),unit)
     }
     const stove=n>=2&&!sideRun?Math.max(1,n-2):-1
@@ -431,15 +498,17 @@ export function mount(el,state,reduced,fallback){
     const end=pivot(sign*(W/2-.3),0,.3-sideLength/2)
     box(0,.46,-.3,.599,.79,.599,edge,end)
     box(0,.04,-.3,.574,.09,.55,dark,end)
-    box(-sign*.033,.87,-.278,.666,.038,.653,stone,end)
+    layer(box(-sign*.033,.87,-.278,.666,.038,.653,stone,end),0,.32,0)
     box(-sign*.033,1.184,-.583,.666,.59,.023,new T.MeshBasicMaterial({map:back}),end)
     const clearance=Math.min(.69,sideLength*.63)
     const side=pivot(sign*(W/2-.6),0,.3+(clearance/2),root)
+    // Slide the return clear of the perpendicular fronts before its drawers extend.
+    layer(side,sign*.24,0,.77)
     side.rotation.y=-sign*Math.PI/2
     runUnits(side,sideLength-clearance,true)
     const niche=pivot(sign*(W/2-.6),0,.3-sideLength/2+clearance/2)
     niche.rotation.y=side.rotation.y
-    for(const y of [.108,.486,.87])box(0,y,-.3,clearance,.036,.6,y>.8?stone:oak,niche)
+    for(const y of [.108,.486,.87])layer(box(0,y,-.3,clearance,.036,.6,y>.8?stone:oak,niche),0,y>.8?.32:0,0)
     box(0,.45,-.579,clearance,.83,.038,edge,niche)
     box(0,.049,-.3,clearance,.098,.49,dark,niche)
     dishes(niche,0,.509,-.267,clearance,1)
@@ -460,15 +529,29 @@ export function mount(el,state,reduced,fallback){
   const dt=Math.min(48,time-(stamp||time-16));stamp=time
   const follow=(from,to,speed)=>reduced.matches||Math.abs(from-to)<.001?to:to+(from-to)*Math.exp(-dt/speed)
   yaw=follow(yaw,state.angle,56)
-  let active=yaw!==state.angle
+  const target=state.spread||0,dusk=Number(!!state.evening)
+  spread=follow(spread,target,125)
+  evening=follow(evening,dusk,155)
+  const f=spread*spread*(3-2*spread)
+  let active=yaw!==state.angle||spread!==target||evening!==dusk
+  sky.intensity=1.42-evening*.88
+  sky.color.setRGB(1-.37*evening,.95-.19*evening,.84+.16*evening)
+  key.intensity=2.35-evening*1.53
+  rim.intensity=.77+evening*.65
+  ledWash.position.set(0,-.015,.8)
+  ledWash.color.set(state.design==='tech'&&state.led==='cool'?0xc5ebff:0xffcc82)
+  ledWash.intensity=state.on?evening*1.04:0
+  for(const {node,base,delta} of layers)node.position.copy(base).addScaledVector(delta,f)
   for(const part of parts){
    part.at=follow(part.at,part.goal,92)
-   part.apply(part.at)
+   part.apply(part.at*(1-f),f)
    active||=part.at!==part.goal
   }
-  root.rotation.y=yaw
+  root.rotation.y=yaw+f*.32
+  root.position.y=-H/2-.09*f
+  root.position.z=-.23*f
   const aspect=view.clientWidth/view.clientHeight
-  const h=Math.max((H+.25)*1.07,(W+.47)/aspect,W*(state.w?.13:state.layout==='straight'?.38:.62)+H*.88)
+  const h=Math.max((H+.25)*1.07+1.1*f,(W+.47+1.4*f)/aspect,W*(state.w?.13:state.layout==='straight'?.38:.62)+H*.88+(state.layout==='straight'?0:f*.92))
   Object.assign(cam,{left:-h*aspect/2,right:h*aspect/2,top:h/2,bottom:-h/2})
   cam.position.set(0,state.w?1.28:state.layout==='straight'?3.95:6.8,10);cam.lookAt(0,0,0);cam.updateProjectionMatrix()
   renderer.render(scene,cam)

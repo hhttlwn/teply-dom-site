@@ -21,7 +21,7 @@ const out=process.env.QA_DIR||'../'
  p.on('pageerror',e=>console.log(e.message))
  p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,180))})
  await p.goto(url+'#calculator')
- await p.locator('#calculator canvas').waitFor({timeout:6000})
+ await p.locator('#calculator .stage canvas').waitFor({timeout:6000})
  for(const n of ['oak','stone']){
  if(n==='stone'){
  await p.locator('.kitchen .swatches button').last().click()
@@ -32,7 +32,7 @@ const out=process.env.QA_DIR||'../'
  }
  await p.locator('#calculator .stage').evaluate(e=>e.scrollIntoView({block:'center'}))
  await p.waitForTimeout(500)
- const data=await p.locator('#calculator canvas').evaluate(async c=>{
+ const data=await p.locator('#calculator .stage canvas').evaluate(async c=>{
  const b=c.closest('.stage').querySelector('.light')
  b.click();await new Promise(requestAnimationFrame);b.click();await new Promise(requestAnimationFrame)
  return c.toDataURL('image/webp',.95)
