@@ -1,0 +1,10 @@
+// Local concept catalogue. Each text array is ordered RU, KY, EN.
+// Configuration values correspond to the select values in index.html.
+window.jampoModels = [
+ {category:'kitchen',image:'kitchen-768.webp',name:['Светлая кухня','Ачык түстөгү ашкана','Light kitchen'],spec:['3 м · ЛДСП · столешница 38 мм','3 м · ЛДСП · 38 мм үстөл тактайы','3 m · chipboard · 38 mm worktop'],options:{design:'classic',layout:'straight','kitchen-package':'economy','kitchen-length':'3'},color:0},
+ {category:'kitchen',image:'hi-tech.webp',name:['Графит и свет','Графит жана жарык','Graphite and light'],spec:['4,5 м · акрил · LED','4,5 м · акрил · LED','4.5 m · acrylic · LED'],options:{design:'tech',layout:'corner',led:'cool','kitchen-package':'recommended','kitchen-length':'4.5'},color:4},
+ {category:'wardrobe',image:'closet.webp',name:['Шкаф с полками','Текчелүү шкаф','Wardrobe with shelves'],spec:['200 × 220 см · отделка под дуб','200 × 220 см · эмен өңдүү','200 × 220 cm · oak effect'],options:{'wardrobe-type':'hinged','wardrobe-width':'200','wardrobe-height':'220',filling:'standard'},color:0},
+ {category:'wardrobe',image:'sliding.webp',name:['Купе в цвете оливы','Зайтун түстүү шкаф-купе','Olive sliding wardrobe'],spec:['240 × 230 см · гладкие фасады','240 × 230 см · жылмакай фасаддар','240 × 230 cm · smooth fronts'],options:{'wardrobe-type':'sliding','wardrobe-width':'240','wardrobe-height':'230',filling:'standard'},color:2},
+ {category:'other',image:'collection-chair.jpeg',name:['Обеденный стол','Тамактануучу стол','Dining table'],spec:['Размер и материал на выбор','Өлчөмү жана материалы тандалат','Custom size and material']},
+ {category:'other',image:'collection-sofa.jpeg',name:['Диван для гостиной','Конок бөлмөсүнө диван','Lounge sofa'],spec:['Размер и обивка на выбор','Өлчөмү жана каптамасы тандалат','Custom size and upholstery']}
+]
