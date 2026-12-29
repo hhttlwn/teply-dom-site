@@ -79,6 +79,22 @@ Object.assign(kyTranslations,{"Студия материалов":"Матери�
 Object.assign(enTranslations,{"Студия материалов":"Material studio","Выберите фасад":"Choose a finish","Примерьте декор на кухне или шкафу. Оттенки на экране приблизительные. Наличие и стоимость уточняйте у мастера.":"Try a finish on either model. Screen colours are approximate. Ask us about availability and pricing.","Производитель":"Manufacturer","Все":"All","Мои проекты":"My projects","На сайте производителя ↗":"Manufacturer website ↗","На кухню":"Kitchen","На шкаф":"Wardrobe","Декор фасада":"Front decor","Стандартная палитра":"Standard colours","Смотреть образцы ↗":"Explore samples ↗","Декор для визуализации. Наличие и совместимость уточните у мастера.":"Illustrative finish. Check availability and compatibility with the maker.","Модули и техника":"Modules and appliances","Ширина секций":"Module width","Стандартная":"Standard","Узкие секции":"Narrow units","Широкие секции":"Wide units","Нижний ряд":"Base units","Смешанный":"Mixed","Ящики":"Drawers","Дверцы":"Doors","Верхний ряд":"Wall units","Закрытые секции":"Closed cabinets","Открытые полки":"Open shelves","Техника":"Appliances","Плита и духовка":"Hob and oven","Только варочная панель":"Hob only","Без техники":"No appliances","Схема условная. При нехватке места техника скрывается.":"Illustrative layout. Appliances are hidden where space is limited.","Избранное":"Favourites","Сохраняйте до шести вариантов в этом браузере. Сравните их и выберите проект для обсуждения в WhatsApp. Фото комнаты не сохраняется.":"Keep up to six options in this browser. Compare them and choose one to discuss on WhatsApp. Room photos are never saved.","В избранное":"Save favourite","Примерить в комнате":"Try in my room","Примерка в комнате":"Try in your room","Визуальный эскиз без точного масштаба. Фото обрабатывается только в этой вкладке и удаляется при закрытии примерки.":"This sketch is not to scale. Your photo stays in this tab and is discarded when you close the preview.","Выбрать фото комнаты":"Choose a room photo","JPG, PNG, WebP · до 12 МБ":"JPG, PNG, WebP · up to 12 MB","Передвигайте мебель стрелками":"Move furniture with arrow keys","Перетащите мебель пальцем или используйте стрелки.":"Drag the furniture or use arrow keys.","Наклон":"Tilt","Яркость":"Brightness","Сбросить положение":"Reset position","Удалить фото":"Remove photo","Масштаб":"Scale","Глянец":"Gloss","Матовый":"Matt","Дерево":"Wood","Удалить":"Remove","Изменить":"Edit","Сначала добавьте вариант в избранное.":"Save a favourite to start comparing.","Этот вариант уже в избранном.":"Already in favourites.","Удалите один из шести вариантов, чтобы добавить новый.":"Remove one of your six favourites to add another.","Сохранено в этом браузере.":"Saved in this browser.","Браузер запретил сохранение. Проекты доступны только до перезагрузки.":"Storage is blocked. Projects are available until you reload.","Не удалось открыть фото. Выберите JPG, PNG или WebP до 12 МБ.":"Cannot open this photo. Choose JPG, PNG or WebP up to 12 MB.","Упрощённый эскиз без деталей":"Simplified sketch without details","Здравствуйте! Хочу обсудить этот вариант.":"Hello! I would like to discuss this option.","Цена ориентировочная и может быть ниже после замера и согласования. Бесплатная доставка по Бишкеку.":"Estimates may be lower after measurement and agreement. Free delivery in Bishkek."})
 Object.assign(kyTranslations,{"Корпус":"Корпус","Внутри":"Ичи","Полки и ящики":"Текчелер жана суурмалар","Цоколь":"Түпкү тактай","Фасад":"Фасад","Цвета и материалы":"Түстөр жана материалдар","Палитра модели":"Моделдин түстөрү","Деталь мебели":"Эмерек бөлүгү","Выбор цвета":"Түс тандоо","Сбросить":"Баштапкы абал","Как фасад":"Фасаддай","Как корпус":"Корпустай","Кашемир":"Кашемир","Готовые сочетания":"Даяр айкалыштар","Дуб и молоко":"Эмен жана сүт түсү","Графит и орех":"Графит жана жаңгак","Олива и лён":"Зайтун жана зыгыр","Корпус и детали":"Корпус жана бөлүктөр","Базовая отделка":"Негизги жасалга"})
 Object.assign(enTranslations,{"Корпус":"Carcass","Внутри":"Interior","Полки и ящики":"Shelves and drawers","Цоколь":"Plinth","Фасад":"Front","Цвета и материалы":"Colours and finishes","Палитра модели":"Model palette","Деталь мебели":"Furniture part","Выбор цвета":"Colour selection","Сбросить":"Reset","Как фасад":"Match front","Как корпус":"Match carcass","Кашемир":"Cashmere","Готовые сочетания":"Colour combinations","Дуб и молоко":"Oak and ivory","Графит и орех":"Graphite and walnut","Олива и лён":"Olive and linen","Корпус и детали":"Carcass and details","Базовая отделка":"Default finish"})
+Object.assign(kyTranslations,{
+ "ИИ-визуализации не показывают готовые работы и не подтверждают наличие.":"ЖИ сүрөттөрү даяр иштерди көрсөтпөйт жана эмеректин бар экенин ырастабайт.",
+ "Идеи для заказа":"Буйрутма үчүн идеялар",
+ "Сегмент — ориентир по материалам и фурнитуре. Цена зависит от размеров.":"Сегмент материалга жана фурнитурага жараша болжолдуу көрсөтүлөт. Баа өлчөмгө жараша эсептелет.",
+ "Прочее":"Башка","Тип мебели":"Эмеректин түрү","Сегмент":"Сегмент","Бюджет":"Үнөмдүү","Средний":"Орто","Премиум":"Премиум",
+ "Сбросить фильтры":"Чыпкаларды тазалоо","Найдено":"Табылды",
+ "Для этой мебели сегмент не указан. Выберите «Все» в разделе «Сегмент».":"Бул эмеректин сегменти көрсөтүлгөн эмес. «Сегмент» бөлүмүнөн «Баары» дегенди тандаңыз."
+})
+Object.assign(enTranslations,{
+ "ИИ-визуализации не показывают готовые работы и не подтверждают наличие.":"AI visualisations do not show completed orders or indicate stock availability.",
+ "Идеи для заказа":"Design ideas",
+ "Сегмент — ориентир по материалам и фурнитуре. Цена зависит от размеров.":"Ranges give a rough guide to materials and hardware. We quote for your measurements.",
+ "Прочее":"Other","Тип мебели":"Furniture type","Сегмент":"Range","Бюджет":"Budget","Средний":"Mid-range","Премиум":"Premium",
+ "Сбросить фильтры":"Clear filters","Найдено":"Results",
+ "Для этой мебели сегмент не указан. Выберите «Все» в разделе «Сегмент».":"This furniture has no assigned range. Select “All” under “Range”."
+})
   const originalTextNodes=new WeakMap();
   const originalAttributes=new WeakMap();
   function translateStatic(lang){
@@ -162,7 +178,7 @@ function slide(step){
  picture.alt=(item.alt||item.name)[lang]
  $('#image-title').textContent=item.name[lang]
  viewer.querySelector('output').textContent=(cursor+1)+' / '+slides.length
- viewer.querySelector('p').textContent=item.concept?['Дизайн-концепция · ИИ-визуализация','Дизайн концепциясы · ЖИ менен түзүлгөн сүрөт','Design concept · AI visualisation'][lang]:index<0?tr('Концепт')+' · Jampo Style':tr('Пример интерьера')+' · '+sources[index]+' / Unsplash'
+ viewer.querySelector('p').textContent=item.concept?['ИИ-визуализация дизайна · Изготовление под заказ','Дизайндын ЖИ менен түзүлгөн сүрөтү · Буйрутма менен жасалат','AI design visualisation · Made to order'][lang]:index<0?tr('Концепт')+' · Jampo Style':tr('Пример интерьера')+' · '+sources[index]+' / Unsplash'
  magnify(false)
  if(!minimal.matches)picture.animate([{opacity:.5,transform:'scale(1.025)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})
 }
@@ -861,9 +877,17 @@ $('#language-toggle').onchange=e=>{
  translateStatic(currentLang);refresh();drawBook();renderSaved();catalog()
 }
 translateStatic(currentLang);refresh();drawBook();renderSaved()
-let filter='all'
+const typeButtons=$('#catalog [data-filter]').parentElement
+const segmentButtons=$('#catalog [data-segment]').parentElement
+const clearFilters=$('.catalog-results button')
 function catalog(){
  const lang=['ru','ky','en'].indexOf(currentLang)
+ const type=typeButtons.querySelector('[aria-pressed=true]').dataset.filter
+ const segment=segmentButtons.querySelector('[aria-pressed=true]').dataset.segment
+ const matches=window.jampoModels.filter(m=>(type==='all'||type===m.category)&&(segment==='all'||segment===m.segment))
+ $('.catalog-results [role=status]').textContent=matches.length?tr('Найдено')+' · '+matches.length:
+  tr('Для этой мебели сегмент не указан. Выберите «Все» в разделе «Сегмент».')
+ clearFilters.hidden=type==='all'&&segment==='all'
  const container=$('.models')
  container.replaceChildren()
  function add(tag,parent,text){
@@ -871,29 +895,30 @@ function catalog(){
    if(text)node.textContent=text
    parent.append(node);return node
  }
- for(const m of window.jampoModels){
-   if(filter!=='all'&&m.category!==filter)continue
+ for(const m of matches){
    const card=add('article',container)
    const cover=add('div',card)
    const img=add('img',cover);img.loading='lazy';img.decoding='async'
+   const [width,height]=m.size||[1536,1024]
+   img.width=width;img.height=height
    if(m.concept){
-    card.className='kitchen-concept'
-    img.width=1536;img.height=1024
+    card.className='design-concept'
     img.sizes='(max-width:570px) 90vw, (max-width:900px) 44vw, 29vw'
     img.srcset=m.thumb+' 690w, '+m.image+' 1536w'
    }
    img.src=m.thumb||m.image;img.alt=(m.alt||m.name)[lang]
-   add('span',cover,m.concept?['Дизайн-концепция','Дизайн концепциясы','Design concept'][lang]:tr(m.options?'Концепт':'Пример'))
+   add('span',cover,m.concept?['ИИ-визуализация','ЖИ менен түзүлгөн сүрөт','AI visualisation'][lang]:tr(m.options?'Концепт':'Пример'))
    const enlarge=add('button',cover)
    enlarge.className='inspect'
    enlarge.setAttribute('aria-label',tr('Открыть изображение')+' · '+m.name[lang])
-   enlarge.onclick=()=>gallery(window.jampoModels.filter(item=>filter==='all'||item.category===filter),m,enlarge)
+   enlarge.onclick=()=>gallery(matches,m,enlarge)
+   if(m.segment)add('b',card,segmentButtons.querySelector('[data-segment='+m.segment+']').textContent)
    add('h3',card,m.name[lang]);add('p',card,m.spec[lang])
    const custom=!m.options||m.options.design==='tech'
-   add('small',card,m.concept?['Под заказ · Стоимость по запросу','Буйрутма менен · Баасын тактаңыз','Made to order · Price on request'][lang]:tr(custom?'Индивидуальный расчёт':'Уточнить стоимость'))
+   add('small',card,m.concept?['Под заказ · Индивидуальный расчёт','Буйрутма менен · Баасы өзүнчө эсептелет','Made to order · Individual quote'][lang]:tr(custom?'Индивидуальный расчёт':'Уточнить стоимость'))
+   const wardrobe=m.category==='wardrobe'
    if(m.options){
     const link=add('a',card,tr(custom?'Настроить':'Настроить и рассчитать')+' ↗')
-    const wardrobe=m.category==='wardrobe'
     link.href=wardrobe?'#wardrobe':'#calculator'
     link.onclick=()=>{
      studios[wardrobe?0:1].el.closest('.studio').querySelectorAll('.finish select,.mix select,.modules select,.decor').forEach(e=>e.value='base')
@@ -906,19 +931,28 @@ function catalog(){
    const wa=add('a',card,action+' ↗')
    wa.setAttribute('aria-label',action+' · '+m.name[lang]+(m.concept?' · WhatsApp':''))
    const inquiry=m.concept?[
-    'Здравствуйте! Меня интересует кухня «'+m.name[lang]+'». Подскажите, пожалуйста, стоимость под мои размеры. Какие замеры нужны?',
-    'Саламатсызбы! Мени «'+m.name[lang]+'» ашканасы кызыктырат. Менин өлчөмдөрүм боюнча баасы канча болот? Кайсы өлчөмдөр керек?',
-    'Hello! I am interested in the '+m.name[lang]+' kitchen. Could you quote a price for my space? What measurements do you need?'
+    'Здравствуйте! Меня интересует '+(wardrobe?'шкаф':'кухня')+' «'+m.name[lang]+'». Подскажите, пожалуйста, стоимость под мои размеры. Какие замеры нужны?',
+    'Саламатсызбы! Мени «'+m.name[lang]+'» '+(wardrobe?'шкафы':'ашканасы')+' кызыктырат. Менин өлчөмдөрүм боюнча баасы канча болот? Кайсы өлчөмдөр керек?',
+    'Hello! I am interested in the '+m.name[lang]+(wardrobe?' wardrobe':' kitchen')+'. Could you quote a price for my space? What measurements do you need?'
    ][lang]:[tr('Здравствуйте! Нужен индивидуальный расчёт.'),m.name[lang],m.spec[lang]].join(' ')
    wa.href='https://wa.me/996555424216?text='+encodeURIComponent(inquiry)
    wa.rel='noopener noreferrer';wa.target='_blank'
  }
 }
-document.querySelectorAll('[data-filter]').forEach(button=>button.onclick=()=>{
- filter=button.dataset.filter
- document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b===button))
+function selectFilter(group,button){
+ for(const b of group.children)b.setAttribute('aria-pressed',b===button)
+}
+for(const group of [typeButtons,segmentButtons]){
+ for(const button of group.children)button.onclick=()=>{
+  selectFilter(group,button)
+  catalog();stagger($('.models'))
+ }
+}
+clearFilters.onclick=()=>{
+ for(const group of [typeButtons,segmentButtons])selectFilter(group,group.firstElementChild)
+ typeButtons.firstElementChild.focus({preventScroll:true})
  catalog();stagger($('.models'))
-})
+}
 catalog()
 const menu=$('.menu')
 function toggle(show){menu.setAttribute('aria-expanded',show);$('#nav').classList.toggle('visible',show)}

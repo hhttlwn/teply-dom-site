@@ -215,11 +215,30 @@ body:has(#room[open]){overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.hero .frame:before{display:none}}
 
-/* Keep the full composition of the kitchen studies in the grid. */
-.models .kitchen-concept>div{aspect-ratio:3/2}
-.models .kitchen-concept>div span{color:#152c2c;background:#fffefaeb;font-weight:600}
-.models .kitchen-concept p{line-height:1.5}
-.models .kitchen-concept small{margin-block:12px 18px}
-.models .kitchen-concept a{display:inline-flex;align-items:center;border:1px solid #1b5555;border-radius:32px;padding:11px 19px;min-height:46px;font-weight:650;transition:background-color .24s,color .24s}
-.models .kitchen-concept a:is(:hover,:focus-visible){background:#114e4e;color:#fff;transform:none}
-@media(prefers-reduced-motion:reduce){.models .kitchen-concept a{transition:none}}
+/* Catalogue */
+.solutions>p{max-width:82ch;color:var(--muted);text-wrap:pretty}
+.catalog-filters{display:flex;flex-wrap:wrap;gap:18px 5vw;margin:26px 0 6px}
+.catalog-filters b,.models article>b{font-size:14px;color:var(--olive)}
+.catalog-filters .filters{gap:8px;margin:8px 0 0}
+.catalog-results{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:0 18px;color:var(--muted);font-size:14px;min-height:44px;margin:6px 0 14px}
+.catalog-results button{min-height:44px;color:var(--olive);text-decoration:underline;text-underline-offset:4px}
+.models article>b{margin-top:16px}
+.models article>b+h3{margin-top:4px}
+@media(max-width:600px){
+ .solutions{padding-top:26px;scroll-margin-top:68px}
+ .solutions h2{font-size:32px;margin:12px 0}
+ .solutions>p{font-size:14px;line-height:1.45}
+ .catalog-filters{gap:12px;margin-top:16px}
+ .catalog-filters [role=group]{width:100%}
+ .catalog-filters .filters{gap:5px;margin-top:5px}
+ .catalog-filters button{flex:1 0 auto;min-width:44px;padding:6px 3px;font-size:clamp(13px,3.6vw,15px)}
+ .models .inspect:after{left:14px;right:auto}
+ .catalog-results{gap:0 10px;font-size:13px;margin-bottom:6px}
+}
+.models .design-concept>div{aspect-ratio:3/2}
+.models .design-concept>div span{color:#152c2c;background:#fffefaeb;font-weight:600}
+.models .design-concept p{line-height:1.5}
+.models .design-concept small{margin-block:12px 18px}
+.models .design-concept a{display:inline-flex;align-items:center;border:1px solid #1b5555;border-radius:32px;padding:11px 19px;min-height:46px;font-weight:650;transition:background-color .24s,color .24s}
+.models .design-concept a:is(:hover,:focus-visible){background:#114e4e;color:#fff;transform:none}
+@media(prefers-reduced-motion:reduce){.models .design-concept a{transition:none}}
