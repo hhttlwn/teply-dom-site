@@ -105,12 +105,13 @@ const out=process.env.QA_DIR||'../'
  }
  await center('#catalog')
  await snap('catalog')
- assert.equal(await L('.models article').count(),21)
+ assert.equal(await L('.models article').count(),36)
  for(const f of ['other','wardrobe','kitchen']){
   await L('[data-filter='+f+']').click()
-  assert.equal(await L('.models article').count(),{kitchen:12,wardrobe:7,other:2}[f])
+  assert.equal(await L('.models article').count(),{kitchen:17,wardrobe:12,other:7}[f])
   assert((await L('.models a[target]').first().getAttribute('href')).includes('?text='))
  }
+ while(await L('.catalog-more button').isVisible())await L('.catalog-more button').click()
  await L('.models article').last().locator('a').first().click()
  await center('#calculator .stage')
  assert.equal(await L('#design').inputValue(),'tech')

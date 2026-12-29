@@ -80,20 +80,30 @@ Object.assign(enTranslations,{"Студия материалов":"Material stud
 Object.assign(kyTranslations,{"Корпус":"Корпус","Внутри":"Ичи","Полки и ящики":"Текчелер жана суурмалар","Цоколь":"Түпкү тактай","Фасад":"Фасад","Цвета и материалы":"Түстөр жана материалдар","Палитра модели":"Моделдин түстөрү","Деталь мебели":"Эмерек бөлүгү","Выбор цвета":"Түс тандоо","Сбросить":"Баштапкы абал","Как фасад":"Фасаддай","Как корпус":"Корпустай","Кашемир":"Кашемир","Готовые сочетания":"Даяр айкалыштар","Дуб и молоко":"Эмен жана сүт түсү","Графит и орех":"Графит жана жаңгак","Олива и лён":"Зайтун жана зыгыр","Корпус и детали":"Корпус жана бөлүктөр","Базовая отделка":"Негизги жасалга"})
 Object.assign(enTranslations,{"Корпус":"Carcass","Внутри":"Interior","Полки и ящики":"Shelves and drawers","Цоколь":"Plinth","Фасад":"Front","Цвета и материалы":"Colours and finishes","Палитра модели":"Model palette","Деталь мебели":"Furniture part","Выбор цвета":"Colour selection","Сбросить":"Reset","Как фасад":"Match front","Как корпус":"Match carcass","Кашемир":"Cashmere","Готовые сочетания":"Colour combinations","Дуб и молоко":"Oak and ivory","Графит и орех":"Graphite and walnut","Олива и лён":"Olive and linen","Корпус и детали":"Carcass and details","Базовая отделка":"Default finish"})
 Object.assign(kyTranslations,{
- "ИИ-визуализации не показывают готовые работы и не подтверждают наличие.":"ЖИ сүрөттөрү даяр иштерди көрсөтпөйт жана эмеректин бар экенин ырастабайт.",
+ "ИИ-визуализации — идеи для заказа, а не фото готовых работ или товаров в наличии.":"ЖИ сүрөттөрү даяр иштерди көрсөтпөйт жана эмеректин бар экенин ырастабайт.",
  "Идеи для заказа":"Буйрутма үчүн идеялар",
- "Сегмент — ориентир по материалам и фурнитуре. Цена зависит от размеров.":"Сегмент материалга жана фурнитурага жараша болжолдуу көрсөтүлөт. Баа өлчөмгө жараша эсептелет.",
+ "Сегмент зависит от отделки и фурнитуры.":"Сегмент жасалгага жана фурнитурага жараша болот.",
  "Прочее":"Башка","Тип мебели":"Эмеректин түрү","Сегмент":"Сегмент","Бюджет":"Үнөмдүү","Средний":"Орто","Премиум":"Премиум",
  "Сбросить фильтры":"Чыпкаларды тазалоо","Найдено":"Табылды",
- "Для этой мебели сегмент не указан. Выберите «Все» в разделе «Сегмент».":"Бул эмеректин сегменти көрсөтүлгөн эмес. «Сегмент» бөлүмүнөн «Баары» дегенди тандаңыз."
 })
 Object.assign(enTranslations,{
- "ИИ-визуализации не показывают готовые работы и не подтверждают наличие.":"AI visualisations do not show completed orders or indicate stock availability.",
+ "ИИ-визуализации — идеи для заказа, а не фото готовых работ или товаров в наличии.":"AI visualisations do not show completed orders or indicate stock availability.",
  "Идеи для заказа":"Design ideas",
- "Сегмент — ориентир по материалам и фурнитуре. Цена зависит от размеров.":"Ranges give a rough guide to materials and hardware. We quote for your measurements.",
+ "Сегмент зависит от отделки и фурнитуры.":"Ranges reflect finishes and hardware.",
  "Прочее":"Other","Тип мебели":"Furniture type","Сегмент":"Range","Бюджет":"Budget","Средний":"Mid-range","Премиум":"Premium",
  "Сбросить фильтры":"Clear filters","Найдено":"Results",
- "Для этой мебели сегмент не указан. Выберите «Все» в разделе «Сегмент».":"This furniture has no assigned range. Select “All” under “Range”."
+})
+Object.assign(kyTranslations,{
+ "Сегмент и стиль":"Сегмент жана стиль","Гардеробные":"Гардеробдор","Диваны":"Дивандар","Кровати":"Керебеттер","Комоды":"Комоддор","ТВ-тумбы":"ТВ-тумбалар","Столы":"Үстөлдөр",
+ "Все стили":"Бардык стилдер","Современный":"Заманбап","Минимализм":"Минимализм","Скандинавский":"Скандинавиялык","Неоклассика":"Неоклассика","Лофт":"Лофт",
+ "Показать ещё":"Дагы көрсөтүү","К фильтрам":"Чыпкаларга кайтуу","Нет совпадений":"Табылган жок",
+ "Для этой мебели сегмент не указан.":"Бул эмеректин сегменти көрсөтүлгөн эмес."
+})
+Object.assign(enTranslations,{
+ "Сегмент и стиль":"Range and style","Гардеробные":"Dressing rooms","Диваны":"Sofas","Кровати":"Beds","Комоды":"Dressers","ТВ-тумбы":"TV units","Столы":"Tables",
+ "Все стили":"All styles","Современный":"Contemporary","Минимализм":"Minimalist","Скандинавский":"Scandinavian","Неоклассика":"Neoclassical","Лофт":"Loft",
+ "Показать ещё":"Show more","К фильтрам":"Back to filters","Нет совпадений":"No matches",
+ "Для этой мебели сегмент не указан.":"This furniture has no assigned range."
 })
   const originalTextNodes=new WeakMap();
   const originalAttributes=new WeakMap();
@@ -184,6 +194,7 @@ function slide(step){
 }
 function gallery(items,item,opener){
  trigger=opener;slides=items;cursor=items.indexOf(item)
+ for(const button of viewer.querySelectorAll('.back,.forward'))button.disabled=items.length===1
  viewer.showModal();slide(0)
 }
 viewer.querySelector('.exit').onclick=()=>viewer.close()
@@ -193,6 +204,7 @@ viewer.querySelector('.forward').onclick=()=>slide(1)
 zoom.onclick=()=>magnify(!pan.classList.contains('large'))
 viewer.onkeydown=e=>{
  const arrows=['ArrowLeft','ArrowRight','ArrowUp','ArrowDown']
+ if(e.ctrlKey||e.metaKey||e.altKey)return
  if(e.key==='+'||e.key==='=')magnify(true)
  if(e.key==='-')magnify(false)
  if(!arrows.includes(e.key))return
@@ -880,14 +892,68 @@ translateStatic(currentLang);refresh();drawBook();renderSaved()
 const typeButtons=$('#catalog [data-filter]').parentElement
 const segmentButtons=$('#catalog [data-segment]').parentElement
 const clearFilters=$('.catalog-results button')
+const styleSelect=$('#catalog-style'),moreCards=$('.catalog-more button')
+const refine=$('.refine')
+refine.onclick=()=>refine.setAttribute('aria-expanded',refine.getAttribute('aria-expanded')!=='true')
+const pageSize=6
+let visibleCards=pageSize
+const subjects={
+ kitchen:['кухня','ашканасы','kitchen'],wardrobe:['шкаф','шкафы','wardrobe'],
+ dressing:['гардеробная','гардеробу','dressing room'],sofa:['диван','диваны','sofa'],
+ bed:['кровать','керебети','bed'],dresser:['комод','комоду','dresser'],
+ tv:['ТВ-тумба','ТВ-тумбасы','TV unit'],table:['стол','үстөлү','table']
+}
+function belongs(model,type){
+ return type==='all'||model.category===type||model.kind===type
+}
+// Keep studio and campaign parameters intact when sharing a filtered gallery.
+const galleryQuery=new URLSearchParams(location.search)
+for(const button of typeButtons.children){
+ const type=button.dataset.filter
+ button.dataset.count=window.jampoModels.filter(m=>belongs(m,type)).length
+ if(galleryQuery.get('gallery')===type)selectFilter(typeButtons,button)
+}
+for(const button of segmentButtons.children){
+ if(galleryQuery.get('range')===button.dataset.segment)selectFilter(segmentButtons,button)
+}
+if([...styleSelect.options].some(o=>o.value===galleryQuery.get('style')))styleSelect.value=galleryQuery.get('style')
+function changeCatalog(){
+ visibleCards=pageSize
+ const url=new URL(location.href)
+ const filters={gallery:typeButtons.querySelector('[aria-pressed=true]').dataset.filter,
+  range:segmentButtons.querySelector('[aria-pressed=true]').dataset.segment,style:styleSelect.value}
+ for(const [key,value] of Object.entries(filters)){
+  if(value==='all')url.searchParams.delete(key)
+  else url.searchParams.set(key,value)
+ }
+ if(location.protocol!=='file:'){
+  url.hash='catalog'
+  history.replaceState(history.state,'',url)
+ }
+ catalog();stagger($('.models'))
+}
+styleSelect.onchange=changeCatalog
+moreCards.onclick=()=>{
+ const cards=$('.models').children,first=cards[visibleCards]
+ visibleCards+=pageSize
+ for(let i=visibleCards-pageSize;i<Math.min(visibleCards,cards.length);i++)cards[i].hidden=false
+ moreCards.hidden=visibleCards>=cards.length
+ first.querySelector('.inspect').focus({preventScroll:true})
+ first.scrollIntoView({block:'start'})
+}
+$('.catalog-more a').onclick=()=>typeButtons.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+
 function catalog(){
  const lang=['ru','ky','en'].indexOf(currentLang)
  const type=typeButtons.querySelector('[aria-pressed=true]').dataset.filter
  const segment=segmentButtons.querySelector('[aria-pressed=true]').dataset.segment
- const matches=window.jampoModels.filter(m=>(type==='all'||type===m.category)&&(segment==='all'||segment===m.segment))
+ const section=window.jampoModels.filter(m=>belongs(m,type))
+ const matches=section.filter(m=>(segment==='all'||segment===m.segment)&&(styleSelect.value==='all'||styleSelect.value===m.style))
+ const noRange=segment!=='all'&&!section.some(m=>m.segment)
  $('.catalog-results [role=status]').textContent=matches.length?tr('Найдено')+' · '+matches.length:
-  tr('Для этой мебели сегмент не указан. Выберите «Все» в разделе «Сегмент».')
- clearFilters.hidden=type==='all'&&segment==='all'
+  tr(noRange?'Для этой мебели сегмент не указан.':'Нет совпадений')
+ refine.dataset.active=Number(segment!=='all')+Number(styleSelect.value!=='all')
+ clearFilters.hidden=type==='all'&&segment==='all'&&styleSelect.value==='all'
  const container=$('.models')
  container.replaceChildren()
  function add(tag,parent,text){
@@ -912,7 +978,9 @@ function catalog(){
    enlarge.className='inspect'
    enlarge.setAttribute('aria-label',tr('Открыть изображение')+' · '+m.name[lang])
    enlarge.onclick=()=>gallery(matches,m,enlarge)
-   if(m.segment)add('b',card,segmentButtons.querySelector('[data-segment='+m.segment+']').textContent)
+   const style=styleSelect.querySelector('[value='+m.style+']').textContent
+   const range=m.segment?segmentButtons.querySelector('[data-segment='+m.segment+']').textContent:null
+   add('b',card,[range,style].filter(Boolean).join(' · '))
    add('h3',card,m.name[lang]);add('p',card,m.spec[lang])
    const custom=!m.options||m.options.design==='tech'
    add('small',card,m.concept?['Под заказ · Индивидуальный расчёт','Буйрутма менен · Баасы өзүнчө эсептелет','Made to order · Individual quote'][lang]:tr(custom?'Индивидуальный расчёт':'Уточнить стоимость'))
@@ -930,14 +998,18 @@ function catalog(){
    const action=m.concept?['Обсудить проект','Долбоорду талкуулоо','Discuss project'][lang]:tr('Обсудить в WhatsApp')
    const wa=add('a',card,action+' ↗')
    wa.setAttribute('aria-label',action+' · '+m.name[lang]+(m.concept?' · WhatsApp':''))
+   const subject=subjects[m.kind||m.category]
    const inquiry=m.concept?[
-    'Здравствуйте! Меня интересует '+(wardrobe?'шкаф':'кухня')+' «'+m.name[lang]+'». Подскажите, пожалуйста, стоимость под мои размеры. Какие замеры нужны?',
-    'Саламатсызбы! Мени «'+m.name[lang]+'» '+(wardrobe?'шкафы':'ашканасы')+' кызыктырат. Менин өлчөмдөрүм боюнча баасы канча болот? Кайсы өлчөмдөр керек?',
-    'Hello! I am interested in the '+m.name[lang]+(wardrobe?' wardrobe':' kitchen')+'. Could you quote a price for my space? What measurements do you need?'
+    'Здравствуйте! Меня интересует '+subject[0]+' «'+m.name[lang]+'». Подскажите, пожалуйста, стоимость под мои размеры. Какие замеры нужны?',
+    'Саламатсызбы! Мени «'+m.name[lang]+'» '+subject[1]+' кызыктырат. Менин өлчөмдөрүм боюнча баасы канча болот? Кайсы өлчөмдөр керек?',
+    'Hello! I am interested in this '+subject[2]+': '+m.name[lang]+'. Could you quote a price for my space? What measurements do you need?'
    ][lang]:[tr('Здравствуйте! Нужен индивидуальный расчёт.'),m.name[lang],m.spec[lang]].join(' ')
    wa.href='https://wa.me/996555424216?text='+encodeURIComponent(inquiry)
    wa.rel='noopener noreferrer';wa.target='_blank'
+   card.hidden=container.childElementCount>visibleCards
  }
+ moreCards.hidden=matches.length<=visibleCards
+ $('.catalog-more a').hidden=matches.length<=pageSize
 }
 function selectFilter(group,button){
  for(const b of group.children)b.setAttribute('aria-pressed',b===button)
@@ -945,13 +1017,14 @@ function selectFilter(group,button){
 for(const group of [typeButtons,segmentButtons]){
  for(const button of group.children)button.onclick=()=>{
   selectFilter(group,button)
-  catalog();stagger($('.models'))
+  changeCatalog()
  }
 }
 clearFilters.onclick=()=>{
  for(const group of [typeButtons,segmentButtons])selectFilter(group,group.firstElementChild)
  typeButtons.firstElementChild.focus({preventScroll:true})
- catalog();stagger($('.models'))
+ styleSelect.value='all'
+ changeCatalog()
 }
 catalog()
 const menu=$('.menu')

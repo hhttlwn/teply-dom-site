@@ -42,12 +42,13 @@ const out=process.env.QA_DIR||'../'
  await center('.catalog-filters')
  const activate=async node=>w<500?node.tap():node.press('Enter')
  const models=await p.evaluate(()=>window.jampoModels)
- assert.equal(models.length,21)
- assert.equal(new Set(models.map(m=>m.image)).size,21)
+ assert.equal(models.length,36)
+ assert.equal(new Set(models.map(m=>m.image)).size,36)
  for(const [i,lang] of ['ru','ky','en'].entries()){
   await p.selectOption('#language-toggle',lang)
-  assert(await L('.catalog-filters button').evaluateAll(buttons=>buttons.every(b=>b.scrollWidth<=b.clientWidth&&b.offsetHeight>=44)))
-  const counts={all:[21,7,8,4],kitchen:[12,4,6,2],wardrobe:[7,3,2,2],other:[2,0,0,0]}
+  if(w<500)await activate(L('.refine'))
+  assert(await L('.catalog-filters button:visible').evaluateAll(buttons=>buttons.every(b=>b.scrollWidth<=b.clientWidth&&b.offsetHeight>=44)))
+  const counts={all:[36,10,11,8],kitchen:[17,6,7,4],wardrobe:[12,4,4,4],other:[7,0,0,0]}
   for(const [type,row] of Object.entries(counts)){
    await L('[data-filter='+type+']').click()
    for(const [n,segment] of ['all','budget','midrange','premium'].entries()){
@@ -62,7 +63,7 @@ const out=process.env.QA_DIR||'../'
     await fit()
     if(type==='wardrobe'&&segment==='premium'){
      await activate(L('.models .inspect').first())
-     assert.equal(await L('#viewer output').textContent(),'1 / 2')
+     assert.equal(await L('#viewer output').textContent(),'1 / 4')
      await activate(L('#viewer .forward'))
      assert.equal(await L('#viewer img').getAttribute('src'),expected[1].image)
      await activate(L('#viewer .exit'))
@@ -70,16 +71,70 @@ const out=process.env.QA_DIR||'../'
    }
   }
   await L('.catalog-results button').click()
+  for(const [kind,total] of Object.entries({dressing:1,sofa:2,bed:1,dresser:1,tv:1,table:2})){
+   await activate(L('[data-filter='+kind+']'))
+   const items=models.filter(m=>m.kind===kind)
+   assert.equal(items.length,total)
+   assert.deepEqual(await L('.models h3').allTextContents(),items.map(m=>m.name[i]))
+   await fit()
+   await activate(L('.models .inspect').first())
+   assert.equal(await L('#viewer output').textContent(),'1 / '+total)
+   assert.equal(await L('#viewer .forward').isDisabled(),total===1)
+   if(total===2){
+    await p.keyboard.press('ArrowLeft')
+    assert.equal(await L('#image-title').textContent(),items[1].name[i])
+   }
+   await p.keyboard.press('Escape')
+  }
+  await L('[data-filter=kitchen]').click()
+  for(const style of ['loft','modern','minimal','classic','nordic']){
+   await p.selectOption('#catalog-style',style)
+   const items=models.filter(m=>m.category==='kitchen'&&m.style===style)
+   assert(items.length)
+   assert.deepEqual(await L('.models h3').allTextContents(),items.map(m=>m.name[i]))
+   await fit()
+  }
+  await L('[data-segment=premium]').click()
+  assert.equal(await L('.models article').count(),0)
+  assert.equal(await L('.catalog-results [role=status]').innerText(),['Нет совпадений','Табылган жок','No matches'][i])
+  await L('[data-filter=dressing]').click()
+  await p.selectOption('#catalog-style','modern')
+  assert.equal(await L('.models article').count(),1)
+  const link=new URL(p.url())
+  assert.equal(link.searchParams.get('gallery'),'dressing')
+  assert.equal(link.searchParams.get('style'),'modern')
+  assert.equal(link.searchParams.get('range'),'premium')
+  if(i===0){
+   await p.reload()
+   await L('.models .inspect').waitFor()
+   assert.equal(await L('.models article').count(),1)
+   assert.equal(await L('.models h3').innerText(),models.find(m=>m.kind==='dressing').name[i])
+  }else if(w<500)await activate(L('.refine'))
+  await L('.catalog-results button').click()
+  assert.equal(p.url(),url+'#catalog')
   const cards=L('.models article')
-  assert.equal(await cards.count(),21)
-  assert.equal(await L('.design-concept').count(),15)
+  assert.equal(await cards.count(),36)
+  assert.equal(await L('.design-concept').count(),30)
   assert(await L('.catalog-results button').isHidden())
   if(lang==='en')assert(!/[а-яё]/i.test(await L('#catalog').innerText()))
   const names=new Set()
   await L('#catalog').evaluate(e=>e.scrollIntoView({block:'start',behavior:'instant'}))
   await p.waitForTimeout(800)
   await fit()
+  await p.mouse.move(0,0)
   await snap(lang)
+  assert.equal(await L('.models article:visible').count(),6)
+  await activate(L('.models .inspect').first())
+  assert.equal(await L('#viewer output').textContent(),'1 / 36')
+  await p.keyboard.press('ArrowLeft')
+  assert.equal(await L('#viewer output').textContent(),'36 / 36')
+  await p.keyboard.press('Escape')
+  for(let n=12;n<=36;n+=6){
+   await activate(L('.catalog-more button'))
+   assert.equal(await L('.models article:visible').count(),n)
+   assert(await cards.nth(n-6).locator('.inspect').evaluate(e=>document.activeElement===e))
+  }
+  assert(await L('.catalog-more button').isHidden())
   for(const [j,m] of models.entries()){
    const card=cards.nth(j),img=card.locator('img'),opener=card.locator('.inspect')
    await card.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}))
@@ -93,10 +148,19 @@ const out=process.env.QA_DIR||'../'
    assert.equal(await a.getAttribute('rel'),'noopener noreferrer')
    const text=href.searchParams.get('text')
    assert(text.includes(m.name[i]))
-   if(!m.concept)continue
+   if(!m.concept){
+    await activate(opener)
+    await L('#viewer img').evaluate(e=>e.decode())
+    assert.equal(await L('#image-title').textContent(),m.name[i])
+    await activate(L('.zoom'))
+    assert.equal(await L('.zoom').getAttribute('aria-pressed'),'true')
+    await p.keyboard.press('Escape')
+    continue
+   }
    assert((await card.locator('small').textContent()).includes(['Под заказ','Буйрутма','Made to order'][i]))
    assert((await card.locator('span').textContent()).includes(['ИИ','ЖИ','AI'][i]))
-   assert.equal(await card.locator('b').innerText(),await L('[data-segment='+m.segment+']').innerText())
+   const styleLabel=await L('#catalog-style [value='+m.style+']').innerText()
+   assert.equal(await card.locator('b').innerText(),m.segment?(await L('[data-segment='+m.segment+']').innerText())+' · '+styleLabel:styleLabel)
    const info=await img.evaluate(e=>[e.loading,e.currentSrc,e.alt,e.clientWidth/e.clientHeight])
    assert.equal(info[0],'lazy')
    assert(info[1].endsWith(m.thumb)||info[1].endsWith(m.image))
@@ -104,7 +168,9 @@ const out=process.env.QA_DIR||'../'
    assert(Math.abs(info[3]-1.5)<.015)
    assert((await a.textContent()).includes(['Обсудить проект','Долбоорду талкуулоо','Discuss project'][i]))
    assert(text.includes(['стоимость','баасы','price'][i]))
-   assert(text.includes((m.category==='wardrobe'?['шкаф','шкафы','wardrobe']:['кухня','ашканасы','kitchen'])[i]))
+   const nouns={kitchen:['кухня','ашканасы','kitchen'],wardrobe:['шкаф','шкафы','wardrobe'],dressing:['гардеробная','гардеробу','dressing room'],
+    sofa:['диван','диваны','sofa'],bed:['кровать','керебети','bed'],dresser:['комод','комоду','dresser'],tv:['ТВ-тумба','ТВ-тумбасы','TV unit'],table:['стол','үстөлү','table']}
+   assert(text.includes(nouns[m.kind||m.category][i]))
    await activate(opener)
    await L('#viewer[open]').waitFor()
    const full=L('#viewer img')
@@ -122,10 +188,10 @@ const out=process.env.QA_DIR||'../'
    await L('#viewer').waitFor({state:'hidden'})
    if(w===1440)assert(await opener.evaluate(e=>document.activeElement===e))
   }
-  assert.equal(names.size,21)
+  assert.equal(names.size,36)
   await fit()
   assert.deepEqual(fail,[])
-  console.log('PASS catalog',w,lang,'21 cards, 16 filters, images, zoom, drafts')
+  console.log('PASS catalog',w,lang,'36 cards, categories, ranges, styles, links, images, zoom, drafts')
  }
  await p.close()
  }
