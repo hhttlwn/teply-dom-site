@@ -12,7 +12,7 @@ const server=http.createServer((req,res)=>{
 const out=process.env.QA_DIR||'../'
 ;(async()=>{
  await new Promise(ok=>server.listen(0,'127.0.0.1',ok))
- const url='http://127.0.0.1:'+server.address().port+'/'
+ const url=process.env.PREVIEW||'http://127.0.0.1:'+server.address().port+'/'
  const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
  try{
  console.log('Chrome',browser.version())
@@ -43,7 +43,7 @@ const out=process.env.QA_DIR||'../'
  await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(900)
  await snap('hero')
  console.log(mode,await p.evaluate(()=>({lcp:Math.round(window.lcp),load:Math.round(performance.getEntriesByType('navigation')[0].loadEventEnd),bytes:performance.getEntriesByType('resource').reduce((a,e)=>a+e.encodedBodySize,0),overflow:document.documentElement.scrollWidth-innerWidth})))
- await L('.hotspot').click();await p.waitForTimeout(800);assert(await L('.pulled').count());await snap('drawer')
+ assert.equal(await L('.spot').getAttribute('href'),'#calculator')
  await L('.photo-light').click();assert(await L('.dim').count())
  await L('.button[href="#wardrobe"]').click()
  await p.waitForTimeout(1100)
@@ -57,7 +57,7 @@ const out=process.env.QA_DIR||'../'
   const shot=()=>c.screenshot()
   let last=await shot()
   const change=async label=>{await p.waitForTimeout(460);let next=await shot();assert(!last.equals(next),label);last=next}
-  await L(s+' .open').click();await change('open')
+  await L(s+' .part-list option').first().waitFor({state:'attached'});await L(s+' .open').click();await change('open')
   await L(s+' .light').click();await change('LED')
   await L(s+' .rotate').first().click();await change('rotate')
   await L(s+' .viewport').press('ArrowRight');await change('keyboard')
@@ -92,6 +92,9 @@ const out=process.env.QA_DIR||'../'
    await p.selectOption('#language-toggle',lang)
    assert.equal(await L('html').getAttribute('lang'),lang)
    await valid(true,re);await valid(false,re)
+   const project=new URL(await L('#project-link').getAttribute('href'))
+   assert.equal(project.origin+project.pathname,'https://wa.me/996555424216')
+   assert.match(project.searchParams.get('text'),lang==='en'?/paid 3D/:lang==='ky'?/акы төлөнүүчү 3D/:/платный 3D/)
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow '+mode+' '+lang)
    if(lang==='en')assert(!/[а-яё]/i.test(await L('body').innerText()))
    await p.selectOption('[name=type]','Другая мебель')
@@ -149,4 +152,5 @@ const out=process.env.QA_DIR||'../'
  }
  }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1;server.close()})
+
 

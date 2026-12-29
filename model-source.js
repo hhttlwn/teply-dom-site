@@ -62,23 +62,81 @@ export function mount(el,state,reduced,fallback){
  const scene=new T.Scene(),cam=new T.OrthographicCamera(-2,2,2,-2,.01,40)
  const root=new T.Group()
  scene.add(root)
- scene.add(new T.HemisphereLight(0xfff9ec,0xdcd5c9,1.71))
- const key=new T.DirectionalLight(0xfff4dd,2.05);key.position.set(4,6,4);scene.add(key)
+ scene.add(new T.HemisphereLight(0xfff9ec,0xdcd5c9,1.42))
+ const key=new T.DirectionalLight(0xfff4dd,2.35);key.position.set(4,6,4);scene.add(key)
  const rim=new T.DirectionalLight(0xffefd8,.77);rim.position.set(-3,2,-4);scene.add(rim)
- let W,H,D,previous,frame,slider,drawers,hinges,anim=+state.open,yaw=state.angle
+
+ let W,H,D,previous,frame,yaw=state.angle,parts=[],layoutKey,stamp
  const dark='#443a30',brass='#a78351',pale='#e3d6c0',ivory='#f0e8dc'
+ const metal='#837562',steel='#a3a4a1',black='#202325'
+ const ray=new T.Raycaster()
+ const selector=el.querySelector('.part-list'),single=el.querySelector('.part-toggle')
+ const globalButton=el.querySelector('.open')
+ const label=part=>state.tr(part.name)+' '+part.number
+ function controls(){
+   if(!parts.length)return
+   const selected=parts[selector.selectedIndex]||parts[0]
+   parts.forEach((part,i)=>{
+    const title=label(part)+(part.goal?' ✓':'')
+    if(selector.options[i].text!==title)selector.options[i].text=title
+   })
+   single.textContent=state.tr(selected.goal?'Закрыть':'Открыть')
+   single.setAttribute('aria-label',single.textContent+' · '+label(selected))
+   single.setAttribute('aria-pressed',String(!!selected.goal))
+   state.open=parts.some(p=>p.goal)
+   globalButton.setAttribute('aria-pressed',String(state.open))
+   globalButton.querySelector('span').textContent=state.tr(state.open?'Закрыть всё':state.kind==='sliding'?'Сдвинуть двери':'Открыть всё')
+ }
+ function operate(i){
+  const p=parts[i]
+  if(!p||!state.valid)return
+  selector.selectedIndex=i
+  p.goal=1-p.goal
+  if(p.pair&&p.goal)p.pair.goal=0
+  controls();request()
+ }
+ selector.onchange=controls
+ single.onclick=()=>operate(selector.selectedIndex)
+ state.all=()=>{
+  for(const p of parts)p.goal=Number(!state.open&&!p.rear)
+  controls();request()
+ }
+ state.sync=controls
+ state.hit=(x,y)=>{
+  const rect=canvas.getBoundingClientRect()
+  ray.setFromCamera({x:2*(x-rect.left)/rect.width-1,y:1-2*(y-rect.top)/rect.height},cam)
+  const hit=ray.intersectObject(root,true).find(h=>h.object.visible&&!h.object.material.transparent)
+  for(let node=hit?.object;node;node=node.parent){
+   if(node.userData.part!==undefined){operate(node.userData.part);return}
+  }
+ }
  function build(){
+  const key=[state.kind,state.layout,state.design,state.width,state.height,state.length,state.filling,state.reset].join('/')
+  const saved=key===layoutKey?parts:[]
+  const selection=selector.selectedIndex
+  layoutKey=key
+  const defaultOpen=state.w&&state.kind==='hinged'
+  parts=[]
+  const counts=new Map()
+  function moving(node,name,apply,rear=false){
+    const i=parts.length,number=(counts.get(name)||0)+1
+    counts.set(name,number)
+    const goal=saved[i]?.goal??Number(defaultOpen)
+    node.userData.part=i
+    const part={name,number,apply,goal,at:saved[i]?.at??goal,rear}
+    parts.push(part);return part
+  }
   root.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}})
   root.clear()
-  hinges=[];drawers=[];slider=[]
+
   const w=state.w
   const tech=state.design==='tech',cool=tech&&state.led==='cool'
   const wings=w||state.layout==='straight'?0:state.layout==='corner'?1:2
-  const run=state.length
-  const sideLength=wings?run*(wings===2?.26:.38):0
+  const run=w?0:Math.max(state.length,wings===2?4.6:wings?2.9:.5)
+  const sideLength=wings?run*(wings===2?.235:.34):0
   W=w?state.width/100:run-sideLength*wings
   H=w?state.height/100:2.22
-  D=w?.55:wings?Math.min(.61,W*.3):.61
+  D=w?.55:.6
   const oak=wood(0),back=backs[state.on&&cool?2:+state.on]
   const front=[oak,ivory,'#71775e',wood(3),'#454849'][state.color]
   function box(x,y,z,a,b,d,finish,parent=root,r=0){
@@ -87,20 +145,46 @@ export function mount(el,state,reduced,fallback){
    const obj=new T.Mesh(geo,mat)
    parent.add(obj);obj.position.set(x,y,z);return obj
   }
-  function pivot(x,y,z){
-   const group=new T.Group();group.position.set(x,y,z);root.add(group);return group
+  function pivot(x,y,z,parent=root){
+   const group=new T.Group();group.position.set(x,y,z);parent.add(group);return group
   }
   function strip(x,y,z,width){
    box(x,y,z,width,.012,.014,new T.MeshBasicMaterial({color:state.on?(cool?0xe6f6ff:0xfff6c6):0x857361}))
   }
+
+  function round(parent,x,y,z,r,h,color,top=r){
+    const m=new T.Mesh(new T.CylinderGeometry(top,r,h,28),new T.MeshStandardMaterial({color,roughness:.45}))
+    parent.add(m);m.position.set(x,y,z);return m
+  }
+  function ring(parent,x,y,z,r,t,color){
+   const m=new T.Mesh(new T.TorusGeometry(r,t,6,40),new T.MeshStandardMaterial({color}))
+   parent.add(m);m.position.set(x,y,z);m.rotation.x=Math.PI/2;return m
+  }
+  function hinge(parent,x,y,z,width,height,side,finish,name){
+    const g=pivot(x+side*(width/2-.015),y,z,parent)
+    const middle=-side*(width/2-.015)
+    box(middle,0,0,width-.014,height,.021,finish,g,.003)
+    for(const sign of [-1,1]){
+      round(g,-side*.005,sign*height*.33,-.008,.009,.052,metal)
+      box(-side*.038,sign*height*.33,-.015,.058,.035,.009,steel,g)
+    }
+    if(!tech||w)box(-side*(width-.056),0,.022,.013,Math.min(height*.45,.68),.022,brass,g,.003)
+    else box(middle,height*.46,.012,width-.023,.014,.009,black,g)
+    moving(g,name,t=>g.rotation.y=side*t*1.37)
+  }
   const floor=new T.Mesh(new T.PlaneGeometry(W*1.54+.3,D*2.7),new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}))
   floor.rotation.x=-Math.PI/2;floor.position.y=-.004;root.add(floor)
-  box(0,.04,0,W-.07,.08,D-.08,dark)
+  if(w)box(0,.04,0,W-.07,.08,D-.08,dark)
   if(w){
-   const sliding=state.kind==='sliding',n=Math.max(1,Math.round(W/.94)),bay=W/n
-   box(0,H-.016,0,W,.032,D,oak)
-   box(0,.09,0,W,.033,D,oak)
-   for(let i=0;i<=n;i++)box((i-n/2)*(W-.029)/n,(H+.08)/2,0,.029,H-.08,D,oak)
+   const sliding=state.kind==='sliding'
+   const pairs=Math.max(1,Math.ceil(W/2.55))
+   const n=sliding?pairs*2:Math.max(1,Math.round(W/.94)),bay=W/n
+   box(0,H-.016,sliding?.055:0,W,.032,D+(sliding?.11:0),oak)
+   box(0,.09,sliding?.055:0,W,.033,D+(sliding?.11:0),oak)
+   for(let i=0;i<=n;i++){
+    const extension=sliding&&(i===0||i===n)?.11:0
+    box((i-n/2)*(W-.029)/n,(H+.08)/2,extension/2,.029,H-.08,D+extension,oak)
+   }
    for(let i=0;i<n;i++){
     const x=-W/2+bay*(i+.5),b=bay-.032
     const shelf=y=>box(x,y,0,b,.024,D-.014,oak)
@@ -110,13 +194,13 @@ export function mount(el,state,reduced,fallback){
     }
     const top=.8*H
     shelf(top);panel(top,H-.024)
-    if(H>1.2){
+    if(H>1.2&&b>.33){
      const bw=b*.55
      box(x-.055,top+.102,-.015,bw,.17,.34,i%2?'#95836c':'#d6c8ae',root,.012)
      box(x-.055,top+.164,-.013,bw+.012,.022,.355,pale)
      box(x-.055,top+.096,.159,.093,.024,.008,dark)
     }
-    if((state.filling==='rail'||(state.filling!=='shelves'&&i%2===0))&&H>1.15){
+    if((state.filling==='rail'||(state.filling!=='shelves'&&i%2===0))&&H>1.15&&b>.37){
      panel(.12,top)
      box(x,top-.11,0,b,.018,.018,brass)
      for(let j=0;j<6;j++){
@@ -137,7 +221,7 @@ export function mount(el,state,reduced,fallback){
      for(let j=0;j<4;j++){
       const low=.11+j*(top-.11)/4,high=low+(top-.11)/4
       panel(low,high);shelf(low)
-      if(H<1.25)continue
+      if(H<1.25||b<.25)continue
       if(j<2){
        box(x,(low+high)/2,.15,b-.016,high-low-.022,.205,oak)
        box(x,(low+high)/2,.268,b*.23,.015,.023,brass)
@@ -146,102 +230,207 @@ export function mount(el,state,reduced,fallback){
       }
      }
     }
-    for(const side of [-1,1]){
-     const group=pivot(x+side*bay/2,.075,D/2+.017)
-     const dh=H-.081
-     box(-side*bay/4,dh/2,0,bay/2-.006,dh,.034,front,group,.004)
-     box(-side*(bay/2-.044),dh*.49,.034,.013,dh*.37,.028,brass,group,.004)
-     if(sliding)slider.push({group,x:group.position.x,side,travel:bay/2-.022})
-     else hinges.push({group,side})
+
+    if(!sliding)for(const side of [-1,1]){
+      hinge(root,x+side*bay/4,(H+.085)/2,D/2+.024,bay/2,H-.094,side,front,'Дверь')
+    }
+   }
+   if(sliding){
+    const interior=W-.066,bottom=.132,top=H-.058
+    const rail=interior/pairs,leaf=rail*.5+.008
+    const trim='#51473e'
+    for(const y of [.117,H-.044]){
+     box(0,y,.331,interior,.018,.105,trim)
+     for(const z of [.304,.353])box(0,y+.003,z,interior,.022,.012,steel)
+    }
+    for(let i=0;i<pairs;i++){
+     const center=(i+.5)*rail-interior/2,travel=rail-leaf-.008
+     let first
+     for(const side of [-1,1]){
+      const start=center+side*travel/2,z=side<0?.353:.304
+      const g=pivot(start,(bottom+top)/2,z),h=top-bottom
+      box(0,0,0,leaf-.023,h-.029,.018,front,g)
+      for(const edge of [-1,1]){
+       const a=edge*(leaf/2-.009)
+       box(a,0,0,.018,h,.029,trim,g)
+       box(a-edge*.005,0,.016,.004,h-.01,.004,brass,g)
+       box(0,edge*(h/2-.012),0,leaf-.012,.024,.024,trim,g)
+       if(h>.9)box(a-edge*.011,0,.015,.012,h*.47,.009,metal,g)
+      }
+      if(h>1.2)box(0,h*.27,.01,leaf-.024,.009,.006,trim,g)
+      const p=moving(g,'Полотно',t=>g.position.x=start-side*travel*t,side>0)
+      if(first){first.pair=p;p.pair=first}else first=p
+     }
     }
    }
   }else{
-   const n=Math.max(1,Math.min(30,Math.round(W/.62))),b=W/n
-   const fac=tech?(state.color===1?'#42474b':'#e6e4dc'):state.kind==='recommended'?ivory:front
-   const trim=tech?'#212429':oak
-   
-   for(let j=0;j<wings;j++){
-    const sign=j===0?-1:1
-    const x=(W/2-D/2)*sign,z=sideLength/2+.309
-    box(x,.44,z,D,.84,sideLength,trim)
-    box(x,.87,z,D+.025,.038,sideLength+.012,tech?'#969798':pale)
-    const count=Math.max(1,Math.round(sideLength/.58)),a=sideLength/count
-    for(let k=0;k<count;k++){
-     const mid=.31+(k+.5)*a
-     box(x-sign*.31,.46,mid,.026,.75,a-.01,front)
-     box(x-sign*.33,.732,mid,.015,.017,a-.015,dark)
+
+   const fac=tech?(state.color===1?'#46494a':'#e5e1d8'):state.kind==='recommended'?ivory:front
+   const edge=tech?'#343738':oak,stone=tech?'#b4b2ad':'#ded0b7'
+   function drawer(unit,x,y,a,h,upper){
+    const g=pivot(x,y,.012,unit)
+    box(0,0,0,a-.012,h-.01,.023,front,g,.003)
+    box(0,h*.3,.018,a*(tech?.93:.42),.012,.019,tech?black:brass,g)
+    const bottom=-h*.39
+    box(0,bottom,-.258,a-.068,.016,.49,oak,g)
+    for(const side of [-1,1]){
+     box(side*(a/2-.038),0,-.26,.016,h*.77,.49,oak,g)
+     box(side*(a/2-.026),bottom+.026,-.26,.008,.031,.473,steel,g)
+     box(side*(a/2-.019),bottom+.026,-.26,.006,.02,.485,metal, g)
     }
-    box(x,.45,z+sideLength/2,D,.83,.03,front)
+    box(0,0,-.497,a-.071,h*.76,.014,oak,g)
+    if(upper){
+     for(const t of [-1,0,1])box(t*(a-.09)/4,bottom+.046,-.26,.01,.085,.46,pale,g)
+     for(let j=0;j<4;j++){
+      const cx=(j-1.5)*(a-.09)/4
+      box(cx,bottom+.025,-.21,.013,.012,.205,steel,g)
+      round(g,cx,bottom+.025,-.343,.027,.012,steel)
+     }
+    }else{
+     for(let j=0;j<4;j++)round(g,0,bottom+.02+j*.029,-.237,Math.min(.14,a*.29),.027,j%2?pale:ivory,Math.min(.15,a*.32))
+    }
+    moving(g,'Ящик',t=>g.position.z=.012+t*.388)
    }
-   box(0,.466,0,W,.76,D-.026,dark)
-   box(0,1.18,-.295,W,.62,.034,new T.MeshBasicMaterial({map:back}))
-   box(0,1.85,-.129,W,.74,.35,dark)
-   box(0,.87,0,W+.02,.038,D+.04,tech?'#999b9a':pale,root,.005)
-   strip(0,1.474,.04,W)
-   const sinkX=-W/2+b*((wings?Math.floor(n/2):Math.floor(n*.27))+.5)
-   box(sinkX,.89,0,b*.79,.012,.36,'#777570')
-   box(sinkX,.897,0,b*.71,.009,.32,'#494842')
-   box(sinkX,1.026,-.219,.027,.28,.027,brass)
-   box(sinkX,1.164,-.128,.027,.028,.20,brass)
-   box(sinkX,1.129,-.035,.027,.077,.027,brass)
-   for(let i=0;i<n;i++){
-    const x=-W/2+b*(i+.5)
-    box(x,1.85,.067,b-.007,.738,.035,fac,root,.005)
-    box(x,.32,.304,b-.008,.469,.034,front,root,.006)
-    const g=pivot(x,.7,.304)
-    box(0,0,0,b-.008,.27,.034,front,g,.005)
-    box(0,-.085,-.208,b-.047,.018,.4,oak,g)
-    for(let sign of [-1,1])box(sign*(b-.065)/2,-.008,-.207,.015,.155,.396,oak,g)
-    box(0,0,-.405,b-.06,.18,.018,oak,g)
-    if(i===Math.floor(n/2))drawers.push({g,rest:.304-sideLength/2})
-    if(tech){
-     box(x,.558,.325,b-.01,.015,.018,'#111315')
-     box(x,.84,.325,b-.01,.012,.018,'#131518')
-     if(i===(wings?n-1:0)&&i!==Math.floor(n/2)){
-       box(x,.456,.34,b*.95,.64,.036,'#15191a',root,.008)
-       box(x,.404,.363,b*.82,.39,.016,'#2c3335')
-       box(x,.64,.389,b*.84,.025,.043,'#989a99')
-       box(x,.719,.363,.085,.018,.008,new T.MeshBasicMaterial({color:0xc3e0e1}))
+   function dishes(parent,x,y,z,a,variant){
+    if(variant%2===0){
+     for(let i=0;i<5;i++)round(parent,x,y+.014+i*.021,z,Math.min(.092,a*.31),.022,ivory,Math.min(.113,a*.35))
+    }else{
+     for(const side of [-1,1]){
+      round(parent,x+side*a*.19,y+.07,z,.055,.14,side<0?'#b8956b':'#958571')
+      round(parent,x+side*a*.19,y+.15,z,.059,.018,pale)
      }
     }
-    if(i===n-1&&n>=3&&!wings){
-     box(x,.895,.005,b*.83,.012,.4,'#272727')
-     for(let side of [-1,1])box(x+b*.19*side,.904,.02,b*.25,.008,.21,'#434343',root,.003)
+   }
+   function oven(unit,x,a){
+    const inside='#171b1d',g=pivot(x,.113,.018,unit)
+    box(x,.46,-.26,a-.035,.69,.46,inside,unit)
+    for(let n=0;n<3;n++)box(x,.21+.16*n,-.02,a-.08,.012,.058,steel,unit)
+    box(0,.285,0,a-.012,.57,.028,black,g,.006)
+    box(0,.26,.017,a-.092,.407,.011,'#3f494e',g,.008)
+    box(0,.26,.024,a-.134,.36,.005,'#252c30',g)
+    for(let k=0;k<3;k++)box(0,.175+k*.082,.028,a-.16,.005,.003,'#465154',g)
+    box(0,.514,.054,a-.081,.026,.036,steel,g,.005)
+    for(const side of [-1,1])box(side*(a/2-.065),.514,.032,.027,.025,.045,metal,g)
+    moving(g,'Духовка',t=>g.rotation.x=t*1.37)
+    box(x,.769,.018,a-.012,.154,.034,'#282a2a',unit)
+    for(const side of [-1,1])round(unit,x+side*a*.32,.77,.051,.032,.034,steel).rotation.x=Math.PI/2
+    box(x,.77,.036,a*.25,.059,.006,black,unit)
+    for(let j=0;j<4;j++)box(x+(j-1.5)*.018,.77,.041,.01,.016,.002,new T.MeshBasicMaterial({color:0xffcf87}),unit)
+    box(x,.9,-.286,a-.02,.013,.49,'#171b1d',unit,.005)
+    for(const i of [-1,1])for(const j of [-1,1]){
+     const radius=Math.min(a*.183,.094)*(i===j?1:.76)
+     const cx=x+i*a*.235,cz=-.294+j*.112
+     round(unit,cx,.908,cz,radius,.004,'#303537')
+     ring(unit,cx,.912,cz,radius,.0035,'#b9bbb7')
+     ring(unit,cx,.912,cz,radius*.67,.0022,'#888c8b')
+    }
+    for(let j=0;j<5;j++)round(unit,x+(j-2)*.024,.91,-.065,.006,.004,ivory)
+    box(x,1.467,-.337,a-.008,.058,.51,metal,unit)
+    box(x,1.459,-.078,a-.018,.039,.016,black,unit)
+    for(let j=0;j<3;j++)box(x+.05+j*.025,1.461,-.067,.012,.007,.003,steel,unit)
+   }
+   function sink(unit,x,a){
+    box(x,.898,-.278,a*.84,.012,.388,steel,unit,.006)
+    box(x,.905,-.278,a*.76,.008,.34,'#616362',unit,.005)
+    box(x,.91,-.278,a*.69,.004,.292,'#858989',unit)
+    round(unit,x,.913,-.31,.029,.004,'#393d3f')
+    const pipe=new T.CatmullRomCurve3([[-.51,.9],[-.51,1.128],[-.478,1.199],[-.4,1.232],[-.318,1.194],[-.303,1.122]].map(([z,y])=>new T.Vector3(x,y,z)))
+    unit.add(new T.Mesh(new T.TubeGeometry(pipe,26,.013,10),new T.MeshStandardMaterial({color:tech?steel:brass,metalness:.42,roughness:.35})))
+    round(unit,x,.949,-.51,.024,.105,metal)
+    box(x+.04,.976,-.51,.065,.015,.019,metal,unit)
+   }
+   function runUnits(unit,len,sideRun=false){
+    const n=Math.min(28,Math.max(1,Math.round(len/.596))),a=len/n
+    box(0,.049,-.3,len-.014,.098,.492,dark,unit)
+    box(0,.87,-.278,len,.038,.653,stone,unit,.002)
+    box(0,.47,-.58,len,.754,.024,dark,unit)
+    for(let j=0;j<=n;j++)box((j-n/2)*(len-.016)/n,.47,-.295,.016,.755,.58,edge,unit)
+    if(!sideRun){
+     box(0,1.184,-.583,len,.59,.023,new T.MeshBasicMaterial({map:back}),unit)
+     box(0,1.837,-.584,len,.72,.022,dark,unit)
+     box(0,1.494,-.405,len,.024,.385,edge,unit)
+     box(0,2.205,-.405,len,.03,.385,edge,unit)
+     for(let j=0;j<=n;j++)box((j-n/2)*(len-.016)/n,1.85,-.401,.016,.69,.37,edge,unit)
+     box(0,1.476,-.233,len,.015,.015,new T.MeshBasicMaterial({color:state.on?(cool?0xf8ffff:0xffe2a0):0x5e574d}),unit)
+    }
+    const stove=n>=2&&!sideRun?Math.max(1,n-2):-1
+    const basin=n>=4?1:0
+    for(let i=0;i<n;i++){
+     const x=-len/2+(i+.5)*a
+     if(!sideRun){
+      const upper=pivot(x,0,-.21,unit)
+      box(0,1.847,-.17,a-.018,.018,.33,oak,upper)
+      if(n<=10){
+       dishes(upper,0,1.859,-.151,a,i)
+       dishes(upper,0,1.511,-.161,a,i+1)
+      }
+      hinge(upper,0,1.858,.01,a,.704,i<n/2?-1:1,fac,'Верхняя дверца')
+     }
+     box(x,.105,-.286,a-.022,.02,.56,edge,unit)
+     if(i===stove)oven(unit,x,a)
+     else if(sideRun||i!==basin&&(i%2===0||n===3)){
+      drawer(unit,x,.22,a,.224,false)
+      drawer(unit,x,.45,a,.233,false)
+      drawer(unit,x,.71,a,.279,true)
+     }else{
+      if(i===basin)sink(unit,x,a)
+      box(x,.46,-.26,a-.02,.023,.49,oak,unit)
+      if(n<=10){dishes(unit,x,.48,-.257,a,i);dishes(unit,x,.12,-.249,a,i+1)}
+      hinge(unit,x,.477,.014,a,.735,i<n/2?-1:1,front,'Нижняя дверца')
+     }
     }
    }
+   // A fixed corner return and an open niche separate perpendicular moving fronts.
+   const margin=.666,cabinetWidth=W-wings*margin
+   const main=pivot(wings===1?margin/2:0,0,.3-sideLength/2)
+   runUnits(main,cabinetWidth)
+   for(let j=0;j<wings;j++){
+    const sign=j===0?-1:1
+    const end=pivot(sign*(W/2-.3),0,.3-sideLength/2)
+    box(0,.46,-.3,.599,.79,.599,edge,end)
+    box(0,.04,-.3,.574,.09,.55,dark,end)
+    box(-sign*.033,.87,-.278,.666,.038,.653,stone,end)
+    box(-sign*.033,1.184,-.583,.666,.59,.023,new T.MeshBasicMaterial({map:back}),end)
+    const clearance=Math.min(.69,sideLength*.63)
+    const side=pivot(sign*(W/2-.6),0,.3+(clearance/2),root)
+    side.rotation.y=-sign*Math.PI/2
+    runUnits(side,sideLength-clearance,true)
+    const niche=pivot(sign*(W/2-.6),0,.3-sideLength/2+clearance/2)
+    niche.rotation.y=side.rotation.y
+    for(const y of [.108,.486,.87])box(0,y,-.3,clearance,.036,.6,y>.8?stone:oak,niche)
+    box(0,.45,-.579,clearance,.83,.038,edge,niche)
+    box(0,.049,-.3,clearance,.098,.49,dark,niche)
+    dishes(niche,0,.509,-.267,clearance,1)
+    box(sign*(W/2-.633),.468,.3-sideLength/2,.066,.77,.035,edge)
+   }
+   if(wings)W=Math.hypot(W,sideLength+.6)
   }
   root.position.y=-H/2
-  root.position.z=-sideLength/2
-  if(wings){
-   for(const mesh of root.children){mesh.position.z-=sideLength/2}
-   root.position.z=0
-   W=Math.hypot(W,sideLength+.3)
-  }
+  selector.replaceChildren(...parts.map(p=>new Option(label(p))))
+  selector.selectedIndex=saved.length?Math.max(0,Math.min(selection,parts.length-1)):0
+  controls()
  }
-
- function draw(){
+ function draw(time){
   frame=0
   if(!state.visible||!state.valid)return
-  const signature=[state.width,state.height,state.length,state.color,state.kind,state.on,state.design,state.layout,state.led,state.filling].join('/')
+  const signature=[state.width,state.height,state.length,state.color,state.kind,state.on,state.design,state.layout,state.led,state.filling,state.reset].join('/')
   if(previous!==signature){build();previous=signature}
-  const goal=Number(state.open)
-  anim=reduced.matches?goal:anim+(goal-anim)*.135
-  yaw=reduced.matches?state.angle:yaw+(state.angle-yaw)*.21
-  if(Math.abs(goal-anim)<.001)anim=goal
-  if(Math.abs(state.angle-yaw)<.0001)yaw=state.angle
-  for(const {group,side} of hinges)group.rotation.y=side*anim*1.335
-  for(const {group,x,side,travel} of slider){
-    group.position.x=x+(side<0?travel*anim:0)
-    group.position.z=D/2+(side<0?.072:.022)
+  const dt=Math.min(48,time-(stamp||time-16));stamp=time
+  const follow=(from,to,speed)=>reduced.matches||Math.abs(from-to)<.001?to:to+(from-to)*Math.exp(-dt/speed)
+  yaw=follow(yaw,state.angle,56)
+  let active=yaw!==state.angle
+  for(const part of parts){
+   part.at=follow(part.at,part.goal,92)
+   part.apply(part.at)
+   active||=part.at!==part.goal
   }
-  drawers.forEach(({g,rest})=>g.position.z=rest+anim*.37)
   root.rotation.y=yaw
   const aspect=view.clientWidth/view.clientHeight
-  const h=Math.max((H+.25)*1.075,(W+.58)/aspect,(H+.14+W*.09),W*(state.w?.12:state.layout==='straight'?.31:.6)+H*.88)
+  const h=Math.max((H+.25)*1.07,(W+.47)/aspect,W*(state.w?.13:state.layout==='straight'?.38:.62)+H*.88)
   Object.assign(cam,{left:-h*aspect/2,right:h*aspect/2,top:h/2,bottom:-h/2})
-  cam.position.set(0,state.w?1.25:state.layout==='straight'?2.85:6.6,10);cam.lookAt(0,0,0);cam.updateProjectionMatrix()
+  cam.position.set(0,state.w?1.28:state.layout==='straight'?3.95:6.8,10);cam.lookAt(0,0,0);cam.updateProjectionMatrix()
   renderer.render(scene,cam)
-  if(anim!==goal||yaw!==state.angle)request()
+  if(active)request()
  }
  function request(){if(!frame&&state.visible&&state.valid)frame=requestAnimationFrame(draw)}
  function resize(){renderer.setSize(view.clientWidth,view.clientHeight,false);request()}

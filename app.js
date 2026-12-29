@@ -66,6 +66,10 @@ const kyTranslations={"Мебель на заказ · Бишкек":"Бишке
 Object.assign(enTranslations,{"Галерея":"Gallery","Мебель,":"Furniture,","созданная":"created","для вас":"for you","Изготавливаем кухни, шкафы и другую мебель по вашим размерам.":"We build kitchens, wardrobes and other furniture to your measurements.","Рассчитать стоимость":"Get an estimate","01 / Конструктор":"01 / Design studio","02 / Конструктор":"02 / Design studio","Соберите свой шкаф":"Design your wardrobe","Создайте свою кухню":"Design your kitchen","Идеи для дома":"Ideas for your home","Подсветка":"Lighting","Открыть ящик":"Open drawer","Закрыть ящик":"Close drawer","Закрыть двери":"Close doors","Открыть двери":"Open doors","Повернуть влево":"Rotate left","Повернуть вправо":"Rotate right","Поверните модель стрелками":"Use arrow keys to turn the model","Увеличить":"Increase","Уменьшить":"Decrease","Цвет фасада":"Front colour","Дуб":"Oak","Молочный":"Ivory","Олива":"Olive","Орех":"Walnut","Графит":"Graphite","Цвета и наполнение показаны для примера. Уточните варианты у мастера.":"Colours and fittings are illustrative. Ask us about available options.","Эконом · ЛДСП":"Budget · Chipboard","Рекомендованная · Акрил":"Recommended · Acrylic","см":"cm","Визуализация кухни":"Kitchen concept","40–600 см":"40–600 cm","50–350 см":"50–350 cm","0.5–30 пог. м":"0.5–30 linear m","Статичный пример":"Static example","Оставить заявку":"Request a quote","Переключить язык":"Select language"})
 Object.assign(kyTranslations,{"Стиль":"Стиль","Классика":"Классика","Хай-тек":"Хай-тек","Планировка":"Пландоо","Прямая":"Түз","Угловая":"Бурчтуу","П-образная":"П түрүндө","Свет LED":"LED жарыгы","Тёплый":"Жылуу","Нейтральный":"Нейтралдуу","Общая длина кухни":"Ашкананын жалпы узундугу","Наполнение":"Ички түзүлүшү","Комбинированное":"Аралаш","Полки и ящики":"Текчелер жана суурмалар","Штанги и полки":"Кийим илгичтер жана текчелер","Цена ориентировочная. После замера и согласования она может быть ниже. Доставка по Бишкеку бесплатная.":"Баасы болжолдуу. Өлчөп, макулдашкандан кийин төмөн болушу мүмкүн. Бишкек ичинде жеткирүү акысыз.","Состав заказа и стоимость техники, подсветки и монтажа уточните у мастера.":"Жабдуулар, жарыктандыруу жана орнотуу баасын уста менен тактаңыз.","Индивидуальный расчёт":"Жеке эсептөө","Каталог":"Каталог","Готовые решения":"Даяр чечимдер","Адаптируем выбранную модель под ваши размеры или спроектируем мебель с нуля.":"Тандалган үлгүнү өлчөмүңүзгө ылайыктайбыз же жаңы эмерек долбоорлойбуз.","Все":"Баары","Индивидуальный проект ↗":"Жеке долбоор ↗","Концепт":"Концепция","Пример":"Мисал","Уточнить стоимость":"Баасын тактоо","Настроить и рассчитать":"Тандап эсептөө","Обсудить в WhatsApp":"WhatsApp аркылуу талкуулоо","Настроить":"Жөндөө","Здравствуйте! Нужен индивидуальный расчёт.":"Саламатсызбы! Жеке эсептеп бериңизчи.","Встроенная техника":"Камтылган техника","Примерная схема. Длины сторон уточним при замере.":"Болжолдуу схема. Ар бир тарабын өлчөөдө тактайбыз."})
 Object.assign(enTranslations,{"Стиль":"Style","Классика":"Classic","Хай-тек":"High-tech","Планировка":"Layout","Прямая":"Straight","Угловая":"L-shaped","П-образная":"U-shaped","Свет LED":"LED lighting","Тёплый":"Warm","Нейтральный":"Neutral","Общая длина кухни":"Total kitchen length","Наполнение":"Interior","Комбинированное":"Combination","Полки и ящики":"Shelves and drawers","Штанги и полки":"Rails and shelves","Цена ориентировочная. После замера и согласования она может быть ниже. Доставка по Бишкеку бесплатная.":"The estimate may be lower after measurement and agreement. Free delivery in Bishkek.","Состав заказа и стоимость техники, подсветки и монтажа уточните у мастера.":"Ask us about appliances, lighting, installation and what is included.","Индивидуальный расчёт":"Custom quote","Каталог":"Catalogue","Готовые решения":"Ready-made designs","Адаптируем выбранную модель под ваши размеры или спроектируем мебель с нуля.":"We adapt each design to your measurements or create a new one from scratch.","Все":"All","Индивидуальный проект ↗":"Bespoke design ↗","Концепт":"Concept","Пример":"Example","Уточнить стоимость":"Ask for a price","Настроить и рассчитать":"Configure and estimate","Обсудить в WhatsApp":"Discuss on WhatsApp","Настроить":"Configure","Здравствуйте! Нужен индивидуальный расчёт.":"Hello! Please provide a custom quote.","Встроенная техника":"Integrated appliances","Примерная схема. Длины сторон уточним при замере.":"Illustrative layout. We will measure each run on site."})
+Object.assign(kyTranslations,{"Открыть":"Ачуу","Закрыть":"Жабуу","Открыть всё":"Баарын ачуу","Закрыть всё":"Баарын жабуу","Сдвинуть двери":"Эшиктерди жылдыруу","Дверь":"Эшик","Полотно":"Жылма эшик","Ящик":"Суурма","Духовка":"Меш","Верхняя дверца":"Үстүңкү эшик","Нижняя дверца":"Астыңкы эшик","Выберите деталь":"Бөлүктү тандаңыз","Нажмите на фасад, чтобы открыть. Потяните, чтобы повернуть.":"Ачуу үчүн фасадды басыңыз. Буруу үчүн сүйрөңүз.","Техника и подсветка показаны для примера и не входят в базовый расчёт.":"Техника жана жарыктандыруу үлгү катары көрсөтүлгөн, негизги эсепке кирбейт.","Кухня в 3D":"3D ашкана","Шкаф в 3D":"3D шкаф","Смотреть каталог":"Каталогду көрүү","Студия мебели · Бишкек":"Эмерек студиясы · Бишкек","Показать кухню":"Ашкананы көрсөтүү","Кухни и шкафы на заказ в Бишкеке. Бесплатная доставка по городу.":"Бишкекте буюртма менен ашкана эмеректерин жана шкафтарды жасайбыз. Шаар ичинде жеткирүү акысыз.","Детали":"Бөлүктөр","Схема условная. Для компактных угловых кухонь показан пример с увеличенными секциями.":"Схема шарттуу. Чакан бурчтуу ашканалардын бөлүктөрү үлгүдө чоңойтулган."})
+Object.assign(enTranslations,{"Открыть":"Open","Закрыть":"Close","Открыть всё":"Open all","Закрыть всё":"Close all","Сдвинуть двери":"Slide doors","Дверь":"Door","Полотно":"Sliding door","Ящик":"Drawer","Духовка":"Oven","Верхняя дверца":"Upper door","Нижняя дверца":"Base door","Выберите деталь":"Choose a part","Нажмите на фасад, чтобы открыть. Потяните, чтобы повернуть.":"Tap a front to open it. Drag to rotate.","Техника и подсветка показаны для примера и не входят в базовый расчёт.":"Appliances and lighting are illustrative and excluded from the base estimate.","Кухня в 3D":"3D kitchen","Шкаф в 3D":"3D wardrobe","Смотреть каталог":"View designs","Студия мебели · Бишкек":"Furniture studio · Bishkek","Показать кухню":"Explore kitchen","Кухни и шкафы на заказ в Бишкеке. Бесплатная доставка по городу.":"Custom kitchens and wardrobes in Bishkek. Free delivery within the city.","Детали":"Parts","Схема условная. Для компактных угловых кухонь показан пример с увеличенными секциями.":"Illustrative layout. Small corner kitchens use enlarged sections in the preview."})
+Object.assign(kyTranslations,{"3D-проект кухни":"Ашкананын 3D долбоору","Платная услуга · Стоимость по запросу":"Акы төлөнүүчү кызмат · Баасы суроо боюнча","Покажем будущую кухню до заказа. Подготовим детальную визуализацию по вашим размерам, планировке, материалам и цветам.":"Буйрутма берерден мурун ашканаңыз кандай болорун көрүңүз. Өлчөмдөрүңүзгө, пландооңузга, материалдарга жана түстөргө жараша деталдуу сүрөт даярдайбыз.","Состав проекта, количество ракурсов, сроки и цену согласуем с вами. Конструктор на сайте остаётся бесплатным.":"Долбоордун курамын, көрүнүштөрдүн санын, мөөнөтүн жана баасын сиз менен макулдашабыз. Сайттагы конструктор акысыз.","Запросить проект в WhatsApp ↗":"WhatsApp аркылуу долбоор сураңыз ↗","Здравствуйте! Хочу заказать платный 3D-проект кухни. Подскажите стоимость, сроки и какие замеры вам нужны.":"Саламатсызбы! Ашкананын акы төлөнүүчү 3D долбооруна буйрутма бергим келет. Баасын, мөөнөтүн жана керектүү өлчөмдөрдү айтып бересизби?"})
+Object.assign(enTranslations,{"3D-проект кухни":"3D kitchen design","Платная услуга · Стоимость по запросу":"Paid service · Price on request","Покажем будущую кухню до заказа. Подготовим детальную визуализацию по вашим размерам, планировке, материалам и цветам.":"See your kitchen before ordering. We create a detailed visualisation using your measurements, layout, materials and colours.","Состав проекта, количество ракурсов, сроки и цену согласуем с вами. Конструктор на сайте остаётся бесплатным.":"We agree on the scope, number of views, timing and price with you. The online configurator is free to use.","Запросить проект в WhatsApp ↗":"Request a design on WhatsApp ↗","Здравствуйте! Хочу заказать платный 3D-проект кухни. Подскажите стоимость, сроки и какие замеры вам нужны.":"Hello! I’d like to order a paid 3D kitchen design. What is the price, timeline and which measurements do you need?"})
 const normalizeI18n=value=>String(value).replace(/\u00a0/g," ").replace(/\s+/g," ").trim();
   const originalTextNodes=new WeakMap();
   const originalAttributes=new WeakMap();
@@ -74,7 +78,7 @@ const normalizeI18n=value=>String(value).replace(/\u00a0/g," ").replace(/\s+/g,"
     let node;
     while((node=walker.nextNode())){
       const tag=node.parentElement?.tagName;
-      if(node.parentElement.closest(".viewport"))continue;if(tag==="SCRIPT"||tag==="STYLE")continue;
+      if(node.parentElement.closest(".viewport"))continue;if(node.parentElement.closest('.part-list'))continue;if(tag==="SCRIPT"||tag==="STYLE")continue;
       if(!originalTextNodes.has(node))originalTextNodes.set(node,node.nodeValue);
       const original=originalTextNodes.get(node);
       if(lang==="ru"){node.nodeValue=original;continue;}
@@ -126,13 +130,13 @@ const studios=[...document.querySelectorAll('.stage')].map((el,i)=>{
  const unit=el.closest('.studio'), w=!i
  const open=el.querySelector('.open'),light=el.querySelector('.light')
  const colors=[...unit.querySelectorAll('.swatches button')]
- const data={w,angle:w?-.28:.25,open:w,on:true,color:0,valid:true}
+ const data={tr,w,angle:w?-.2:.19,open:w,on:true,color:0,valid:true}
  const paint=()=>{
    unit.querySelector('.color-name').textContent=colors[data.color].getAttribute('aria-label')
    colors.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===data.color)))
    light.setAttribute('aria-pressed',String(data.on))
    open.setAttribute('aria-pressed',String(data.open))
-   open.querySelector('span').textContent=tr(w?(data.open?'Закрыть двери':'Открыть двери'):(data.open?'Закрыть ящик':'Открыть ящик'))
+   data.sync?.()
    el.classList.toggle('invalid',!data.valid)
    el.querySelector('.horizontal').textContent=!data.valid?'—':w?data.width+' '+tr('см'):data.length+' '+tr('пог. м')
    if(w)el.querySelector('.vertical').textContent=data.valid?data.height+' '+tr('см'):'—'
@@ -142,14 +146,14 @@ const studios=[...document.querySelectorAll('.stage')].map((el,i)=>{
  function turn(delta){if(!data.valid)return;data.angle+=delta;data.render?.()}
  colors.forEach((b,i)=>b.onclick=()=>{data.color=i;refresh()})
  light.onclick=()=>{data.on=!data.on;paint()}
- open.onclick=()=>{data.open=!data.open;paint()}
+ open.onclick=()=>data.all?.()
  el.querySelectorAll('.rotate').forEach(b=>b.onclick=()=>turn(+b.dataset.direction*.42))
  const view=el.querySelector('.viewport')
  view.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();turn(e.key==='ArrowRight'?.22:-.22)}}
  let x,start,moved
  view.onpointerdown=e=>{if(e.button!==0||!data.valid)return;x=e.clientX;start=data.angle;moved=false;view.setPointerCapture(e.pointerId)}
  view.onpointermove=e=>{if(x==null)return;let dx=e.clientX-x;if(Math.abs(dx)>4)moved=true;if(moved){data.angle=start+dx*.011;data.render?.()}}
- view.onpointerup=()=>{if(x!=null&&!moved&&data.valid&&!el.classList.contains('static'))open.click();x=null}
+ view.onpointerup=e=>{if(x!=null&&!moved&&data.valid&&!el.classList.contains('static'))data.hit?.(e.clientX,e.clientY);x=null}
  view.onpointercancel=view.onlostpointercapture=()=>{x=null}
  return {el,paint,data}
 })
@@ -161,8 +165,10 @@ for(const control of [design,layout,led,filling])control.onchange=()=>{
  refresh()
 }
 function refresh(){
+ $('#project-link').href='https://wa.me/996555424216?text='+encodeURIComponent(tr('Здравствуйте! Хочу заказать платный 3D-проект кухни. Подскажите стоимость, сроки и какие замеры вам нужны.'))
  const tech=design.value==='tech',custom=tech||layout.value!=='straight'
  $('#temperature').hidden=!tech
+ $('.compact-note').hidden=layout.value==='straight'||Number(lengthInput.value.replace(',','.'))>=(layout.value==='u'?4.6:2.9)
  $('.calc-includes').hidden=custom
  $('.custom-note').hidden=!custom
  studios[0].data.filling=filling.value
@@ -224,20 +230,14 @@ numbers.forEach(input=>{
  })
 })
 wardrobeType.onchange=packageInput.onchange=refresh
-const hot=$('.hotspot'),lamp=$('.photo-light')
-function hero(){
- const open=hot.getAttribute('aria-pressed')==='true'
- hot.setAttribute('aria-label',tr(open?'Закрыть ящик':'Открыть ящик'))
- $('.frame').classList.toggle('pulled',open)
-}
-hot.onclick=()=>{hot.setAttribute('aria-pressed',hot.getAttribute('aria-pressed')!=='true');hero()}
+const lamp=$('.photo-light')
 lamp.onclick=()=>lamp.setAttribute('aria-pressed',!$('.photo').classList.toggle('dim'))
 $('#language-toggle').onchange=e=>{
  currentLang=e.target.value
  try{localStorage.setItem('jampo-language',currentLang)}catch{}
- translateStatic(currentLang);hero();refresh();catalog()
+ translateStatic(currentLang);refresh();catalog()
 }
-translateStatic(currentLang);hero();refresh()
+translateStatic(currentLang);refresh()
 let filter='all'
 function catalog(){
  const lang=['ru','ky','en'].indexOf(currentLang)
@@ -263,7 +263,7 @@ function catalog(){
     link.href=wardrobe?'#wardrobe':'#calculator'
     link.onclick=()=>{
      for(const [id,v] of Object.entries(m.options))document.getElementById(id).value=v
-     Object.assign(studios[wardrobe?0:1].data,{color:m.color,angle:wardrobe?-.28:.25,open:wardrobe&&m.options['wardrobe-type']==='hinged',on:true})
+     Object.assign(studios[wardrobe?0:1].data,{reset:Date.now(),color:m.color,angle:wardrobe?-.28:.25,open:wardrobe&&m.options['wardrobe-type']==='hinged',on:true})
      refresh()
     }
    }
@@ -305,6 +305,7 @@ const lazy=new IntersectionObserver(entries=>entries.forEach(async entry=>{
    const {mount}=await import('./studio.js')
    mount(el,s.data,minimal,fallback)
  }catch{fallback()}
-}),{rootMargin:'180px'})
+}),{rootMargin:'20px'})
 studios.forEach(s=>lazy.observe(s.el))
 })();
+

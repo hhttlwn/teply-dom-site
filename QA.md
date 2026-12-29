@@ -1,18 +1,20 @@
-# Jampo Style — review build
+# Jampo Style / interactive studio review
 
-Based on main 6b43a2a82ca8a9034d2538c7b41d9e4726a73664. No production deployment. The existing canonical, sitemap, robots, verification file and four credited Unsplash photos remain. The hero is a generated concept. The four kitchen/wardrobe cards use concepts and the other two use credited inspiration images. Update catalog.js to maintain the catalogue.
+Base 7d09aec6d782dbf3d505aec6bf1efc9e66527c6e on jampo-redesign-20261229. Preview only. Static HTML, local Manrope incl. Cyrillic Extended, bundled Three.js 0.180.0 and generated editorial visualisation. No new external runtime origins. Original Unsplash credits, sitemap, verification, canonical, OG, JSON-LD, QR, two WhatsApp contacts and dated exchange rate retained.
 
-## Local browser checks
-Chrome 159.0.8154.113, localhost HTTP, site served with the headers from _headers, no network throttling. One cold browser context per viewport. LCP observed before first interaction; local results are not field data.
+## Browser QA
+Chrome 159.0.8154.113 on Windows, localhost with _headers, unthrottled, new contexts. LCP from PerformanceObserver before interaction, one sample per viewport. No real-device or field performance claim.
 
-| View | LCP | Load event | Initial subresource bytes | Result |
-| --- | ---: | ---: | ---: | --- |
-| 1440 × 960 | 1528 ms | 493 ms | 1,368,918 | pass |
-| 390 × 844 mobile emulation | 236 ms | 259 ms | 587,636 | pass |
-| 320 × 740 mobile, WebGL off, reduced motion | 244 ms | 247 ms | 587,636 | pass |
+| viewport | LCP ms | load ms | result |
+| --- | ---: | ---: | --- |
+| 1440 × 960 | 1696 | 512 | pass |
+| 390 × 844 mobile emulation | 288 | 233 | pass |
+| 320 × 740 WebGL disabled + reduced motion | 232 | 210 | pass |
 
-- Sequential keyboard entry, clearing, invalid values and recovery, limits, step buttons, decimal point and comma. Hinged 120 × 220 cm → 198–277 USD and 17,300–24,200 KGS. Sliding → 317–475 USD. Economy 12 m → 204,000–300,000 KGS. Acrylic 2.6 m → 57,200–83,200 KGS.
-- RU/KY/EN, both estimate links, encoded custom request intercepted locally, no message sent. No horizontal overflow, unexpected outbound requests, HTTP failures or console errors in the tested flows.
-- WebGL canvas changes on doors/drawer, LEDs, rotation buttons, keyboard, pointer drag, colour and configuration. High-tech preset, corner and U layouts, LED selection, individual quotes and catalogue filters. Scroll zoom 1 → 1.02391 at 360 px. Static fallback still supports calculations.
-- Reproduce in a checkout with Node, Chrome and playwright-core 1.56.1 installed using node qa.cjs. Screenshots go to QA_DIR or the checkout's parent. Rebuild studio.js with Three.js 0.180.0 and esbuild 0.25.10 using esbuild model-source.js --bundle --minify --format=esm --outfile=studio.js. No build needed to serve the checked-in site.
-- Illustrations are indicative, not technical drawings. Corner lengths are illustrative proportions of total length. Colours are preferences. Confirm high-tech, non-straight layouts, LED/appliances and custom interiors with the workshop. Exchange rate retained as dated in the original. No physical handset or production performance measurement. Cloudflare header enforcement must be confirmed on the deployed preview. GitHub Pages does not apply _headers.
+- qa.cjs exercises hero illumination, rotations, drag, material and lighting changes, static fallback, both calculators, filters, presets, forms, all three languages and encoded WhatsApp links including paid design. Form opening is intercepted; no message sent. No unexpected outbound requests, HTTP failures, console errors or horizontal overflow observed. Scroll zoom measured 1 to 1.02559 at 360px.
+- Sequential input and clearing with Backspace, invalid and boundary values, step buttons, dot/comma. 120 × 220 hinged = USD 198–277 and KGS 17,300–24,200; sliding = USD 317–475. Economy 12m = KGS 204,000–300,000. Acrylic 2.6m = KGS 57,200–83,200.
+- parts-qa.cjs uses WebGL with reduced motion at 1440, 390 and 320. Checks canvas changes, pointer/touch selection, multiple rotations, individual keyboard operation on desktop, global controls at all sizes. Sample counts: 2 sliding panels, 6 hinged leaves, 16 straight, 16 L, 14 U kitchen parts. Captures closed/single/open views. Separate tracks allow one panel per pair to slide behind the other. Larger wardrobes use paired bays.
+- All models are illustrative, not fabrication drawings. Very compact returns use a minimum illustrative layout with a visible note. Appliance placement depends on space. Unpriced configurations request a quote. The paid kitchen visualisation has no invented price, timeline or fixed deliverables.
+- Run node qa.cjs and node parts-qa.cjs from the site root with Node, Chrome and playwright-core 1.56.1 installed. Optional PREVIEW must end in /. QA_DIR defaults to the checkout parent. Rebuild only if needed with esbuild 0.25.10 and three 0.180.0 using esbuild model-source.js --bundle --minify --format=esm --outfile=studio.js. Cloudflare handles _headers; GitHub Pages does not.
+
+Design references: [Reform](https://www.reformcph.com/en/kitchens/collections/plain), [Poliform](https://www.poliform.it/en/products/senzafine-wardrobe/), [IKEA](https://www.ikea.com/es/en/planners/kitchen-planner/), [Boffi](https://www.boffi.com/en/italian-luxury-kitchens/indoor-kitchens/cove-kitchen/). No third-party reference page assets reused.
