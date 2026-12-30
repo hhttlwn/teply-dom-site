@@ -4,7 +4,7 @@
 <link rel="icon" href="icon.svg">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#242728">
+  <meta name="theme-color" content="#0b3839">
   <meta name="description" content="Jampo style — мебель на заказ в Бишкеке: кухни, шкафы и мебель по вашим размерам. Бесплатная доставка по городу. Рассчитайте кухню или шкаф на сайте.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://jampo-style.pages.dev/">
@@ -33,6 +33,7 @@
   </script>
 
 <link rel="preload" href="manrope-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="cormorant-garamond-cyrillic-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="project.css">
 <link rel="stylesheet" href="atelier.css">
@@ -41,27 +42,134 @@
 <script defer src="planner.js"></script>
 <link rel="stylesheet" href="tour.css">
 <script defer src="tour.js"></script>
+<link rel="stylesheet" href="cinema.css">
+<script defer src="cinema.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body id="top">
-<header><a class="brand" href="#top"><svg viewBox="0 0 40 42" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 38V11L18 3v35H2ZM24 38V3l14 8v27ZM8 38V14l4-2v26M30 38V12l3 2v24"/></svg>Jampo<i>Style</i></a><nav id="nav"><a href="#catalog">Каталог</a><a href="#wardrobe">Шкафы</a><a href="#calculator">Кухни</a><a href="#project">3D-проект кухни</a><a href="#contact">Контакты</a></nav>
+<header><a class="brand" href="#top"><svg viewBox="0 0 40 42" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 38V11L18 3v35H2ZM24 38V3l14 8v27ZM8 38V14l4-2v26M30 38V12l3 2v24"/></svg>Jampo<i>Style</i></a><nav id="nav"><a href="#showroom">Шоурум</a><a href="#catalog">Каталог</a><a href="#wardrobe">Шкафы</a><a href="#calculator">Кухни</a><a href="#project">3D-проект кухни</a><a href="#contact">Контакты</a></nav>
 <div class="actions"><select id="language-toggle" aria-label="Переключить язык"><option value="ru">RU</option><option value="ky">KY</option><option value="en">EN</option></select>
 <a href="#request" class="outline">Оставить заявку <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5 M5 5h14v14"/></svg></a><button class="menu" aria-label="Главное меню" aria-controls="nav" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 8h20M2 16h20"/></svg></button></div></header>
 <main>
 <section class="hero">
 <div class="hero-copy" id="about">
 <div class="eyebrow">Студия мебели · Бишкек</div>
-<h1><span>Мебель,</span> <span>созданная</span> <em>для вас</em></h1>
+<h1><span>Мебель</span> <em>по вашей мерке</em></h1>
 <p>Кухни и шкафы на заказ в Бишкеке. Бесплатная доставка по городу.</p>
 <div class="hero-links"><a class="button" href="#catalog">Смотреть каталог <span>↗</span></a>
 <a class="button secondary" href="#wardrobe">Шкаф в 3D <span>↘</span></a></div>
 <a class="material-jump" href="#atelier"><i aria-hidden="true"></i><span>Студия материалов</span> ↘</a>
+<a class="film-link" href="#assembly"><i aria-hidden="true">↓</i><span>Как собирается кухня</span></a>
 </div>
 <div class="photo"><div class="frame">
-<img src="panorama-1920.webp" srcset="panorama-960.webp 960w,panorama-1920.webp 1920w" sizes="100vw" width="1920" height="820" fetchpriority="high" alt="Визуализация кухни">
+<img src="panorama-1920.webp" srcset="panorama-960.webp 960w,panorama-1920.webp 1920w" sizes="(max-width: 800px) 1550px, 100vw" width="1920" height="820" fetchpriority="high" alt="Визуализация кухни">
 </div><a class="spot" href="#calculator"><i aria-hidden="true">+</i><span>Кухня в 3D</span></a>
 <button class="photo-light" aria-pressed="true" aria-label="Подсветка"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/></svg><span>Подсветка</span></button>
 </div></section>
+<section id="assembly" aria-labelledby="assembly-heading">
+  <div class="screen">
+    <div class="reel-title"><h2 id="assembly-heading">Сборка кухни</h2><a href="#showroom">Пропустить ↓</a></div>
+    <canvas role="img" aria-label="Кухня с выдвижными ящиками, духовкой и навесными шкафами"></canvas>
+    <div class="sequence">
+      <button type="button">Корпус</button><button type="button">Столешница</button>
+      <button type="button">Фасады</button><button type="button">Свет</button><button type="button">Внутри</button>
+    </div>
+  </div>
+</section>
+<section id="showroom" aria-labelledby="showroom-heading">
+  <div class="room-title"><div class="eyebrow">Виртуальный шоурум</div>
+    <h2 id="showroom-heading">До и после</h2>
+    <p>Эскиз интерьера без точного масштаба. Передвиньте разделитель, чтобы увидеть пустую комнату.</p>
+  </div>
+  <div class="room-view">
+    <div class="time-choice" role="group" aria-label="Время суток">
+      <button type="button" aria-pressed="true">День</button><button type="button" aria-pressed="false">Ночь</button>
+    </div>
+    <div class="threshold">
+      <canvas role="img" aria-label="Кухня в интерьере"></canvas>
+      <i aria-hidden="true"></i>
+      <input type="range" min="0" max="100" value="28" aria-label="Доля пустой комнаты">
+    </div>
+    <div class="endpoints"><button type="button">Без мебели</button><button type="button">С мебелью</button></div>
+  </div>
+  <div class="room-spec">
+    <div class="moods" role="group" aria-label="Стиль интерьера">
+      <button type="button" aria-pressed="true">Уют</button><button type="button" aria-pressed="false">Минимализм</button><button type="button" aria-pressed="false">Люкс</button>
+    </div>
+    <button class="reference" type="button"><img width="112" height="76" loading="lazy" alt="" src="kitchen-nordic-oak-690.webp"><span><small>Идея из каталога</small><strong></strong></span><i aria-hidden="true">↗</i></button>
+    <div class="packages" role="group" aria-label="Комплектация">
+      <button type="button" aria-pressed="true">Эконом · ЛДСП</button><button type="button" aria-pressed="false">Рекомендованная · Акрил</button>
+    </div>
+    <p class="comparison-note" aria-live="polite"></p>
+    <a class="button configure" href="#calculator">Настроить в 3D ↗</a>
+    <p class="approx">Модель в 3D передаёт стиль приблизительно. Материалы и цену уточните у мастера.</p>
+  </div>
+</section>
+<div class="journey">
+  <a href="#catalog">Выбрать идею</a><a href="#atelier">Подобрать фасад</a><a href="#saved">Мои проекты</a><a href="#contact">Связаться</a>
+</div>
+<section class="shell solutions" id="catalog">
+<div class="catalog-heading">
+<div><div class="eyebrow">Каталог</div><h2>Идеи для заказа</h2></div>
+<div>
+<p>Сегмент указан ориентировочно и зависит от отделки и фурнитуры.</p>
+<p>ИИ-визуализации — идеи для заказа, а не фото готовых работ или товаров в наличии.</p>
+</div></div>
+<div class="catalog-filters">
+  <div role="group" aria-labelledby="type-label">
+    <b id="type-label">Тип мебели</b>
+    <div class="filters kinds">
+      <button data-filter="all" aria-pressed="true">Все</button>
+      <button data-filter="kitchen" aria-pressed="false">Кухни</button>
+      <button data-filter="wardrobe" aria-pressed="false">Шкафы</button>
+      <button data-filter="other" aria-pressed="false">Прочее</button>
+      <button data-filter="dressing" aria-pressed="false">Гардеробные</button>
+      <button data-filter="sofa" aria-pressed="false">Диваны</button>
+      <button data-filter="bed" aria-pressed="false">Кровати</button>
+      <button data-filter="dresser" aria-pressed="false">Комоды</button>
+      <button data-filter="tv" aria-pressed="false">ТВ-тумбы</button>
+      <button data-filter="table" aria-pressed="false">Столы</button>
+    </div>
+  </div>
+  <button class="refine" aria-expanded="false" aria-controls="catalog-range catalog-look">Сегмент и стиль</button>
+  <div role="group" id="catalog-range" aria-labelledby="segment-label">
+    <b id="segment-label">Сегмент</b>
+    <div class="filters">
+      <button data-segment="all" aria-pressed="true">Все</button>
+      <button data-segment="budget" aria-pressed="false">Бюджет</button>
+      <button data-segment="midrange" aria-pressed="false">Средний</button>
+      <button data-segment="premium" aria-pressed="false">Премиум</button>
+    </div>
+  </div>
+  <label id="catalog-look" for="catalog-style"><b>Стиль</b>
+    <select id="catalog-style">
+      <option value="all">Все стили</option>
+      <option value="modern">Современный</option>
+      <option value="minimal">Минимализм</option>
+      <option value="nordic">Скандинавский</option>
+      <option value="classic">Неоклассика</option>
+      <option value="loft">Лофт</option>
+    </select>
+  </label>
+  <div class="catalog-collection">
+    <b id="collection-label">Коллекция</b>
+    <div class="filters">
+      <button data-collection="mono" aria-pressed="false" aria-controls="catalog-grid" aria-describedby="collection-label">Однотонная</button>
+    </div>
+  </div>
+<div class="catalog-results">
+  <div role="status"></div>
+  <button hidden>Сбросить фильтры</button>
+</div>
+</div>
+<p id="mono-note" hidden>Корпус и фасады показаны в одном цвете. Оттенки разных партий могут отличаться.</p>
+<div class="models" id="catalog-grid"></div>
+<div class="catalog-more">
+  <button class="outline" aria-controls="catalog-grid">Показать ещё</button>
+  <a href="#catalog">К фильтрам</a>
+</div>
+<a class="button" href="#request">Индивидуальный проект ↗</a>
+</section>
 <section id="atelier" class="shell atelier" aria-labelledby="decor-heading">
 <div class="intro"><div><div class="eyebrow">Студия материалов</div><h2 id="decor-heading">Выберите фасад</h2></div>
 <p>Примерьте декор на кухне или шкафу. Оттенки на экране приблизительные. Наличие и стоимость уточняйте у мастера.</p></div>
@@ -167,68 +275,7 @@
 <div class="split"><img alt="Графит и камень" loading="lazy" width="1200" height="750" src="stone.webp"><img alt="Дуб и латунь" loading="lazy" width="1200" height="750" src="oak.webp"><span>Дуб и латунь</span><span>Графит и камень</span><b aria-hidden="true">↔</b><input type="range" value="50" min="0" max="100" aria-label="Сравнить варианты"></div>
 </section>
 <section class="shell service" id="project"><img src="kitchen-768.webp" alt="Визуализация кухни" width="768" height="512" loading="lazy"><div><div class="eyebrow">Платная услуга · Стоимость по запросу</div><h2>3D-проект кухни</h2><p>Покажем будущую кухню до заказа. Подготовим детальную визуализацию по вашим размерам, планировке, материалам и цветам.</p><p>Состав проекта, количество ракурсов, сроки и цену согласуем с вами. Конструктор на сайте остаётся бесплатным.</p><a id="project-link" class="button" href="https://wa.me/996555424216?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D1%8B%D0%B9%203D-%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%BA%D1%83%D1%85%D0%BD%D0%B8.%20%D0%9F%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%D1%82%D0%B5%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%2C%20%D1%81%D1%80%D0%BE%D0%BA%D0%B8%20%D0%B8%20%D0%BA%D0%B0%D0%BA%D0%B8%D0%B5%20%D0%B7%D0%B0%D0%BC%D0%B5%D1%80%D1%8B%20%D0%B2%D0%B0%D0%BC%20%D0%BD%D1%83%D0%B6%D0%BD%D1%8B." target="_blank" rel="noopener noreferrer">Запросить проект в WhatsApp ↗</a></div></section>
-<section class="shell solutions" id="catalog">
-<div class="catalog-heading">
-<div><div class="eyebrow">Каталог</div><h2>Идеи для заказа</h2></div>
-<div>
-<p>Сегмент указан ориентировочно и зависит от отделки и фурнитуры.</p>
-<p>ИИ-визуализации — идеи для заказа, а не фото готовых работ или товаров в наличии.</p>
-</div></div>
-<div class="catalog-filters">
-  <div role="group" aria-labelledby="type-label">
-    <b id="type-label">Тип мебели</b>
-    <div class="filters kinds">
-      <button data-filter="all" aria-pressed="true">Все</button>
-      <button data-filter="kitchen" aria-pressed="false">Кухни</button>
-      <button data-filter="wardrobe" aria-pressed="false">Шкафы</button>
-      <button data-filter="other" aria-pressed="false">Прочее</button>
-      <button data-filter="dressing" aria-pressed="false">Гардеробные</button>
-      <button data-filter="sofa" aria-pressed="false">Диваны</button>
-      <button data-filter="bed" aria-pressed="false">Кровати</button>
-      <button data-filter="dresser" aria-pressed="false">Комоды</button>
-      <button data-filter="tv" aria-pressed="false">ТВ-тумбы</button>
-      <button data-filter="table" aria-pressed="false">Столы</button>
-    </div>
-  </div>
-  <button class="refine" aria-expanded="false" aria-controls="catalog-range catalog-look">Сегмент и стиль</button>
-  <div role="group" id="catalog-range" aria-labelledby="segment-label">
-    <b id="segment-label">Сегмент</b>
-    <div class="filters">
-      <button data-segment="all" aria-pressed="true">Все</button>
-      <button data-segment="budget" aria-pressed="false">Бюджет</button>
-      <button data-segment="midrange" aria-pressed="false">Средний</button>
-      <button data-segment="premium" aria-pressed="false">Премиум</button>
-    </div>
-  </div>
-  <label id="catalog-look" for="catalog-style"><b>Стиль</b>
-    <select id="catalog-style">
-      <option value="all">Все стили</option>
-      <option value="modern">Современный</option>
-      <option value="minimal">Минимализм</option>
-      <option value="nordic">Скандинавский</option>
-      <option value="classic">Неоклассика</option>
-      <option value="loft">Лофт</option>
-    </select>
-  </label>
-  <div class="catalog-collection">
-    <b id="collection-label">Коллекция</b>
-    <div class="filters">
-      <button data-collection="mono" aria-pressed="false" aria-controls="catalog-grid" aria-describedby="collection-label">Однотонная</button>
-    </div>
-  </div>
-<div class="catalog-results">
-  <div role="status"></div>
-  <button hidden>Сбросить фильтры</button>
-</div>
-</div>
-<p id="mono-note" hidden>Корпус и фасады показаны в одном цвете. Оттенки разных партий могут отличаться.</p>
-<div class="models" id="catalog-grid"></div>
-<div class="catalog-more">
-  <button class="outline" aria-controls="catalog-grid">Показать ещё</button>
-  <a href="#catalog">К фильтрам</a>
-</div>
-<a class="button" href="#request">Индивидуальный проект ↗</a>
-</section><section class="shell collection" id="collection"><div class="section-top"><div><div class="eyebrow">Галерея</div><h2>Идеи для дома</h2></div><p>Мягкая мебель, столы и решения для спальни — по индивидуальному заказу.</p></div>
+<section class="shell collection" id="collection"><div class="section-top"><div><div class="eyebrow">Галерея</div><h2>Идеи для дома</h2></div><p>Мягкая мебель, столы и решения для спальни — по индивидуальному заказу.</p></div>
       <div class="cards">
         <article class="card"><a href="#request" aria-label="Обсудить мягкую мебель"><div class="card-visual"><span class="card-number">01 / LIVING</span><span class="round-link" aria-hidden="true">↗</span></div><div class="card-caption"><h3>Мягкая мебель</h3><span>По вашим размерам</span></div></a></article>
         <article class="card"><a href="#request" aria-label="Обсудить столы и предметы"><div class="card-visual"><span class="card-number">02 / OBJECTS</span><span class="round-link" aria-hidden="true">↗</span></div><div class="card-caption"><h3>Столы и предметы</h3><span>Под ваш интерьер</span></div></a></article>
@@ -265,7 +312,7 @@
   <section class="shell social" aria-label="Instagram Jampo style"><div class="social-copy"><div class="eyebrow">Jampo style онлайн</div><h2>Больше наших работ — в Instagram</h2><p>Подписывайтесь на мастерскую и смотрите новые идеи мебели на заказ.</p><a class="button" href="https://www.instagram.com/jampo_style/" target="_blank" rel="noopener noreferrer">Открыть Instagram · @jampo_style ↗</a></div><a class="social-qr" href="https://www.instagram.com/jampo_style/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Instagram Jampo style по QR-коду"><img src="instagram.svg" width="168" height="168" loading="lazy" alt="QR-код Instagram @jampo_style"><span>Наведите камеру</span></a></section><div class="shell guides"><a href="kitchens/">Кухни на заказ в Бишкеке</a><a href="wardrobes/">Шкафы-купе в Бишкеке</a></div>
 <footer class="shell"><a class="brand" href="#top"><svg viewBox="0 0 40 42" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 38V11L18 3v35H2ZM24 38V3l14 8v27ZM8 38V14l4-2v26M30 38V12l3 2v24"/></svg>Jampo<i>Style</i></a><span>Доставка по Бишкеку — бесплатно</span><span>Бишкек · Кыргызстан</span><div class="credits">Фото интерьеров: <a href="https://unsplash.com/photos/spacious-modern-living-room-with-white-sofas-and-fireplace-yQvGZRrnk30" target="_blank" rel="noopener noreferrer">GoodLifeConstruction</a>, <a href="https://unsplash.com/photos/modern-living-room-with-large-windows-overlooking-trees-A9DmoCgM5iw" target="_blank" rel="noopener noreferrer">Clay Banks</a>, <a href="https://unsplash.com/photos/dining-room-with-wooden-table-and-modern-chairs-AptA9A5gjL0" target="_blank" rel="noopener noreferrer">Rochelle Lee</a> и <a href="https://unsplash.com/photos/modern-bedroom-with-large-white-wardrobe-and-dresser-Og7lgJjwESM" target="_blank" rel="noopener noreferrer">Caroline Badran</a> / Unsplash.</div></footer>
 
-<div class="quick" hidden><div id="shortcuts" hidden><a href="#atelier">Студия материалов</a><a href="#saved">Мои проекты</a><a href="#calculator">Кухня в 3D</a><a href="#wardrobe">Шкаф в 3D</a><a href="#compare">Сравнить варианты</a><a href="#request">Оставить заявку</a></div><button type="button" aria-label="Быстрые действия" aria-expanded="false" aria-controls="shortcuts">+</button></div>
+<div class="quick" hidden><div id="shortcuts" hidden><a href="#showroom">Шоурум</a><a href="#catalog">Каталог</a><a href="#atelier">Студия материалов</a><a href="#saved">Мои проекты</a><a href="#calculator">Кухня в 3D</a><a href="#wardrobe">Шкаф в 3D</a><a href="#compare">Сравнить варианты</a><a href="#request">Оставить заявку</a></div><button type="button" aria-label="Быстрые действия" aria-expanded="false" aria-controls="shortcuts">+</button></div>
 <dialog id="pdf" aria-labelledby="sheet-title"><div class="sheet-actions"><button class="print">Сохранить или распечатать</button><button class="dismiss">Закрыть</button><p>Выберите «Сохранить как PDF» в меню печати. На iPhone разверните лист двумя пальцами и выберите «Поделиться» → «Сохранить в Файлы».</p></div>
 <article class="sheet"><div class="mast">Jampo Style <time></time></div><h2 id="sheet-title"></h2><figure><canvas></canvas><img alt="" hidden><figcaption></figcaption></figure><dl></dl><div class="amount"></div><p class="policy"></p><p class="sheet-note"></p><div class="signature">Jampo Style · jampo-style.pages.dev</div></article></dialog>
 <dialog id="room" aria-labelledby="room-title">
@@ -280,7 +327,7 @@
 <label><span>Яркость</span><input type="range" min="40" max="140" value="97" id="brightness"></label></div>
 <div class="room-actions"><button class="recenter">Сбросить положение</button><button class="forget">Удалить фото</button></div></div>
 </dialog><dialog id="viewer" aria-labelledby="image-title">
-<div class="viewer-bar"><output></output><button class="zoom" aria-pressed="false">Увеличить</button><button class="exit" aria-label="Закрыть" autofocus>×</button></div>
+<div class="viewer-bar"><output></output><a hidden class="detail-config"></a><button class="zoom" aria-pressed="false">Увеличить</button><button class="exit" aria-label="Закрыть" autofocus>×</button></div>
 <div class="pan"><img draggable="false" alt=""></div>
 <div class="viewer-foot"><button aria-label="Назад" class="back">←</button><div aria-live="polite"><strong id="image-title"></strong><p></p></div><button aria-label="Далее" class="forward">→</button></div>
 </dialog>

@@ -1,3 +1,15 @@
+# Jampo Style / cinema preview
+
+Branch `jampo-studio-cinema-20261230` from `1596151840a3c2a79bb4f0463fbdda43f5033bfe`. This is a review branch only.
+
+- The five stages at `#assembly` project 60 cm kitchen modules and their hinged doors onto Canvas 2D. The sequence follows native scrolling. Reduced motion and short screens use the stage buttons. The existing Three.js studios load independently.
+- At `#showroom`, compare the same room empty and furnished. Three palettes refer to existing catalogue images. The two package descriptions come from the calculator. Luxury is a visual mood. Material effects, lighting and handles are illustrative.
+- The 21 kitchen and 17 wardrobe cards link to approximate presets. For example, `?idea=kitchen-cappuccino-gloss&lang=ky#calculator`. Names are resolved against the local catalogue, with an allowlist of control values. Kitchen islands and dressing rooms use the closest supported cabinet layout. No new photographs or rate data.
+- Run `node cinema-qa.cjs` alongside `qa.cjs` and each existing `*-qa.cjs` from the site root using Chrome and playwright-core. The new suite covers 320, 390 and 1440 px, RU/KY/EN, screen rotation, reduced motion, a WebGL-disabled browser, native keyboard/touch input, changing assembly frames and room finishes, direct links, preset field validity and initial image loading. Optional PREVIEW URLs must end with a slash. The scripts write captures outside the site.
+- Mobile checks are browser emulation. Validate deployed content against Git blobs and verify the security headers and preview noindex separately.
+
+---
+
 # Jampo Style / independent cabinet finishes
 
 Review branch jampo-studio-20261230, base dca3a0373ac4437b3eb7233b75bc5f3bc2aa415f. Re-run node finishes-qa.cjs in addition to the five scripts below. The PREVIEW variable accepts an HTTPS preview URL ending in a slash. Outputs default to the checkout parent, outside the static site.
