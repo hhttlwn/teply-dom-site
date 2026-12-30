@@ -39,6 +39,8 @@
 <script defer src="catalog.js"></script>
 <link rel="stylesheet" href="planner.css">
 <script defer src="planner.js"></script>
+<link rel="stylesheet" href="tour.css">
+<script defer src="tour.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body id="top">
@@ -140,7 +142,7 @@
 <label><span>Нижний ряд</span><select class="storage"><option value="base">Смешанный</option><option value="drawers">Ящики</option><option value="doors">Дверцы</option></select></label>
 <label><span>Верхний ряд</span><select class="upper"><option value="base">Закрытые секции</option><option value="open">Открытые полки</option></select></label>
 <label><span>Техника</span><select class="appliance"><option value="base">Плита и духовка</option><option value="hob">Только варочная панель</option><option value="none">Без техники</option></select></label><p>Схема условная. При нехватке места техника скрывается.</p>
-</details><div id="temperature"><label class="extra" for="led">Свет LED</label><select id="led"><option value="warm">Тёплый</option><option value="cool">Нейтральный</option></select></div><label class="extra" for="kitchen-package">Комплектация</label><select id="kitchen-package"><option value="economy">Эконом · ЛДСП</option><option value="recommended">Рекомендованная · Акрил</option></select>
+</details><div id="temperature"><label class="extra" for="led">Свет LED</label><select id="led"><option value="warm">Тёплый</option><option value="cool">Нейтральный</option><option value="ice">Холодный</option></select></div><label class="extra" for="kitchen-package">Комплектация</label><select id="kitchen-package"><option value="economy">Эконом · ЛДСП</option><option value="recommended">Рекомендованная · Акрил</option></select>
 <p id="package-detail"></p><div class="dimension"><label for="kitchen-length">Общая длина кухни</label><div class="counter"><button aria-label="Уменьшить" id="length-minus" data-step="-1">−</button><input id="kitchen-length" type="text" inputmode="decimal" value="3" data-min="0.5" data-max="30" data-step-size="0.1" maxlength="8" aria-describedby="kitchen-length-hint"><span>пог. м</span><button aria-label="Увеличить" id="length-plus" data-step="1">+</button></div><small id="kitchen-length-hint" hidden>0.5–30 пог. м</small></div>
 <div class="materials"><div><span>Цвет фасада</span> · <span class="color-name">Дуб</span></div>
 <div class="swatches"><button aria-label="Дуб" aria-pressed="true"></button><button aria-label="Молочный" aria-pressed="false"></button><button aria-label="Олива" aria-pressed="false"></button><button aria-label="Орех" aria-pressed="false"></button><button aria-label="Графит" aria-pressed="false"></button></div></div>

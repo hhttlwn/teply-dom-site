@@ -127,7 +127,21 @@ export function mount(el,state,reduced,fallback){
 
  let lastFinish,finishFade
  let W,H,D,previous,frame,yaw=state.angle,parts=[],layoutKey,stamp
- let layers=[],spread=0,evening=0
+ let layers=[],spread=0,evening=0,fronts=[],variants=[],linked=[],markers=[],lamps=[]
+ const glowLevel={value:0},glowColor={value:new T.Color()}
+ const floorShade=new T.MeshStandardMaterial({color:'#cfc5b4',roughness:.89})
+ state.sample=(spot,f)=>{
+  const c=document.createElement('canvas')
+  c.width=320;c.height=200
+  const ctx=c.getContext('2d')
+  if(['oak','walnut'].includes(f.finish))ctx.drawImage(wood(f.finish==='oak'?0:3).image,42,30,240,170,0,0,320,200)
+  else{
+   ctx.fillStyle=f.color;ctx.fillRect(0,0,320,200)
+   ctx.globalAlpha=f.finish==='gloss'?.035:.14
+   ctx.drawImage(brushed.image,0,0,320,200)
+  }
+  spot.append(c)
+ }
  // A layer's origin stays fixed. Animated joints are nested below their layer.
  function layer(node,x,y,z){
   layers.push({node,base:node.position.clone(),delta:new T.Vector3(x,y,z)})
@@ -138,7 +152,7 @@ export function mount(el,state,reduced,fallback){
  const ray=new T.Raycaster()
  const selector=el.querySelector('.part-list'),single=el.querySelector('.part-toggle')
  const globalButton=el.querySelector('.open')
- const label=part=>state.tr(part.name)+' '+part.number
+ const label=part=>(part.unit!=null&&state.plan?.items[part.unit]?state.itemName(part.unit)+' · ':'')+state.tr(part.name)+' '+part.number
  function controls(){
    if(!parts.length)return
    const selected=parts[selector.selectedIndex]||parts[0]
@@ -158,47 +172,75 @@ export function mount(el,state,reduced,fallback){
   if(!p||!state.valid)return
   if(state.spread)state.assemble?.()
   selector.selectedIndex=i
+  if(p.unit!=null)state.pick(p.unit)
+  if(state.w){
+   if(!p.drawer&&state.xray)for(const q of parts)if(q.drawer)q.goal=0
+   state.xray=!!p.drawer
+   state.paintTour()
+  }
   p.goal=1-p.goal
   if(p.pair&&p.goal)p.pair.goal=0
   controls();request()
  }
- selector.onchange=controls
+ selector.onchange=()=>{
+  const item=parts[selector.selectedIndex]?.unit
+  if(item!=null)state.pick(item)
+  controls();request()
+ }
  single.onclick=()=>operate(selector.selectedIndex)
  state.all=()=>{
   if(state.spread)state.assemble?.()
   for(const p of parts)p.goal=Number(!state.open&&!p.rear)
+  if(state.w){
+   if(state.open)state.xray=false
+   else if(state.kind==='sliding'&&parts.some(p=>p.drawer))state.xray=true
+   state.paintTour()
+  }
   controls();request()
  }
  state.sync=controls
  state.hit=(x,y)=>{
   const rect=canvas.getBoundingClientRect()
-  ray.setFromCamera({x:2*(x-rect.left)/rect.width-1,y:1-2*(y-rect.top)/rect.height},cam)
-  const hit=ray.intersectObject(root,true).find(h=>h.object.visible&&!h.object.material.transparent)
-  for(let node=hit?.object;node;node=node.parent){
+  const u=(x-rect.left)/rect.width
+  ray.setFromCamera({x:2*(state.compare?u*2%1:u)-1,y:1-2*(y-rect.top)/rect.height},cam)
+  const hit=ray.intersectObject(root,true).find(({object})=>{
+   if(!object.isMesh||object.material.transparent)return false
+   for(let n=object;n;n=n.parent)if(!n.visible)return false
+   return true
+  })
+  if(!hit)return
+  if(state.spread){
+   state.explain(hit.object.userData.role||'case')
+   return
+  }
+  for(let node=hit.object;node;node=node.parent){
    if(node.userData.part!==undefined){operate(node.userData.part);return}
+   if(node.userData.unit!=null){state.pick(node.userData.unit);return}
   }
  }
  function build(){
-  const key=[state.kind,state.layout,state.design,state.width,state.height,state.length,state.filling,state.pitch,state.upper,state.storage,state.appliance,state.reset].join('/')
+  const key=[state.geometry,state.kind==="sliding"&&!state.plan&&!!state.xray,state.kind,state.layout,state.design,state.width,state.height,state.length,state.filling,state.pitch,state.upper,state.storage,state.appliance,state.reset].join('/')
   const saved=key===layoutKey?parts:[]
   const selection=selector.selectedIndex
   layoutKey=key
   const defaultOpen=state.w&&state.kind==='hinged'
-  layers=[]
+  layers=[];linked=[];markers=[];lamps=[];fronts=[]
+  variants.forEach(v=>v.materials.forEach(m=>m.dispose()));variants=[]
+  let current
   parts=[]
   const counts=new Map()
-  function moving(node,name,apply,rear=false){
+  function moving(node,name,apply,rear=false,drawer=false){
     const i=parts.length,number=(counts.get(name)||0)+1
     counts.set(name,number)
-    const goal=saved[i]?.goal??Number(defaultOpen)
+    const goal=saved[i]?.goal??Number(defaultOpen&&!drawer)
     node.userData.part=i
-    const part={name,number,apply,goal,at:saved[i]?.at??goal,rear}
+    const part={node,unit:current,drawer,name,number,apply,goal,at:saved[i]?.at??goal,rear}
     parts.push(part);return part
   }
-  root.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}})
+  root.traverse(o=>{if(o.geometry){o.geometry.dispose();if(o.material!==floorShade)o.material.dispose()}})
   root.clear()
 
-  const w=state.w
+  const w=state.w,plan=state.plan,units=state.units
   const tech=state.design==='tech',cool=state.led==='cool'
   const wings=w||state.layout==='straight'?0:state.layout==='corner'?1:2
   const run=w?0:Math.max(state.length,wings===2?4.6:wings?2.9:.5)
@@ -210,24 +252,40 @@ export function mount(el,state,reduced,fallback){
   const decor=state.decor
   const colour=decor?(decor.finish==='oak'?wood(0):decor.finish==='walnut'?wood(3):decor.color):[oak,ivory,'#71775e',wood(3),'#454849'][state.color]
   const board=key=>({oak,walnut:wood(3),ivory,olive:'#71775e',graphite:'#454849',linen:'#b9ad9d'})[key]
-  const shell=board(state.carcass)||colour
+  const match=Symbol('linked'),shell=board(state.carcass)||match
   const inside=board(state.interior)||shell
   const base=board(state.plinth)||shell
-  const back=lining(shell,state.on,cool)
-  const gloss=decor?decor.finish==='gloss':state.surface==='gloss'||state.surface==='base'&&state.kind==='recommended'
+  const back=lining(shell===match?colour:shell,false,false)
+  function litPanel(map=back){
+   const mat=new T.MeshStandardMaterial({map,roughness:.9})
+   mat.onBeforeCompile=shader=>{
+    Object.assign(shader.uniforms,{glowLevel,glowColor})
+    shader.fragmentShader='uniform float glowLevel; uniform vec3 glowColor;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+     float wash = exp(-4.5*(1.-vMapUv.y));
+     outgoingLight += glowLevel * glowColor * (wash*.85+.085) * (.33+diffuseColor.rgb);
+     #include <opaque_fragment>`)
+   }
+   return mat
+  }
+  function bulb(){
+   const m=new T.MeshBasicMaterial()
+   lamps.push(m);return m
+  }
+  function facade(colour,gloss,surface){
   const front=new T.MeshStandardMaterial({
     ...(colour.isTexture?{map:colour}:{color:colour}),
-    roughness:gloss?.17:state.surface==="matte"?.96:.72,metalness:gloss?.11:0
+    roughness:gloss?.29:surface==="matte"?.96:.72,metalness:gloss?.11:0
   })
   if(gloss){
    front.onBeforeCompile=shader=>{
     shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
-      float reflection = smoothstep(0.84, 0.98, sin(normalize(vViewPosition).x * 5. + normal.x * 4. + 1.2));
+      float streak=vViewPosition.x-.32*vViewPosition.y+normal.x*1.85;
+      float reflection = (1.-smoothstep(.18,.26,abs(streak))) + .43*(1.-smoothstep(.04,.085,abs(streak-.36)));
       outgoingLight += vec3(.135,.145,.15) * reflection * max(0.,normal.z);
       #include <opaque_fragment>`)
    }
   }
-  if(state.surface==='fluted'){
+  if(surface==='fluted'){
     const baseMap=colour.isTexture?colour:null
     front.onBeforeCompile=shader=>{
      shader.fragmentShader=shader.fragmentShader.replace('#include <opaque_fragment>',`
@@ -237,9 +295,21 @@ export function mount(el,state,reduced,fallback){
     }
     front.map=baseMap||white
   }
+  return front
+  }
+  const front=facade(colour,decor?decor.finish==='gloss':state.surface==='gloss'||state.surface==='base'&&state.kind==='recommended',state.surface)
+  state.makeVariant=f=>{
+   const tone=f.package?[oak,ivory,'#71775e',wood(3),'#454849'][state.color]:f.finish==='oak'?wood(0):f.finish==='walnut'?wood(3):f.color
+   const face=facade(tone,f.finish==='gloss','base')
+   const body=new T.MeshStandardMaterial(tone.isTexture?{map:tone,roughness:.67}:{color:tone})
+   const panel=litPanel(lining(tone,false,false))
+   return {name:f.id,face,body,panel,materials:[face,body,panel]}
+  }
   const hardware=state.handle==='profile'||(state.handle==='base'&&tech)
   const pull=state.handle==='black'?black:brass
   function box(x,y,z,a,b,d,finish,parent=root,r=0){
+   const follows=finish===match
+   if(follows)finish=colour
    const geo=r?new RoundedBoxGeometry(a,b,d,2,r):new T.BoxGeometry(a,b,d)
    const mat=finish.isMaterial?finish:new T.MeshStandardMaterial(finish.isTexture?{map:finish,roughness:.67}:{color:finish,roughness:finish===brass?.32:.68,metalness:finish===brass?.56:0})
    if(finish===metal||finish===steel||finish===brass||finish===black){
@@ -258,13 +328,18 @@ export function mount(el,state,reduced,fallback){
     }
    }
    const obj=new T.Mesh(geo,mat)
+   if(follows||shell===match&&mat.map===back)linked.push({obj,lit:mat.map===back,original:mat})
+   if(finish===front){fronts.push(obj);obj.userData.role='front'}
+   else if(finish===steel||finish===metal||finish===brass||finish===black)obj.userData.role='runner'
+   else if(b<.055&&d>.5&&a>.1)obj.userData.role='shelf'
+   if(current!=null)obj.userData.unit=current
    parent.add(obj);obj.position.set(x,y,z);return obj
   }
   function pivot(x,y,z,parent=root){
    const group=new T.Group();group.position.set(x,y,z);parent.add(group);return group
   }
   function strip(x,y,z,width){
-   box(x,y,z,width,.012,.014,new T.MeshBasicMaterial({color:state.on?(cool?0xe6f6ff:0xfff6c6):0x857361}))
+   box(x,y,z,width,.012,.014,bulb())
   }
 
   function round(parent,x,y,z,r,h,color,top=r){
@@ -292,21 +367,50 @@ export function mount(el,state,reduced,fallback){
     }
     moving(g,name,t=>g.rotation.y=side*t*1.37)
   }
-  const floor=new T.Mesh(new T.PlaneGeometry(W*1.54+.3,D*2.7),new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}))
-  floor.rotation.x=-Math.PI/2;floor.position.y=-.004;root.add(floor)
-  if(w)box(0,.04,0,W-.042,.08,D-.05,base)
+  function ground(parent,x,z,a,d){
+   const floor=new T.Mesh(new T.PlaneGeometry(a*1.52+.2,d*2.7),new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}))
+   floor.rotation.x=-Math.PI/2;floor.position.set(x,plan?-.07:-.004,z);parent.add(floor)
+   if(plan){
+    const tile=box(x,-.026,z,a,.04,d,floorShade,parent)
+    tile.userData.role='case'
+   }
+  }
+  function mark(parent,i,x,y,z,a,h,depth){
+   const outline=new T.Box3Helper(new T.Box3(new T.Vector3(x-a/2,y-h/2,z-depth/2),new T.Vector3(x+a/2,y+h/2,z+depth/2)),0x179488)
+   outline.material.transparent=true
+   outline.material.opacity=.94
+   outline.material.depthWrite=false;outline.renderOrder=3
+   outline.visible=false
+   parent.add(outline);markers[i]=outline
+  }
+  if(!plan||w)ground(root,0,0,W,D)
+  if(w)box(0,plan?.015:.04,0,W-.042,plan?.03:.08,D-.05,base)
   if(w){
    const sliding=state.kind==='sliding'
    const pairs=Math.max(1,Math.ceil(W/2.55))
-   const n=sliding?pairs*2:Math.max(1,Math.round(W/.94)),bay=W/n
+   const n=units?.length||(sliding?pairs*2:Math.max(1,Math.round(W/.94)))
+   const bottomY=plan?.04:.106
+   function pullout(x,y,b,h){
+    const g=pivot(x,y,.235)
+    box(0,0,0,b-.012,h-.014,.018,inside,g,.003)
+    box(0,.016,.019,b*.28,.013,.021,pull,g)
+    box(0,-h*.38,-.22,b-.036,.014,.415,inside,g)
+    for(const sign of [-1,1]){
+     box(sign*(b/2-.021),0,-.22,.014,h*.69,.42,inside,g)
+     box(sign*(b/2-.01),-h*.21,-.22,.008,.027,.4,steel,g)
+    }
+    box(0,0,-.42,b-.04,h*.68,.015,inside,g)
+    if(b>.36)box(0,-h*.06,-.22,b*.63,h*.48,.275,pale,g,.02)
+    moving(g,'Ящик',t=>g.position.z=.235+t*.35,false,true)
+   }
    box(0,H-.016,sliding?.055:0,W,.032,D+(sliding?.11:0),shell)
-   box(0,.09,sliding?.055:0,W,.033,D+(sliding?.11:0),shell)
+   box(0,bottomY-.015,sliding?.055:0,W,.03,D+(sliding?.11:0),shell)
    for(let i=0;i<=n;i++){
     const extension=sliding&&(i===0||i===n)?.11:0
     const outside=i===0||i===n
-    const x=(i-n/2)*(W-.022)/n,thickness=outside?.022:.018
-    box(x,(H+.074)/2,extension/2,thickness,H-.138,D+extension,outside?shell:inside)
-    box(x,(H+.074)/2,D/2+extension+.001,thickness-.001,H-.14,.002,outside?shell:inside)
+    const x=plan?(i===n?W/2-.011:units[i].u/100-W/2+(i?0:.011)):(i-n/2)*(W-.022)/n,thickness=outside?.022:.018
+    box(x,(H+bottomY-.032)/2,extension/2,thickness,H-bottomY-.032,D+extension,outside?shell:inside)
+    box(x,(H+bottomY-.032)/2,D/2+extension+.001,thickness-.001,H-bottomY-.034,.002,outside?shell:inside)
     if(!outside&&H>1.1&&n<=8){
      for(const height of [.38,.6,.72]){
       for(const dy of [-.032,0,.032]){
@@ -317,7 +421,10 @@ export function mount(el,state,reduced,fallback){
     }
    }
    for(let i=0;i<n;i++){
-    const x=-W/2+bay*(i+.5),b=bay-.032
+    current=plan?i:undefined
+    const u=units?.[i],bay=u?u.width/100:W/n
+    const x=u?(u.u+u.width/2)/100-W/2:-W/2+bay*(i+.5),b=bay-.032
+    if(u)mark(root,i,x,H/2,.025,bay,H,D+.06)
     const shelf=y=>{
      box(x,y,0,b+.008,.019,D-.016,inside)
      box(x,y,D/2-.007,b+.008,.018,.002,inside)
@@ -325,11 +432,45 @@ export function mount(el,state,reduced,fallback){
        box(x+sign*(b/2-.001),y-.014,.174,.01,.008,.022,steel)
      }
     }
-    box(x,(H+.074)/2,-D/2+.003,b+.01,H-.138,.006,shell)
+    box(x,(H+bottomY-.032)/2,-D/2+.003,b+.01,H-bottomY-.032,.006,shell)
     const panel=(lo,hi)=>{
-     box(x,(hi+lo)/2,-D/2+.01,b,hi-lo,.017,new T.MeshBasicMaterial({map:back}))
+     box(x,(hi+lo)/2,-D/2+.01,b,hi-lo,.017,litPanel())
      strip(x,hi-.026,.205,b-.01)
     }
+    if(u){
+     const low=bottomY+.18*u.boxes+.8*u.rails
+     const gap=(H-.04-low)/(u.kind+1)
+     panel(bottomY,H-.032)
+     for(let j=0;j<u.kind;j++){
+      const y=H-.04-gap*(j+1)
+      if(u.mesh){
+       for(const z of [-.23,.23])box(x,y,z,b,.014,.012,steel)
+       for(let k=0;k<=12;k++)box(x+(k/12-.5)*b,y,0,.005,.007,.46,steel)
+       for(let k=-2;k<=2;k++)box(x,y,k*.074,b,.005,.006,steel)
+      }else shelf(y)
+      if(gap>.17&&b>.34&&j%2===0){
+       for(let k=0;k<2;k++)box(x+.08*b,y+.039+k*.055,0,b*.63,.054,.36,k?pale:'#8c8376',root,.02)
+      }
+     }
+     for(let j=0;j<u.boxes;j++)pullout(x,bottomY+.09+.18*j,b,.18)
+     for(let j=0;j<u.rails;j++){
+      const y=bottomY+u.boxes*.18+j*.8+.76
+      round(root,x,y,0,.012,b,steel).rotation.z=Math.PI/2
+      const count=Math.max(1,Math.min(6,Math.floor(b/.11)))
+      for(let k=0;k<count;k++){
+       const hanger=pivot(x+(k-(count-1)/2)*.101,y-.086,0)
+       hanger.rotation.y=-1.26
+       const shade=[pale,'#6b716a','#9c7b5f',ivory][k%4]
+       round(hanger,0,.05,0,.005,.09,metal)
+       for(const sign of [-1,1]){
+        box(sign*.09,-.015,0,.2,.018,.018,oak,hanger).rotation.z=-sign*.28
+        box(sign*.16,-.263,0,.07,.417,.053,shade,hanger,.021).rotation.z=sign*.09
+       }
+       box(0,-.32,0,.28,.592,.072,shade,hanger,.033)
+       box(0,-.32,.036,.009,.55,.004,pale,hanger)
+      }
+     }
+    }else{
     const top=.8*H
     shelf(top);panel(top,H-.024)
     if(H>1.2&&b>.33){
@@ -353,26 +494,29 @@ export function mount(el,state,reduced,fallback){
       box(0,-H*.17,0,.29,H*.34,.085,shade,coat,.04)
      }
      shelf(.24*H)
-     box(x,(.24*H+.1)/2,.18,b-.03,.24*H-.135,.13,inside)
-     box(x,.14*H+.05,.258,b*.27,.014,.026,brass)
+     if(!sliding||state.xray)pullout(x,(.24*H+.1)/2,b,.24*H-.135)
+     else box(x,.17*H,0,b*.61,.15,.36,pale,root,.018)
     }else{
      for(let j=0;j<4;j++){
       const low=.11+j*(top-.11)/4,high=low+(top-.11)/4
       panel(low,high);shelf(low)
       if(H<1.25||b<.25)continue
       if(j<2){
-       box(x,(low+high)/2,.15,b-.016,high-low-.022,.205,inside)
-       box(x,(low+high)/2,.268,b*.23,.015,.023,brass)
+       if(!sliding||state.xray)pullout(x,(low+high)/2,b,high-low-.022)
+       else box(x,(low+high)/2,0,b*.7,high-low-.06,.33,pale,root,.018)
       }else{
        for(let k=0;k<3;k++)box(x+(j===2?-.12:.1)*b,low+.054+.069*k,.01,b*.57,.067,.35,[pale,'#968269',ivory][k],root,.025)
       }
      }
     }
 
-    if(!sliding)for(const side of [-1,1]){
+    }
+    if(!sliding&&u&&bay<=.62)hinge(root,x,(H+.03)/2,D/2+.024,bay,H-.045,i<n/2?-1:1,front,'Дверь')
+    else if(!sliding)for(const side of [-1,1]){
       hinge(root,x+side*bay/4,(H+.085)/2,D/2+.024,bay/2,H-.094,side,front,'Дверь')
     }
    }
+   current=undefined
    if(sliding){
     const interior=W-.066,bottom=.132,top=H-.058
     const rail=interior/pairs,leaf=rail*.5+.008
@@ -475,10 +619,16 @@ export function mount(el,state,reduced,fallback){
    }
    function sink(unit,x,a){
     const sinkStart=unit.children.length
-    box(x,.898,-.278,a*.84,.012,.388,steel,unit,.006)
-    box(x,.905,-.278,a*.76,.008,.34,'#616362',unit,.005)
-    box(x,.91,-.278,a*.69,.004,.292,'#858989',unit)
-    round(unit,x,.913,-.31,.029,.004,'#393d3f')
+    for(const side of [-1,1]){
+     box(x+side*a*.403,.894,-.278,a*.04,.012,.388,steel,unit,.002)
+     box(x,.894,-.278+side*.184,a*.79,.012,.02,steel,unit,.002)
+     box(x+side*a*.375,.812,-.278,a*.02,.166,.35,steel,unit)
+     box(x,.812,-.278+side*.17,a*.75,.166,.012,steel,unit)
+    }
+    const y=plan?.735:.892
+    box(x,y,-.278,a*.768,.006,.351,'#646b6e',unit)
+    round(unit,x,y+.004,-.31,.032,.004,'#393d3f')
+    ring(unit,x,y+.006,-.31,.029,.004,steel)
     const pipe=new T.CatmullRomCurve3([[-.51,.9],[-.51,1.128],[-.478,1.199],[-.4,1.232],[-.318,1.194],[-.303,1.122]].map(([z,y])=>new T.Vector3(x,y,z)))
     unit.add(new T.Mesh(new T.TubeGeometry(pipe,26,.013,10),new T.MeshStandardMaterial({color:tech?steel:brass,metalness:.42,roughness:.35})))
     round(unit,x,.949,-.51,.024,.105,metal)
@@ -500,16 +650,16 @@ export function mount(el,state,reduced,fallback){
     uprights(.47,-.295,.755,.58)
     layer(box(0,.839,-.28,len-.036,.016,.544,shell,unit),0,.04,0)
     if(!sideRun){
-     layer(box(0,1.184,-.583,len,.59,.023,new T.MeshBasicMaterial({map:back}),unit),0,0,-.35)
+     layer(box(0,1.184,-.583,len,.59,.023,litPanel(),unit),0,0,-.35)
      layer(box(0,1.837,-.584,len,.72,.018,shell,unit),0,0,-.35)
      box(0,1.494,-.405,len,.024,.385,edge,unit)
      layer(box(0,2.205,-.405,len,.03,.385,edge,unit),0,.47,0)
      uprights(1.85,-.401,.69,.37)
-     if(state.on){
+     {
       const glow=new T.Mesh(new T.PlaneGeometry(len,.37),new T.MeshBasicMaterial({map:halo,transparent:true,opacity:.42,depthWrite:false,blending:T.AdditiveBlending,color:cool?0xcceeff:0xffbd65}))
-      glow.position.set(0,1.45,-.219);unit.add(glow)
+      glow.position.set(0,1.45,-.219);unit.add(glow);lamps.push(glow.material)
      }
-     box(0,1.476,-.233,len,.015,.015,new T.MeshBasicMaterial({color:state.on?(cool?0xf8ffff:0xffe2a0):0x5e574d}),unit)
+     box(0,1.476,-.233,len,.015,.015,bulb(),unit)
     }
     const stove=state.appliance!=="none"&&n>=2&&!sideRun?Math.max(1,n-2):-1
     const basin=n>=4?1:0
@@ -541,6 +691,117 @@ export function mount(el,state,reduced,fallback){
      }
     }
    }
+   if(plan){
+    // The same centimetre rectangles drive the plan and scene. Local +Z faces into the room.
+    const span=plan.m?plan.x/100:state.length
+    const depth=Math.max(...units.map(u=>u.v+u.h))/100
+    W=span;D=depth
+    ground(root,0,0,W+.12,D+.2)
+    for(const sign of [1,-1].slice(0,plan.m)){
+     const corner=pivot(sign*(W/2-.3),0,.3-D/2)
+     box(0,.048,0,.54,.096,.54,base,corner)
+     box(0,.474,0,.594,.748,.594,shell,corner)
+     layer(box(0,.87,0,.6,.038,.6,stone,corner),0,.32,0)
+     box(0,1.18,-.29,.6,.58,.02,shell,corner)
+     box(sign*.29,1.18,0,.02,.58,.6,shell,corner)
+    }
+    for(const u of units){
+     const {i,side,width,kind}=u,a=width/100
+     current=i
+     const unit=pivot((u.u+u.l/2)/100-W/2,0,(u.v+u.h/2)/100-D/2)
+     unit.rotation.y=[0,-Math.PI/2,Math.PI/2][side]
+     unit.translateZ(.3);unit.userData.unit=i
+     mark(unit,i,0,1.11,-.281,a,2.23,.67)
+     const shade=new T.Mesh(new T.PlaneGeometry(a*1.55,1.01),new T.MeshBasicMaterial({map:shadow,transparent:true,depthWrite:false}))
+     shade.rotation.x=-Math.PI/2;shade.position.set(0,.001,-.196);unit.add(shade)
+     const fridge=kind===3,tall=fridge||kind===4,pantry=kind===6
+     const finish=fridge?ivory:inside
+     const high=tall?2.22:.85
+     const dir=side===1?-1:side===2?1:u.u<plan.x/2?-1:1
+     function doors(y,h,upper=false){
+      const base=upper?pivot(0,0,-.212,unit):unit
+      const name=upper?'Верхняя дверца':'Нижняя дверца'
+      if(a>.68&&!fridge)for(const sign of [-1,1])hinge(base,sign*a/4,y,.014,a/2,h,sign,front,name)
+      else hinge(base,0,y,.014,a,h,dir,front,name)
+     }
+     layer(box(0,.05,-.312,a-.01,.1,.5,base,unit),0,-.18,0)
+     layer(box(0,(high+.1)/2,-.588,a,high-.1,.022,fridge?ivory:shell,unit),0,0,-.25)
+     for(const sign of [-1,1]){
+      box(sign*(a/2-.009),(high+.1)/2,-.29,.018,high-.1,.58,shell,unit)
+     }
+     for(const y of (kind===1?[.11]:[.11,high-.01]))box(0,y,-.29,a-.036,.02,.58,finish,unit)
+     if(tall){
+      for(let j=0;j<5;j++){
+       const y=.42+j*.345
+       box(0,y,-.29,a-.036,.017,.54,finish,unit)
+       if(fridge){
+        box(0,y,-.02,a-.04,.021,.014,steel,unit)
+        if(j<2){
+         box(0,y-.14,-.159,a-.058,.22,.29,'#a3b6ba',unit,.009)
+         box(0,y-.07,-.013,a-.115,.019,.02,ivory,unit)
+        }else for(const k of [-1,0,1]){
+         const x=k*a*.21
+         round(unit,x,y+.11,-.22,.048,.2,k===0?'#697d53':ivory)
+         round(unit,x,y+.222,-.22,.028,.032,metal)
+        }
+       }else dishes(unit,0,y+.01,-.23,a,j)
+      }
+      if(fridge){
+       doors(.43,.647);doors(1.49,1.435)
+       const door=parts.at(-1).node
+       box(-dir*a*.5,.14,.016,.118,.216,.012,black,door)
+       for(let k=0;k<3;k++)box(-dir*a*.5,.19-k*.045,.024,.053,.008,.003,bulb(),door)
+       for(let k=0;k<4;k++)box(0,.022+k*.018,-.057,a-.08,.008,.018,black,unit)
+      }else{doors(.91,1.604);doors(1.975,.46)}
+      continue
+     }
+     if(kind===1){
+      for(const sign of [-1,1]){
+       layer(box(sign*a*.442,.87,-.284,a*.116,.038,.632,stone,unit),0,.32,0)
+       layer(box(0,.87,-.281+sign*.245,a*.768,.038,.14,stone,unit),0,.32,0)
+      }
+     }else layer(box(0,.87,-.284,a,.038,.632,stone,unit,.002),0,.32,0)
+     layer(box(0,1.182,-.586,a,.586,.023,litPanel(),unit),0,0,-.28)
+     layer(box(0,1.85,-.584,a,.74,.02,shell,unit),0,0,-.28)
+     for(const sign of [-1,1])box(sign*(a/2-.009),1.85,-.4,.018,.738,.38,shell,unit)
+     for(const y of [1.49,1.85,2.21])layer(box(0,y,-.4,a-.036,.02,.38,inside,unit),0,y>2?.44:0,0)
+     if(a>=.32)dishes(unit,0,1.864,-.385,a,i)
+     if(a>=.32&&kind!==2)dishes(unit,0,1.505,-.378,a,i+1)
+     box(0,1.476,-.23,a-.024,.015,.012,bulb(),unit)
+     doors(1.854,.696,true)
+     if(kind===2)oven(unit,0,a)
+     else if(kind===5){
+      drawer(unit,0,.22,a,.224,false);drawer(unit,0,.45,a,.233,false);drawer(unit,0,.71,a,.279,true)
+     }else if(pantry){
+      const rack=pivot(0,0,0,unit)
+      layer(box(0,.477,.013,a-.012,.736,.021,front,rack,.003),0,0,.31)
+      layer(box(0,.735,.039,a*.56,.019,.024,pull,rack),0,0,.5)
+      for(const y of [.147,.493]){
+       box(0,y,-.26,a-.048,.017,.49,inside,rack)
+       for(const sign of [-1,1])box(sign*(a/2-.029),y+.105,-.26,.009,.016,.49,steel,rack)
+       for(let k=0;k<3;k++){
+        round(rack,0,y+.136,-.11-.145*k,.049,.245,k===1?'#856338':'#686d51')
+        round(rack,0,y+.277,-.11-.145*k,.026,.042,brass)
+       }
+      }
+      box(0,.354,-.507,a-.048,.44,.016,inside,rack)
+      moving(rack,'Ящик',(t,f)=>rack.position.z=t*.414+f*.55)
+     }else{
+      if(kind===1){
+       sink(unit,0,a)
+       box(0,.704,-.29,a*.74,.052,.323,steel,unit,.016)
+       round(unit,0,.562,-.29,.026,.24,ivory)
+       round(unit,0,.45,-.438,.029,.297,ivory).rotation.x=Math.PI/2
+       round(unit,0,.48,-.29,.045,.108,ivory)
+      }else{
+       box(0,.46,-.26,a-.036,.019,.49,inside,unit)
+       dishes(unit,0,.48,-.257,a,i);dishes(unit,0,.12,-.249,a,i+1)
+      }
+      doors(.477,.735)
+     }
+    }
+    current=undefined
+   }else{
    // A fixed corner return and an open niche separate perpendicular moving fronts.
    const margin=.666,cabinetWidth=W-wings*margin
    const main=pivot(wings===1?margin/2:0,0,.3-sideLength/2)
@@ -551,7 +812,7 @@ export function mount(el,state,reduced,fallback){
     box(0,.46,-.3,.599,.79,.599,edge,end)
     box(0,.04,-.3,.574,.09,.55,base,end)
     layer(box(-sign*.033,.87,-.278,.666,.038,.653,stone,end),0,.32,0)
-    box(-sign*.033,1.184,-.583,.666,.59,.023,new T.MeshBasicMaterial({map:back}),end)
+    box(-sign*.033,1.184,-.583,.666,.59,.023,litPanel(),end)
     const clearance=Math.min(.69,sideLength*.63)
     const side=pivot(sign*(W/2-.6),0,.3+(clearance/2),root)
     // Slide the return clear of the perpendicular fronts before its drawers extend.
@@ -567,16 +828,22 @@ export function mount(el,state,reduced,fallback){
     box(sign*(W/2-.633),.468,.3-sideLength/2,.066,.77,.035,edge)
    }
    if(wings)W=Math.hypot(W,sideLength+.6)
+   }
   }
   root.position.y=-H/2
   selector.replaceChildren(...parts.map(p=>new Option(label(p))))
   selector.selectedIndex=saved.length?Math.max(0,Math.min(selection,parts.length-1)):0
-  controls()
+  state.focusPart=i=>{
+   const idx=parts.findIndex(p=>p.unit===i)
+   if(idx>=0&&parts[selector.selectedIndex]?.unit!==i)selector.selectedIndex=idx
+   controls()
+  }
+  state.focusPart(state.selected)
  }
  function draw(time){
   frame=0
   if(!state.visible||!state.valid)return
-  const signature=[state.width,state.height,state.length,state.color,state.kind,state.on,state.design,state.layout,state.led,state.filling,state.reset,state.surface,state.handle,state.counter,state.carcass,state.interior,state.plinth,state.decor?.id,state.pitch,state.upper,state.storage,state.appliance].join('/')
+  const signature=[state.geometry,state.kind==="sliding"&&!state.plan&&!!state.xray,state.width,state.height,state.length,state.color,state.kind,state.design,state.layout,state.filling,state.reset,state.surface,state.handle,state.counter,state.carcass,state.interior,state.plinth,state.decor?.id,state.pitch,state.upper,state.storage,state.appliance].join('/')
   if(previous!==signature){
    const change=[state.color,state.decor?.id,state.carcass,state.interior,state.plinth,state.counter,state.surface,state.handle].join('/')
    if(lastFinish&&lastFinish!==change&&!reduced.matches){
@@ -599,22 +866,67 @@ export function mount(el,state,reduced,fallback){
   key.intensity=2.35-evening*1.53
   rim.intensity=.77+evening*.65
   ledWash.position.set(0,-.015,.8)
-  ledWash.color.set(state.led==='cool'?0xc5ebff:0xffcc82)
-  ledWash.intensity=state.on?evening*1.04:0
+  const level=state.on?state.level/100:0
+  glowColor.value.set(({warm:0xffb454,cool:0xfff4dc,ice:0xa2d7ff})[state.led])
+  glowLevel.value=level
+  ledWash.color.copy(glowColor.value)
+  ledWash.intensity=level*(.35+evening*1.08)
+  for(const mat of lamps){
+   mat.color.set(0x534b44).lerp(glowColor.value,level)
+   if(mat.transparent)mat.opacity=.5*level
+  }
+  markers.forEach((m,i)=>m.visible=state.selected===i&&!state.compare&&!target)
   for(const {node,base,delta} of layers)node.position.copy(base).addScaledVector(delta,f)
   for(const part of parts){
+   part.node.visible=!state.w||!state.xray||part.drawer
    part.at=follow(part.at,part.goal,92)
    part.apply(part.at*(1-f),f)
    active||=part.at!==part.goal
   }
   root.rotation.y=yaw+f*.32
   root.position.y=-H/2-.09*f
-  root.position.z=-.23*f
-  const aspect=view.clientWidth/view.clientHeight
-  const h=Math.max((H+.25)*1.07+1.1*f,(W+.47+1.4*f)/aspect,W*(state.w?.13:state.layout==='straight'?.38:.62)+H*.88+(state.layout==='straight'?0:f*.92))
-  Object.assign(cam,{left:-h*aspect/2,right:h*aspect/2,top:h/2,bottom:-h/2})
-  cam.position.set(0,state.w?1.28:state.layout==='straight'?3.95:6.8,10);cam.lookAt(0,0,0);cam.updateProjectionMatrix()
-  renderer.render(scene,cam)
+  root.position.x=0;root.position.z=-.23*f
+  const width=view.clientWidth,height=view.clientHeight
+  if(!width||!height)return
+  const aspect=width/height/(state.compare?2:1)
+  const tilt=state.tilt??Math.atan(state.w?.128:state.layout==='straight'?.395:.68)
+  const ca=Math.abs(Math.cos(root.rotation.y)),sa=Math.abs(Math.sin(root.rotation.y))
+  const extent=W*ca+D*sa
+  const rise=H*Math.cos(tilt)+(D*ca+W*sa)*Math.abs(Math.sin(tilt))
+  const h=(state.plan?Math.max((extent+.55+f*1.6)/aspect,rise+.42+f*1.9):
+   Math.max((H+.25)*1.07+1.1*f,(W+.47+1.4*f)/aspect,W*(state.w?.13:state.layout==='straight'?.38:.62)+H*.88+(state.layout==='straight'?0:f*.92),state.tilt!=null?rise+.28:0))/state.zoom
+  Object.assign(cam,{left:-h*aspect/2,right:h*aspect/2,top:h/2,bottom:-h/2,far:90})
+  if(state.plan&&state.zoom>1){
+   const p=markers[state.selected]
+   if(p){
+    const center=p.parent.localToWorld(p.box.getCenter(new T.Vector3()))
+    const amount=Math.min(1,(state.zoom-1)*1.65)
+    root.position.x-=center.x*amount
+    root.position.z-=center.z*amount
+   }
+  }
+  cam.position.set(0,35*Math.sin(tilt),35*Math.cos(tilt));cam.lookAt(0,0,0);cam.updateProjectionMatrix()
+  if(state.compare){
+   // Two viewport passes share one tree, one set of joints, lights and camera.
+   const original=fronts.map(o=>o.material)
+   for(const [i,opt] of state.pair.entries()){
+    if(variants[i]?.name!==opt.id){
+     variants[i]?.materials.forEach(m=>m.dispose())
+     variants[i]=state.makeVariant(opt)
+
+    }
+    for(const o of fronts)o.material=variants[i].face
+    for(const {obj,lit} of linked)obj.material=lit?variants[i].panel:variants[i].body
+    renderer.setScissorTest(true)
+    renderer.setScissor(width*i/2,0,width/2,height)
+    renderer.setViewport(width*i/2,0,width/2,height)
+    renderer.render(scene,cam)
+   }
+   fronts.forEach((o,i)=>o.material=original[i])
+   for(const {obj,original} of linked)obj.material=original
+   renderer.setScissorTest(false)
+   renderer.setViewport(0,0,width,height)
+  }else renderer.render(scene,cam)
   if(active)request()
  }
  function request(){if(!frame&&state.visible&&state.valid)frame=requestAnimationFrame(draw)}

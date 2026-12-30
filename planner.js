@@ -11,7 +11,7 @@ const PlanStudio=(()=>{
  const styles=()=>[L('Сплошные','Туюк','Solid'),L('Сетчатые','Тордуу','Mesh')]
  const wall=()=>L('Стена','Дубал','Wall')
  const section=w=>w?L('Секция','Бөлүк','Section'):L('Модуль','Модуль','Module')
- const caution=()=>L('Эскиз для обсуждения. В 3D показан общий вид. Состав и цену уточним после замера, без обязательств.','Талкуулоо үчүн эскиз. 3D жалпы көрүнүштү көрсөтөт. Курамын жана баасын өлчөгөндөн кийин тактайбыз. Буйрутма милдеттүү эмес.','Concept sketch. 3D shows the general style. Contents and price need a site measurement. No commitment.')
+ const caution=()=>L('Эскиз для обсуждения. Углы, зазоры и открывание показаны условно. Состав и цену уточним после замера, без обязательств.','Талкуулоо үчүн эскиз. Бурчтар, жылчыктар жана ачылуу шарттуу көрсөтүлгөн. Курамын жана баасын өлчөгөндөн кийин тактайбыз. Буйрутма милдеттүү эмес.','Concept sketch. Corners, clearances and opening paths are illustrative. Contents and price need a site measurement. No commitment.')
  const options=w=>w?['hinged','sliding']:['straight','corner','u']
  const mode=w=>document.getElementById(w?'wardrobe-type':'layout')
  const between=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b
@@ -85,6 +85,20 @@ const PlanStudio=(()=>{
   b.type='button';b.onclick=fn
   return b
  }
+ // A starts at the left, B and C run outwards from the back wall.
+ function placement({items,w,m,x,y}){
+  const cursor=[!w&&m===2?60:0,60,60]
+  return items.map(([a,b,c,d,e],i)=>{
+   const side=w?0:c,pos=cursor[side]
+   cursor[side]+=a
+   return {i,side,u:side?(side===1?x-60:0):pos,v:side?pos:0,
+    h:w?y:side?a:60,l:side?60:a,width:a,kind:b,mesh:c,boxes:d,rails:e}
+  })
+ }
+ function itemName(p,i){
+  const [a,b,c]=p.items[i]
+  return (p.w?section(true):letters[c])+' '+(i+1)+' · '+(p.w?'':types()[b]+' ')+a+' '+cm()
+ }
  function graphic(p,colors,selected=-1,closed=false,pick){
   const {x,y,m,w,items}=p
   function svg(parent,tag,props){
@@ -112,13 +126,8 @@ const PlanStudio=(()=>{
    rect(a,0,60,60,'#e1d8c9')
    line(a,0,a+60,60);line(a+60,0,a,60)
   }
-  const cursors=[!w&&m===2?60:0,60,60]
   const highlights=[]
-  items.forEach(([a,b,c,d,e],i)=>{
-   const side=w?0:c,pos=cursors[side]
-   cursors[side]+=a
-   const u=side?(side===1?x-60:0):pos,v=side?pos:0
-   const h=w?y:side?a:60,l=side?60:a
+  placement(p).forEach(({i,side,u,v,l,h,width:a,kind:b,mesh:c,boxes:d,rails:e})=>{
    if(w){
     rect(u,0,a,y,colors.body,ink,2)
     rect(u+2,3,a-4,y-6,closed?colors.face:colors.inner)
@@ -204,7 +213,7 @@ const PlanStudio=(()=>{
  }
  function launch(initial,colors,commit){
   const p={...initial,items:initial.items.map(r=>r.slice())},w=p.w
-  let current=0,closed=false,step=1,target=0,edited=!!initial.items.length
+  let current=initial.selected??0,closed=false,step=1,target=0,edited=!!initial.items.length
   const dlg=element(document.body,'dialog','blueprint')
   dlg.setAttribute('aria-labelledby','bp-title')
   dlg.onclose=()=>dlg.remove()
@@ -227,7 +236,7 @@ const PlanStudio=(()=>{
   const next=button(footer,'bp-go','',()=>{
    if(!check())return
    if(step===1){step=2;render();return}
-   commit(p);dlg.close()
+   commit(p,current);dlg.close()
   })
   function updateView(){
    diagram.replaceChildren(graphic(p,colors,step===1?-1:current,closed,step===1?null:select))
@@ -420,8 +429,10 @@ const PlanStudio=(()=>{
   const start=button(entry,'bp-start','',()=>{
    const d=s.data
    const fallback={w,m:mode(w).selectedIndex,x:w?d.width||200:Math.min(1200,Math.max(240,Math.round((d.length||3)*100))),y:w?d.height||220:260,items:[]}
-   launch(s.plan||fallback,colors(),p=>{
-    s.plan=p;s.fromLink=false
+   launch(s.plan?{...s.plan,selected:s.data.selected}:fallback,colors(),(p,i)=>{
+    s.plan=p;s.data.selected=i;s.fromLink=false
+    if(!w)s.data.angle=p.m===1?.52:p.m===2?.05:.31
+    s.data.zoom=1;s.data.tilt=undefined
     mode(w).value=options(w)[p.m]
     inputs.forEach((el,i)=>el.value=dimensions(p)[i])
     if(w)preset.value='standard'
@@ -434,7 +445,7 @@ const PlanStudio=(()=>{
   edit.setAttribute('aria-haspopup','dialog')
   inputs[0].closest(w?'.dims':'.dimension').after(edit)
   const summary=element(entry,'div','bp-summary')
-  const unlink=button(entry,'bp-clear','',()=>{s.plan=null;s.fromLink=false;api.refresh()})
+  const unlink=button(entry,'bp-clear','',()=>{s.plan=null;s.data.selected=undefined;s.fromLink=false;api.refresh()})
   const mono=button(unit.querySelector('.mix'),'bp-mono','',()=>{
    unit.querySelector('.carcass').value='base'
    api.refresh()
@@ -447,6 +458,14 @@ const PlanStudio=(()=>{
    return {face,body,inner:api.samples[d.interior]||body}
   }
   s.planGraphic=()=>graphic(s.plan,colors())
+  s.data.pick=i=>{
+   if(!s.plan?.items[i])return
+   s.data.selected=i
+   summary.querySelector('svg')?.replaceWith(graphic(s.plan,colors(),i,false,s.data.pick))
+   s.data.highlight?.(i)
+   s.data.focusPart?.(i)
+   s.data.render?.()
+  }
   s.paintPlan=()=>{
    const active=!!s.plan
    start.textContent=title(w)+'   ↗'
@@ -455,7 +474,7 @@ const PlanStudio=(()=>{
    unlink.hidden=summary.hidden=!active
    summary.replaceChildren()
    if(active){
-    summary.append(s.planGraphic())
+    summary.append(graphic(s.plan,colors(),s.data.selected,false,s.data.pick))
     element(summary,'p','',describe(s.plan))
     element(summary,'p','',caution())
    }
@@ -472,5 +491,5 @@ const PlanStudio=(()=>{
    hint.textContent=L('Корпус в тон фасаду. Оттенок на экране примерный.','Корпус фасаддын түсүндө. Экрандагы түс болжолдуу.','Match the case to the front. Screen colours are approximate.')
   }
  }
- return {mount,encode,decode,describe,title,caution}
+ return {placement,itemName,mount,encode,decode,describe,title,caution}
 })()

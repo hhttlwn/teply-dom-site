@@ -162,7 +162,7 @@ function read(input){
 }
 function send(w,message){
  const box=w?$('.wardrobe'):$('.kitchen')
- if(message&&!w)message+=' · LED · '+tr(studios[1].data.on?'Подсветка включена':'Подсветка выключена')+(studios[1].data.on?' · '+choice(led):'')
+ if(message)message+=' · '+StudioTour.describe(studios[w?0:1].data)+(!w&&studios[1].data.on?' · '+choice(led):'')
  const plan=studios[w?0:1].plan
  if(message&&plan)message+=' · '+PlanStudio.describe(plan)
  if(message)message+=' · '+layerText(layerLabels(box))
@@ -375,11 +375,13 @@ function setupPalette(unit,data){
  return paint
 }
 
+Object.assign(kyTranslations,{'Холодный':'Муздак'})
+Object.assign(enTranslations,{'Холодный':'Cool'})
 const studios=[...document.querySelectorAll('.stage')].map((el,i)=>{
  const unit=el.closest('.studio'), w=!i
  const open=el.querySelector('.open'),light=el.querySelector('.light')
  const colors=[...unit.querySelectorAll('.swatches button')]
- const data={tr,w,angle:w?-.32:.31,open:w,on:true,color:0,valid:true}
+ const data={tr,w,angle:w?-.32:.31,open:w,on:true,level:80,led:"warm",zoom:1,color:0,valid:true}
  const paintPalette=setupPalette(unit,data)
  const swatchGroups=[...unit.querySelectorAll('.finish select')].map(select=>{
   const tray=document.createElement('div')
@@ -399,8 +401,8 @@ const studios=[...document.querySelectorAll('.stage')].map((el,i)=>{
  })
  const range=el.querySelector('.separate'),night=el.querySelector('.night'),unpack=el.querySelector('.unpack')
  function panel(){
-  if(w)return
   el.classList.toggle('dusk',!!data.evening&&!el.classList.contains('static'))
+  if(w)return
   night.setAttribute('aria-pressed',String(!!data.evening))
   night.querySelector('span').textContent=tr(data.evening?'День':'Вечер')
   unpack.textContent=tr(data.spread?'Собрать':'Разобрать')
@@ -409,14 +411,14 @@ const studios=[...document.querySelectorAll('.stage')].map((el,i)=>{
   range.setAttribute('aria-valuetext',range.value+'%')
  }
  if(!w){
-  const separate=n=>{data.spread=n;panel();data.render?.()}
+  const separate=n=>{data.spread=n;data.explain(null);panel();data.render?.()}
   data.assemble=()=>separate(0)
   range.oninput=()=>separate(+range.value/100)
   unpack.onclick=()=>separate(data.spread?0:1)
-  night.onclick=()=>{data.evening=!data.evening;refresh()}
+  night.onclick=()=>{data.evening=!data.evening;data.saveLight();refresh()}
  }
  const paint=()=>{
-   panel();paintPalette()
+   panel();paintPalette();data.paintTour?.()
    swatchGroups.forEach(update=>update())
    unit.querySelector('.color-name').textContent=data.decor?finishTitle(data.decor):colors[data.color].getAttribute('aria-label')
    colors.forEach((b,i)=>b.setAttribute('aria-pressed',String(!data.decor&&i===data.color)))
@@ -431,7 +433,7 @@ const studios=[...document.querySelectorAll('.stage')].map((el,i)=>{
  }
  function turn(delta){if(!data.valid)return;data.angle+=delta;data.render?.()}
  colors.forEach((b,i)=>b.onclick=()=>{unit.querySelector('.decor').value='base';data.color=i;refresh()})
- light.onclick=()=>{data.on=!data.on;refresh()}
+ light.onclick=()=>{data.on=!data.on;data.saveLight();refresh()}
  open.onclick=()=>data.all?.()
  el.querySelectorAll('.rotate').forEach(b=>b.onclick=()=>turn(+b.dataset.direction*.42))
  const view=el.querySelector('.viewport')
@@ -449,11 +451,13 @@ const choice=el=>el.selectedOptions[0].textContent
 // Keep the public link limited to enumerated design options and dimensions.
 function fields(s){
  const unit=s.el.closest('.studio')
- return [...unit.querySelectorAll('.settings select,.mix select,.counter input')].map(e=>[e.id||e.className,e])
+ return [...unit.querySelectorAll('.settings select,.mix select,.counter input,#led')].map(e=>[e.id||e.className,e])
 }
 function config(s){
  const query=new URLSearchParams({model:s.data.w?'wardrobe':'calculator',lang:currentLang,finish:String(s.data.color),light:s.data.on?'1':'0'})
  if(s.plan)query.set('plan',PlanStudio.encode(s.plan))
+ query.set('level',s.data.level)
+ if(s.data.w)query.set('led',s.data.led)
  if(s.data.evening)query.set("evening","1")
  for(const [key,e] of fields(s))query.set(key,e.tagName==='SELECT'?e.value:String(e===lengthInput?s.data.length:e===wardrobeWidth?s.data.width:s.data.height))
  return location.origin+location.pathname+'?'+query+'#'+query.get('model')
@@ -461,7 +465,7 @@ function config(s){
 function restore(q,fromLink=false){
  if(q.toString().length>1200)return
  const s=studios.find(s=>s.el.closest('.studio').id===q.get('model'))
- if(!s)return
+ if(!s||!StudioTour.valid(q))return
  const clean=[]
  for(const [key,e] of fields(s)){
    if(!q.has(key))continue
@@ -475,11 +479,14 @@ function restore(q,fromLink=false){
   const plan=decodePlan(q.toString())
   if(!plan?.plan)return
   s.plan=plan.plan;s.fromLink=fromLink
+  if(!s.data.w&&s.plan.m)s.data.angle=s.plan.m===1?.52:.05
  }
  for(const [e,v] of clean)e.value=v
  if(/^[0-4]$/.test(q.get('finish')))s.data.color=Number(q.get('finish'))
  s.data.on=q.get('light')!=='0'
- s.data.evening=!s.data.w&&q.get('evening')==='1'
+ s.data.evening=q.get('evening')==='1'
+ s.data.level=Number(q.get('level')??80)
+ if(s.data.w)s.data.led=q.get('led')||'warm'
  if(['en','ru','ky'].includes(q.get('lang')))currentLang=q.get('lang')
  if(clean.some(([e])=>e.closest('.modules')&&e.value!=='base'))s.el.closest('.studio').querySelector('.modules').open=true
  if(clean.some(([e])=>e.closest('.finish')&&e.value!=='base'))s.el.closest('.studio').querySelector('.finish').open=true
@@ -504,7 +511,7 @@ function specs(s){
  pairs.push([tr('Цвет фасада'),unit.querySelector('.color-name').textContent])
  for(const key of zoneKeys)add(zoneLabels[key],unit.querySelector('.'+key))
  add('Ручки и профиль',unit.querySelector('.handle'))
- pairs.push([tr('Подсветка'),d.on?(!d.w?choice(led):tr('Подсветка включена')):tr('Подсветка выключена')])
+ pairs.push([tr('Подсветка'),StudioTour.describe(d)])
  if(s.plan)pairs.push([PlanStudio.title(d.w),PlanStudio.describe(s.plan)])
  return pairs
 }
@@ -569,7 +576,10 @@ function decodePlan(encoded){
  const s=studios.find(s=>s.el.closest('.studio').id===query.get('model'))
  if(!s||!/^[0-4]$/.test(query.get('finish'))||!['0','1'].includes(query.get('light')))return
  const data={model:query.get('model'),finish:query.get('finish'),light:query.get('light')}
- if(!s.data.w&&query.get('evening')==='1')data.evening='1'
+ if(!StudioTour.valid(query))return
+ data.level=query.get('level')??'80'
+ if(s.data.w)data.led=query.get('led')||'warm'
+ if(query.get('evening')==='1')data.evening='1'
  for(const [key,e] of fields(s)){
   const v=query.get(key)??(zoneKeys.includes(key)?'base':null)
   if(e.tagName==='SELECT'){
@@ -616,7 +626,7 @@ function planInfo(plan){
   for(const k of ['filling','pitch','storage','upper','appliance'])delete labels[k]
  }
  const options=w?labels.filling:[labels.design,labels['kitchen-package'],labels.pitch,labels.storage,labels.upper,labels.appliance].filter(Boolean).join(' · ')
- const details=[plan.plan?PlanStudio.describe(plan.plan):'',options,labels.surface,layerText(labels),labels.handle,labels.countertop,d.light==='0'?tr('Подсветка выключена'):labels.led||tr('Подсветка включена'),d.evening?tr('Вечер'):''].filter(Boolean).join(' · ')
+ const details=[plan.plan?PlanStudio.describe(plan.plan):'',options,labels.surface,layerText(labels),labels.handle,labels.countertop,StudioTour.describe(d)].filter(Boolean).join(' · ')
  return {color,title,size,price,details,dec,labels}
 }
 function compareProjects(){
@@ -652,7 +662,7 @@ function compareProjects(){
  add('Размеры',view.map(v=>v.size))
  add('Цвет фасада',view.map(v=>v.color))
  for(const [name,key] of [...zoneKeys.map(key=>[zoneLabels[key],key]),['Стиль','design'],['Комплектация','kitchen-package'],['Наполнение','filling'],['Фасады','surface'],['Столешница','countertop'],['Ширина секций','pitch'],['Верхний ряд','upper'],['Нижний ряд','storage'],['Техника','appliance'],['Ручки и профиль','handle']])add(name,view.map(v=>v.labels[key]))
- add('Подсветка',view.map((v,i)=>compared[i].data.light==='0'?tr('Подсветка выключена'):v.labels.led||tr('Подсветка включена')))
+ add('Подсветка',view.map((v,i)=>StudioTour.describe(compared[i].data)))
  add(PlanStudio.title(false)+' / '+PlanStudio.title(true),compared.map(p=>p.plan?PlanStudio.describe(p.plan):''))
  add('Стоимость',view.map(v=>v.price))
  const row=table.insertRow()
@@ -828,6 +838,7 @@ for(const s of studios){
 
 const draftKey=s=>'jampo:editor:v1:'+s.el.closest('.studio').id
 for(const s of studios){
+ StudioTour.mount(s,{refresh,finishes,finishTitle,led,samples,boards})
  PlanStudio.mount(s,{refresh,samples,front:()=>samples[boards[s.data.color][0]]})
  if(!new URLSearchParams(location.search).has('model'))try{
   const raw=localStorage.getItem(draftKey(s))
@@ -838,6 +849,7 @@ for(const s of studios){
 if(location.search.length<=1201)restore(new URLSearchParams(location.search),true)
 
 for(const control of [design,layout,led,filling])control.onchange=()=>{
+ if(control===led){studios[1].data.led=led.value;studios[1].data.saveLight()}
  if(control===design)studios[1].data.color=design.value==='tech'?4:0
  if(control===layout)studios[1].data.angle=layout.value==='straight'?.25:.39
  refresh()
@@ -871,6 +883,10 @@ function refresh(){
   Object.assign(s.data,{surface:changes[0],handle:changes[1],counter:changes[2]})
   unit.querySelectorAll('.export button').forEach(b=>b.disabled=!s.data.valid)
   unit.querySelector('.shared').hidden=true
+  s.data.plan=s.plan
+  s.data.geometry=s.plan?PlanStudio.encode(s.plan):''
+  s.data.units=s.plan?PlanStudio.placement(s.plan):null
+  s.data.itemName=i=>PlanStudio.itemName(s.plan,i)
   s.paint()
   s.paintPlan()
   if(!s.fromLink&&(s.plan||s.hadPlan))try{
@@ -1050,7 +1066,7 @@ function catalog(){
      studios[wardrobe?0:1].el.closest('.studio').querySelectorAll('.finish select,.mix select,.modules select,.decor').forEach(e=>e.value='base')
      Object.assign(studios[wardrobe?0:1],{plan:null,fromLink:false})
      for(const [id,v] of Object.entries(m.options))document.getElementById(id).value=v
-     Object.assign(studios[wardrobe?0:1].data,{reset:Date.now(),spread:0,evening:false,color:m.color,angle:wardrobe?-.28:.25,open:wardrobe&&m.options['wardrobe-type']==='hinged',on:true})
+     Object.assign(studios[wardrobe?0:1].data,{reset:Date.now(),selected:undefined,xray:false,zoom:1,tilt:undefined,level:80,spread:0,evening:false,color:m.color,angle:wardrobe?-.28:.25,open:wardrobe&&m.options['wardrobe-type']==='hinged',on:true})
      refresh()
     }
    }
