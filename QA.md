@@ -1,3 +1,14 @@
+# Jampo Style / consultation preview
+
+Review branch `jampo-studio-final-20261230`, parent `ca13473bdca87e05ed39a5f2902d6cf590254195`.
+
+- Open #brief from the header or mobile menu. The calculator rates provide base estimates only. The selected concept supplies a visual reference. The wizard applies the dimensions, door and storage choices, light and handles to a new sketch. A kitchen starts straight because total length does not define individual walls.
+- The measurement shortcut in either studio uses the current calculator dimensions. Save stores structured answers and checklist flags on this device. Reset clears both categories. The editable enquiry is separate. Only the customer can open the WhatsApp link.
+- The room dialog validates still PNG, JPEG and WebP files up to 12 MiB, 24 million pixels and 8192 pixels per edge. A supported header must fit the first MiB. The longest preview edge is 1440 px. An 80 by 80 sample of the original room background is binned into distinct tones. Weighted RGB distance to the existing illustrative swatches is approximate.
+- Run `node consult-qa.cjs` and all prior QA scripts with playwright-core and Chrome. PREVIEW may point at the branch deployment with a trailing slash. QA_DIR should be outside the site. Tests intercept window.open. Check deployed file bytes, headers and noindex separately.
+
+---
+
 # Jampo Style / cinema preview
 
 Branch `jampo-studio-cinema-20261230` from `1596151840a3c2a79bb4f0463fbdda43f5033bfe`. This is a review branch only.

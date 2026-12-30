@@ -57,7 +57,7 @@
     ].join("\n");
     if(type==="Другая мебель"&&!otherFurniture){otherFurnitureInput.focus();return;}
     const phone=event.submitter?.dataset.phone || "996555424216";if(!["996555424216","996556117760"].includes(phone))return;
-    window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+    window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message.toWellFormed?.()??message),"_blank","noopener,noreferrer");
   });
 
 const kyTranslations={"Мебель на заказ · Бишкек":"Бишкекте буйрутма менен эмерек","Бесплатная доставка по городу":"Шаар ичинде жеткирүү акысыз","мебель на заказ":"буйрутма эмерек","Направления":"Эмерек түрлөрү","Кухни":"Ашканалар","Шкафы":"Шкафтар","Как работаем":"Кантип иштейбиз","Заявка":"Буйрутма","Контакты":"Байланыш","Связаться ↗":"Байланышуу ↗","Мебель":"Эмерек","для жизни.":"жашоо үчүн.","Создаём мебель под ваши размеры и пожелания. Спокойный дизайн, приятные материалы и внимание к деталям.":"Өлчөмүңүзгө жана каалооңузга ылайык эмерек жасайбыз. Жөнөкөй дизайн, сапаттуу материалдар жана майда-чүйдөсүнө көңүл бурабыз.","Рассчитать кухню":"Ашкананы эсептөө","Оставить заявку":"Буйрутма берүү","Наш подход ↗":"Биздин мамиле ↗","/ 01 МЕБЕЛЬ ДЛЯ ВАШЕГО ДОМА":"/ 01 ҮЙҮҢҮЗ ҮЧҮН ЭМЕРЕК","Мебель на заказ · Жампо Стиль":"Буйрутма эмерек · Jampo style","Ваш дом.":"Сиздин үйүңүз.","Ваши правила.":"Сиздин эрежелериңиз.","Jampo style (Жампо Стиль) — мебель на заказ в Бишкеке. Изготавливаем кухни, шкафы и другую мебель по вашим размерам, с бесплатной доставкой по городу.":"Jampo style — Бишкекте буйрутма менен эмерек жасайт. Ашканаларды, шкафтарды жана башка эмеректерди өлчөмүңүзгө ылайык жасап, шаар ичинде акысыз жеткиребиз.","Вещи с характером":"Өзгөчө мүнөзү бар эмерек","Мягкая мебель, столы и решения для спальни — по индивидуальному заказу.":"Жумшак эмерек, үстөлдөр жана уктоочу бөлмөгө чечимдер — жеке буйрутма боюнча.","Мягкая мебель":"Жумшак эмерек","По вашим размерам":"Өлчөмүңүзгө ылайык","Столы и предметы":"Үстөлдөр жана буюмдар","Под ваш интерьер":"Интерьериңизге ылайык","Для спальни":"Уктоочу бөлмөгө","На заказ":"Буйрутма боюнча","Фотографии показывают примеры стиля интерьера. Стоимость изделий рассчитывается индивидуально.":"Сүрөттөр интерьердин үлгүсүн көрсөтөт. Эмеректин баасы өзүнчө эсептелет.","Спокойная выразительность":"Жөнөкөй көркөмдүк","Красота":"Көрк","в":"","простоте.":"жөнөкөйлүктө.","Подбираем размеры, материалы и отделку вместе с вами. Обсуждаем задачу, согласуем детали и создаём мебель, которая будет удобна именно в вашем доме.":"Өлчөмдөрдү, материалдарды жана жасалгаларды сиз менен чогуу тандайбыз. Тапшырманы талкуулап, деталдарын макулдашып, үйүңүзгө ыңгайлуу эмерек жасайбыз.","Расскажите о своей идее ↗":"Оюңузду айтып бериңиз ↗","От первой мысли до дома":"Алгачкы идеядан үйүңүзгө чейин","Просто и по делу":"Жөнөкөй жана түшүнүктүү","Обсуждаем задачу и подбираем решение под ваш интерьер. Доставка по Бишкеку — бесплатно.":"Тапшырманы талкуулап, интерьериңизге ылайыктуу чечим сунуштайбыз. Бишкек боюнча жеткирүү акысыз.","Обсуждаем":"Талкуулайбыз","Обсуждаем идею, размеры и особенности пространства.":"Идеяны, өлчөмдөрдү жана бөлмөнүн өзгөчөлүктөрүн талкуулайбыз.","Подбираем":"Тандайбыз","Подбираем материалы, цвет, форму и стоимость заказа.":"Материалдарды, түстү, форманы жана буйрутманын баасын тандайбыз.","Создаём":"Жасайбыз","Создаём мебель по согласованным размерам и пожеланиям.":"Макулдашылган өлчөмдөр жана каалоолор боюнча эмерек жасайбыз.","Быстрый расчёт":"Тез эсептөө","Калькулятор кухни":"Ашкана калькулятору","Выбери комплектацию и укажи длину. Покажем примерный диапазон стоимости по цене за погонный метр.":"Топтомду тандап, узундугун көрсөтүңүз. Бааны бир погондук метрге эсептеп, болжолдуу диапазонун көрсөтөбүз.","Комплектация":"Топтом","Эконом — фасад ЛДСП + недорогая фурнитура":"Үнөмдүү — ЛДСП фасады + арзан фурнитура","Рекомендованный — акрил + средняя фурнитура":"Сунушталган — акрил фасад + орточо фурнитура","Фасад ЛДСП, недорогая фурнитура, столешница 38 мм.":"ЛДСП фасад, арзан фурнитура, 38 мм үстөл тактайы.","Длина кухни":"Ашкананын узундугу","пог. м":"погондук м","Укажи общую длину кухонного гарнитура в погонных метрах.":"Ашкана эмерегинин жалпы узундугун погондук метр менен көрсөтүңүз.","Цвета фасадов добавим позже. Дорогую фурнитуру и другие сочетания рассчитаем индивидуально.":"Фасаддардын түстөрүн кийин кошобуз. Кымбат фурнитураны жана башка топтомдорду өзүнчө эсептейбиз.","Так выглядит длина":"Узундугу ушундай көрүнөт","Упрощённая схема кухни. Планировка и детали уточняются при заказе.":"Ашкананын жөнөкөйлөтүлгөн схемасы. Планировка жана деталдар буйрутмада такталат.","Предварительная оценка":"Алдын ала баа","Уже включено":"Камтылган кызматтар","Изготовление · сборка · установка":"Жасоо · чогултуу · орнотуу","Бесплатная доставка по Бишкеку":"Бишкек боюнча акысыз жеткирүү","Базовая мойка · столешница 38 мм":"Негизги раковина · 38 мм үстөл тактайы","Расчёт примерный. Точную стоимость подтвердим после согласования размеров и комплектации.":"Эсеп болжолдуу. Өлчөмдөрдү жана топтомду макулдашкандан кийин так баасын айтабыз.","Подбор и оценка":"Тандоо жана баалоо","Классификатор шкафов":"Шкаф тандоо","Выбери тип шкафа и укажи ширину и высоту. Стоимость считается по площади фасада.":"Шкафтын түрүн тандап, туурасын жана бийиктигин көрсөтүңүз. Баасы фасаддын аянты боюнча эсептелет.","Тип шкафа":"Шкафтын түрү","Распашной":"Эшиктери ачылма","Шкаф-купе":"Жылма эшиктүү шкаф","Ширина":"Туурасы","Высота":"Бийиктиги","Размеры укажи в сантиметрах. Площадь фасада вычисляется как ширина × высота.":"Өлчөмдөрдү сантиметр менен көрсөтүңүз. Фасаддын аянты туурасы × бийиктиги боюнча эсептелет.","Примерная стоимость":"Болжолдуу баа","В сомах":"Сом менен","В долларах":"АКШ доллары менен","Расчёт ориентировочный. Сомовый эквивалент пересчитывается по курсу НБКР на 28.10.2026: 1 $ = 87,4492 сом. Точную цену подтвердит мастер.":"Эсеп болжолдуу. Сом менен баа 28.10.2026 күнкү Улуттук банктын курсу боюнча эсептелди: 1 $ = 87,4492 сом. Так бааны уста ырастайт.","Начнём с вашей идеи":"Идеяңызды ишке ашыралы","Расскажите,":"Айтып бериңиз,","что создать.":"эмне жасайлы.","Оставьте короткую заявку — мастер уточнит детали, материалы и стоимость в WhatsApp.":"Кыскача буйрутма калтырыңыз — уста WhatsApp аркылуу деталдарын, материалдарын жана баасын тактайт.","Jampo style · мебель на заказ в Бишкеке":"Jampo style · Бишкекте буйрутма эмерек","Какая мебель нужна?":"Кандай эмерек керек?","Кухня":"Ашкана","Шкаф":"Шкаф","Другая мебель":"Башка эмерек","Какую именно мебель хотите заказать?":"Кайсы эмеректи жасаткыңыз келет?","Ваше имя":"Атыңыз","Размеры":"Өлчөмдөр","Пожелания":"Каалоолоруңуз","Откроется WhatsApp с готовым сообщением. Проверьте его и нажмите «Отправить».":"WhatsApp даяр билдирүү менен ачылат. Текшерип, «Жөнөтүү» баскычын басыңыз.","Ваш дом, ваша история":"Үйүңүз — өз тарыхыңыз","Есть идея?":"Идеяңыз барбы?","Давайте обсудим.":"Талкуулайлы.","Позвоните или напишите — обсудим вашу идею, сроки и стоимость.":"Чалыңыз же жазыңыз — идеяңызды, мөөнөтүн жана баасын талкуулайбыз.","Позвонить ↗":"Чалуу ↗","Jampo style онлайн":"Jampo style онлайн","Больше наших работ — в Instagram":"Биздин иштер Instagram'да","Подписывайтесь на мастерскую и смотрите новые идеи мебели на заказ.":"Баракчабызга жазылып, буйрутма эмеректин жаңы идеяларын көрүңүз.","Открыть Instagram · @jampo_style ↗":"Instagram'ды ачуу · @jampo_style ↗","Наведите камеру":"Камера менен скандаңыз","Доставка по Бишкеку — бесплатно":"Бишкек боюнча жеткирүү акысыз","Бишкек · Кыргызстан":"Бишкек · Кыргызстан","Фото интерьеров:":"Интерьер сүрөттөрү:","и":"жана","Главное меню":"Башкы меню","Мебель на заказ от Jampo style":"Jampo style буйрутма эмереги","Узнать, как мы работаем":"Кантип иштей турганыбызды билүү","Уменьшить длину":"Узундукту азайтуу","Увеличить длину":"Узундукту көбөйтүү","Схема кухни с перспективой сверху":"Ашкананын үстүнөн көрүнгөн схемасы","Обсудить мягкую мебель":"Жумшак эмеректи талкуулоо","Обсудить столы и предметы":"Үстөлдөрдү жана буюмдарды талкуулоо","Обсудить мебель для спальни":"Уктоочу бөлмөнүн эмерегин талкуулоо","Как к вам обращаться?":"Атыңыз ким?","Например: комод, тумба, прихожая":"Мисалы: комод, тумба, кире беришке шкаф","Например: длина кухни 3 м":"Мисалы: ашкананын узундугу 3 м","Материал, цвет или другие детали":"Материал, түс же башка каалоолор"};
@@ -466,7 +466,7 @@ function config(s){
  return location.origin+location.pathname+'?'+query+'#'+query.get('model')
 }
 function restore(q,fromLink=false){
- if(q.toString().length>1200)return
+ if(q.toString().length>1200||new Set(q.keys()).size!==q.size)return
  const s=studios.find(s=>s.el.closest('.studio').id===q.get('model'))
  if(!s||!StudioTour.valid(q))return
  const clean=[]
@@ -576,6 +576,7 @@ const storageKey='jampo:plans:v1'
 function decodePlan(encoded){
  if(typeof encoded!=='string'||encoded.length>1200)return
  const query=new URLSearchParams(encoded)
+ if(new Set(query.keys()).size!==query.size)return
  const s=studios.find(s=>s.el.closest('.studio').id===query.get('model'))
  if(!s||!/^[0-4]$/.test(query.get('finish'))||!['0','1'].includes(query.get('light')))return
  const data={model:query.get('model'),finish:query.get('finish'),light:query.get('light')}
@@ -739,7 +740,7 @@ const room=$('#room'),fileInput=room.querySelector('input[type=file]'),scene=roo
 const surface=scene.querySelector('canvas'),brush=surface.getContext('2d')
 const scale=$('#scale'),tilt=$('#tilt'),brightness=$('#brightness')
 const item=document.createElement('canvas')
-let background,revision=0,px=.5,py=.57,drag,approx,queued=0
+let roomStudio,background,revision=0,px=.5,py=.57,drag,approx,queued=0
 function redraw(){
  queued=0
  if(!background)return
@@ -759,6 +760,7 @@ function recenter(){
  px=.5;py=.57;scale.value=77;tilt.value=0;brightness.value=97;frameRoom()
 }
 function clearRoom(){
+ $('.tone-match').replaceChildren()
  revision++;if(background)background.width=background.height=1;background=null;drag=null
  fileInput.value='';scene.hidden=true;surface.width=surface.height=1
  $('.file-info').textContent=tr('JPG, PNG, WebP · до 12 МБ')
@@ -791,18 +793,20 @@ fileInput.onchange=async()=>{
  clearRoom()
  const version=revision
  try{
-  if(f.size>12*1024*1024||!['image/png','image/jpeg','image/webp'].includes(f.type))throw Error()
-  const header=new Uint8Array(await f.slice(0,12).arrayBuffer())
-  if(!((header[0]===255&&header[1]===216)||(header[0]===137&&header[1]===80)||String.fromCharCode(...header.slice(8))==='WEBP'))throw Error()
-  if(version!==revision)return
-  const image=await createImageBitmap(f,{imageOrientation:'from-image'})
-  if(version!==revision||!room.open){image.close();return}
-  const ratio=Math.min(1,1440/Math.max(image.width,image.height))
-  surface.width=Math.max(1,Math.round(image.width*ratio));surface.height=Math.max(1,Math.round(image.height*ratio))
-  background=document.createElement('canvas')
-  background.width=surface.width;background.height=surface.height
-  background.getContext('2d').drawImage(image,0,0,surface.width,surface.height)
-  image.close();scene.hidden=false
+  const current=()=>version===revision&&room.open
+  const photo=await Consultation.decode(f,current)
+  if(!current())return
+  Consultation.match(photo,finishes,finishTitle,d=>{
+   const unit=roomStudio.el.closest('.studio')
+   room.close()
+   unit.querySelector('.decor').value=d.id
+   unit.querySelector('.surface').value='base'
+   refresh()
+   unit.scrollIntoView({block:'start'})
+  })
+  background=photo
+  surface.width=photo.width;surface.height=photo.height
+  scene.hidden=false
   $('.file-info').textContent=approx?tr('Упрощённый эскиз без деталей'):''
   redraw();room.scrollTop=0
  }catch{
@@ -833,6 +837,7 @@ for(const s of studios){
  s.el.closest('.studio').querySelector('.try').onclick=()=>{
   if(!s.data.valid)return
   clearRoom()
+  roomStudio=s
   approx=s.el.classList.contains('static')||!s.data.snapshot?.(item)
   if(approx)silhouette(s)
   room.showModal();room.scrollTop=0
@@ -952,7 +957,7 @@ lamp.onclick=()=>lamp.setAttribute('aria-pressed',!$('.photo').classList.toggle(
 $('#language-toggle').onchange=e=>{
  currentLang=e.target.value
  try{localStorage.setItem('jampo-language',currentLang)}catch{}
- translateStatic(currentLang);refresh();drawBook();renderSaved();catalog()
+ translateStatic(currentLang);refresh();drawBook();renderSaved();catalog();renderBrief()
 }
 const initialIdea=Cinema.idea()
 if(initialIdea){
@@ -1145,7 +1150,8 @@ function position(){
   const bounds=s.el.parentElement.getBoundingClientRect()
   return bounds.top<innerHeight&&bounds.bottom>innerHeight-90
  })
- quick.hidden=$('.journey').getBoundingClientRect().bottom>innerHeight-86||covered
+ const brief=$('#brief').getBoundingClientRect()
+ quick.hidden=(innerWidth<=800&&brief.top<innerHeight&&brief.bottom>innerHeight-85)||$('.journey').getBoundingClientRect().bottom>innerHeight-86||covered
  let active=sections.filter(el=>el.getBoundingClientRect().top<=innerHeight*.4).sort((a,b)=>b.getBoundingClientRect().top-a.getBoundingClientRect().top)[0]
  navLinks.forEach(link=>{
   if(active&&active.getBoundingClientRect().bottom>60&&link.hash==='#'+active.id)link.setAttribute('aria-current','location')
@@ -1220,5 +1226,6 @@ const lazy=new IntersectionObserver(entries=>entries.forEach(async entry=>{
  }catch{fallback()}
 }),{rootMargin:'20px'})
 studios.forEach(s=>lazy.observe(s.el))
+const renderBrief=Consultation.mount({rates,wardrobeRates,studios,openPreset,refresh,requestForm,updateOtherFurnitureField,fmt})
 Cinema.start({rates,openPreset,gallery,minimal})
 })();

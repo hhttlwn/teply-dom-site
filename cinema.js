@@ -204,5 +204,5 @@ const Cinema=(()=>{
    $('#calculator').scrollIntoView()
   }
  }
- return {start,link,translate,idea}
+ return {start,link,translate,idea,resolve}
 })()
